@@ -1,0 +1,8 @@
+
+{
+  "name": "StageFlow - Plateforme de Gestion des Stages",
+  "description": "Une application complète pour la gestion des stages, connectant étudiants, entreprises et administrateurs avec extraction intelligente des offres par IA.",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
