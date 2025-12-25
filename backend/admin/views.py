@@ -16,7 +16,7 @@ from .serializers import (
 # app/views.py
 from rest_framework import status
 from rest_framework.response import Response
-from app.models import CustomUser
+from admin.models import CustomUser
 
 
 

@@ -34,7 +34,9 @@ ALLOWED_HOSTS = [
 
 INSTALLED_APPS = [
     'rest_framework',
-    'app',
+    'admin',
+    'entreprise',
+    'etudiant',
    'corsheaders',
     
     'django.contrib.admin',
