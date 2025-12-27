@@ -5,8 +5,8 @@ from rest_framework.response import Response
 from rest_framework import status
 from .models import Etudiant, Entreprise, Administrateur, OffreEtudiant, OffreStage, Stage, ConventionStage, AttestationStage
 from .serializers import (
-    EtudiantSerializer, EntrepriseSerializer, AdministrateurSerializer, MyTokenObtainPairSerializer, OffreStageEtudiantSerializer,
-    OffreStageSerializer, StageSerializer, ConventionStageSerializer, AttestationStageSerializer
+    EtudiantSerializer, EntrepriseSerializer, AdministrateurSerializer, MyTokenObtainPairSerializer, OffreStageEtudiantSerialize, OffreStageEtudiantSerializer,
+    OffreStageSerializer, StageSerializer, ConventionStageSerializer, AttestationStageSerializer, StageSerializerDetails
 )
 
 
@@ -16,7 +16,7 @@ from .serializers import (
 # app/views.py
 from rest_framework import status
 from rest_framework.response import Response
-from admin.models import CustomUser
+from adminnistrateur.models import CustomUser
 
 
 
@@ -49,10 +49,41 @@ def create_user(request):
             user_type=user_type,
         )
         # Le profil est créé automatiquement si tu as configuré le signal post_save
-        return Response({"message": f"{user_type} créé avec succès", "user_id": user.id}, status=status.HTTP_201_CREATED)
+        return user
     except Exception as e:
         return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
+
+
+
+
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from rest_framework import status
+from .models import CustomUser, Entreprise
+from .serializers import EntrepriseSerializer
+
+def create_userr(data):
+    """
+    Crée un CustomUser et retourne l'objet créé.
+    Attendu dans data:
+    - username
+    - email
+    - password
+    - user_type (etudiant / entreprise / admin)
+    """
+    user_type = data.get('user_type')
+    if user_type not in ['etudiant', 'entreprise', 'admin']:
+        raise ValueError("user_type invalide")
+
+    user = CustomUser.objects.create_user(
+        username=data.get('email'),
+        password=data.get('password'),
+        user_type=user_type,
+    )
+    return user
+
+    
 
 # -----------------------
 # CRUD Administrateur
@@ -145,11 +176,37 @@ def entreprises_list(request):
         serializer = EntrepriseSerializer(entreprises, many=True)
         return Response(serializer.data)
     elif request.method == 'POST':
-        serializer = EntrepriseSerializer(data=request.data , many=True)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        try:
+        # 1️⃣ Créer le CustomUser
+            user = create_userr(request.data)
+
+            # 2️⃣ Créer le profil Entreprise lié à ce CustomUser
+            print(request.data)
+            data ={
+                   "raisonSociale": request.data['raisonSociale'],
+                    "email": request.data['email'],
+                    "contact": request.data['contact'],
+                    "domaineActivite": request.data['domaineActivite'],
+                    "user":user.id
+            
+            }
+            serializer = EntrepriseSerializer(data=data)
+            if serializer.is_valid():
+                serializer.save(user=user)
+                return Response({
+                    "message": "Entreprise et utilisateur créés avec succès",
+                    "user_id": user.id,
+                    "entreprise": serializer.data
+                }, status=status.HTTP_201_CREATED)
+            else:
+                # Si le serializer échoue, on supprime le user créé pour éviter un utilisateur orphelin
+                user.delete()
+                return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        except ValueError as ve:
+            return Response({"error": str(ve)}, status=status.HTTP_400_BAD_REQUEST)
+        except Exception as e:
+            return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
+        
 
 @api_view(['GET', 'PUT', 'DELETE'])
 def entreprise_detail(request, pk):
@@ -186,6 +243,8 @@ def offres_list(request):
             serializer.save()
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    
+
 @api_view(['GET']) 
 def offresEntreprise(request):
     if request.method == 'GET':
@@ -197,26 +256,27 @@ def offresEntreprise(request):
 
 @api_view(['POST'])
 def offresEtudiant(request):
-    if request.method == 'POST':
-        # etudiant=Etudiant.objects.all()
-        # offres = OffreStage.objects.filter(pk=1).all()
-        seri=OffreStageEtudiantSerializer(data=request.data, many=True)
-        if seri.is_valid():
-            seri.save()
-            return Response(seri.data)
-        else:
-            return Response(seri.errors, status=status.HTTP_400_BAD_REQUEST)
+    
+    if not isinstance(request.data, list):
+        return Response({"error": "Attendu: une liste d'objets"}, status=status.HTTP_400_BAD_REQUEST)
+    print(request.data)
+    serializer = OffreStageEtudiantSerialize(data=request.data, many=True)
+    if serializer.is_valid():
+        serializer.save()
+        return Response(serializer.data, status=status.HTTP_201_CREATED)
+    else:
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     # elif request.method == 'GET':
     #     offreStd=OffreEtudiant.objects.filter(offre_id=1).all()
     #     seri = OffreStageEtudiantSerializer(offreStd, many=True)
     #     return Response(seri.data, status=status.HTTP_201_CREATED)
     
-@api_view(['GET'])
-def offresEtudiant(request , pk):
+# @api_view(['GET'])
+# def offresEtudiant(request , pk):
     
-        offreStd=OffreEtudiant.objects.filter(offre_id=pk).all()
-        seri = OffreStageEtudiantSerializer(offreStd, many=True)
-        return Response(seri.data, status=status.HTTP_201_CREATED)
+#         offreStd=OffreEtudiant.objects.filter(offre_id=pk).all()
+#         seri = OffreStageEtudiantSerializer(offreStd, many=True)
+#         return Response(seri.data, status=status.HTTP_201_CREATED)
 
 @api_view(['GET', 'PUT', 'DELETE'])
 def offre_detail(request, pk):
@@ -245,7 +305,7 @@ def offre_detail(request, pk):
 def stages_list(request):
     if request.method == 'GET':
         stages = Stage.objects.all()
-        serializer = StageSerializer(stages, many=True)
+        serializer = StageSerializerDetails(stages, many=True)
         return Response(serializer.data)
     elif request.method == 'POST':
         serializer = StageSerializer(data=request.data)

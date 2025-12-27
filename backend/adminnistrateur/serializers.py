@@ -46,7 +46,10 @@ class OffreStageSerializer(serializers.ModelSerializer):
     class Meta:
         model = OffreStage
         fields = '__all__'
-class OffreStageEtudiantSerializer(serializers.ModelSerializer):
+        
+class OffreStageEtudiantSerialize(serializers.ModelSerializer):
+    etudiant = serializers.PrimaryKeyRelatedField(queryset=Etudiant.objects.all())
+    offre = serializers.PrimaryKeyRelatedField(queryset=OffreStage.objects.all())
     class Meta:
         model = OffreEtudiant
         fields = '__all__'
@@ -74,6 +77,30 @@ class StageSerializer(serializers.ModelSerializer):
     class Meta:
         model = Stage
         fields = '__all__'
+
+
+class StageSerializerDetails(serializers.ModelSerializer):
+    etudiant = serializers.CharField(source='etudiant.nom', read_only=True)
+    entreprise = serializers.CharField(source='offre.entreprise.raisonSociale', read_only=True)
+    periode = serializers.CharField(source='offre.duree', read_only=True)
+    has_convention = serializers.SerializerMethodField()
+    has_attestation = serializers.SerializerMethodField()
+
+    class Meta:
+        model = Stage
+        fields = [
+            'etudiant', 'entreprise', 'statut', 'periode',
+            'noteEntreprise', 'noteJury', 'noteFinale',
+            'has_convention', 'has_attestation'
+        ]
+
+    def get_has_convention(self, obj):
+        # True si la convention existe et est signée
+        return hasattr(obj, 'convention') and obj.convention.estSignee
+
+    def get_has_attestation(self, obj):
+        # True si l'attestation existe
+        return hasattr(obj, 'attestation') and obj.attestation.fichier
 
 class ConventionStageSerializer(serializers.ModelSerializer):
     class Meta:

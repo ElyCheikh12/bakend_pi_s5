@@ -28,7 +28,7 @@ urlpatterns = [
     path('offres/', views.offres_list),
     path('offresEntreprise/', views.offresEntreprise),
     path('offresEtudiant/', views.offresEtudiant),
-    path('offresEtudiant/<int:pk>/', views.offresEtudiant),
+    # path('offresEtudiant/<int:pk>/', views.offresEtudiant),
     
     path('offres/<int:pk>/', views.offre_detail),
 

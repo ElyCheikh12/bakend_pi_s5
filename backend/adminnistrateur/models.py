@@ -88,7 +88,6 @@ class OffreStage(models.Model):
     duree = models.CharField(max_length=50)
     competencesRequises = models.JSONField(default=list)
     niveauDemande = models.CharField(max_length=10, choices=[('L1','L1'),('L2','L2'),('L3','L3')])
-    # contact = models.CharField(max_length=100 , null =True , blank=True)
     entreprise = models.ForeignKey(Entreprise, on_delete=models.CASCADE, related_name='offres')
     # date=models.DateField(auto_now_add=True)
     # status public or prive = models.CharField(max_length=10, choices=[('Public','Public'),('Privé','Privé')], default='Public')
