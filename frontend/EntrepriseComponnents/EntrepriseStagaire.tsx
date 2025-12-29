@@ -1,44 +1,86 @@
-
 import React, { useState, useEffect, useMemo } from 'react';
 import { 
-  Users, Star, Archive, Download, CheckCircle, 
-  Clock, Award, Search, Mail, Briefcase,
-  Calendar, AlertCircle, X, MoreHorizontal,
-  ChevronRight, ExternalLink,
-  NotebookIcon
+  Search, Calendar, X, ChevronRight,
+  ChevronLeft, ChevronsLeft, ChevronsRight,
+  CheckCircle, NotebookIcon
 } from 'lucide-react';
-import { Stage} from './types';
+import { Stage } from './types';
 import apiService from './apiService';
-// import { MOCK_STAGES } from '../mockData';
 
 const EntrepriseStagaire: React.FC = () => {
-  const [stages, setStages] = useState<Stage[]>([]);
+  const [allStages, setAllStages] = useState<Stage[]>([]);
+  const [filteredStages, setFilteredStages] = useState<Stage[]>([]);
   const [loading, setLoading] = useState(true);
-  const [filter, setFilter] = useState<'all' | Stage>('all');
   const [searchQuery, setSearchQuery] = useState('');
   const [showNoteModal, setShowNoteModal] = useState(false);
   const [selectedStage, setSelectedStage] = useState<Stage | null>(null);
   const [note, setNote] = useState('');
+  const [noteError, setNoteError] = useState('');
   const [toast, setToast] = useState<{ message: string, type: 'success' | 'error' } | null>(null);
+  
+  // Pagination states
+  const [currentPage, setCurrentPage] = useState(1);
+  const [pageSize, setPageSize] = useState(10);
+  const [totalPages, setTotalPages] = useState(1);
 
   useEffect(() => {
     fetchStagiaires();
   }, []);
 
+  useEffect(() => {
+    // Apply search filter
+    if (searchQuery.trim() === '') {
+      setFilteredStages(allStages);
+    } else {
+      const query = searchQuery.toLowerCase();
+      const filtered = allStages.filter(stage => 
+        stage.titreOffre?.toLowerCase().includes(query) ||
+        stage.statut?.toLowerCase().includes(query)
+      );
+      setFilteredStages(filtered);
+    }
+    setCurrentPage(1); // Reset to first page when filtering
+  }, [searchQuery, allStages]);
+
+  // Calculate paginated stages
+  const paginatedStages = useMemo(() => {
+    const startIndex = (currentPage - 1) * pageSize;
+    const endIndex = startIndex + pageSize;
+    return filteredStages.slice(startIndex, endIndex);
+  }, [filteredStages, currentPage, pageSize]);
+
+  // Calculate total pages
+  useEffect(() => {
+    const total = Math.ceil(filteredStages.length / pageSize);
+    setTotalPages(total || 1);
+  }, [filteredStages, pageSize]);
+
   const fetchStagiaires = async () => {
     try {
-
-        const res= await apiService.getInternships();
-
       setLoading(true);
-      setStages(res);
+      const res = await apiService.getInternships();
+      
+      // Handle both array response and paginated response
+      const stagesArray = Array.isArray(res) ? res : (res.results || []);
+      setAllStages(stagesArray);
+      setFilteredStages(stagesArray);
+      
       setTimeout(() => {
         setLoading(false);
       }, 800);
     } catch (error) {
       console.error('Erreur lors du chargement des stagiaires:', error);
       setLoading(false);
+      showToast('Erreur lors du chargement des stagiaires', 'error');
     }
+  };
+
+  const handlePageChange = (page: number) => {
+    setCurrentPage(page);
+  };
+
+  const handleSearch = (e: React.ChangeEvent<HTMLInputElement>) => {
+    setSearchQuery(e.target.value);
   };
 
   const showToast = (message: string, type: 'success' | 'error' = 'success') => {
@@ -46,24 +88,37 @@ const EntrepriseStagaire: React.FC = () => {
     setTimeout(() => setToast(null), 3000);
   };
 
-//   const handleUpdateStatut = async (stageId: number, newStatut: StatutStage) => {
-//     setStages(prev => prev.map(s => s.id === stageId ? { ...s, statut: newStatut } : s));
-//     showToast(`Le statut a été mis à jour vers: ${newStatut}`);
-//   };
-
   const handleAddNote = async (e: React.FormEvent) => {
     e.preventDefault();
     if (!selectedStage) return;
+    
     const n = parseFloat(note);
+    
+    // Validate note
     if (isNaN(n) || n < 0 || n > 20) {
-      showToast('Veuillez entrer une note valide entre 0 et 20.', 'error');
+      setNoteError('Veuillez entrer une note valide entre 0 et 20.');
       return;
     }
-    setStages(prev => prev.map(s => s.id === selectedStage.id ? { ...s, noteEntreprise: n } : s));
-    showToast('Note enregistrée avec succès !');
-    setShowNoteModal(false);
-    setSelectedStage(null);
-    setNote('');
+    
+    // Reset error
+    setNoteError('');
+    
+    try {
+      // Call API to add note
+      await apiService.handleAddNote(selectedStage.id.toString(), n);
+      
+      // Update local state
+      setAllStages(prev => prev.map(s => s.id === selectedStage.id ? { ...s, noteEntreprise: n } : s));
+      setFilteredStages(prev => prev.map(s => s.id === selectedStage.id ? { ...s, noteEntreprise: n } : s));
+      
+      showToast('Note enregistrée avec succès !');
+      setShowNoteModal(false);
+      setSelectedStage(null);
+      setNote('');
+    } catch (error) {
+      console.error('Erreur lors de l\'enregistrement de la note:', error);
+      showToast('Erreur lors de l\'enregistrement de la note', 'error');
+    }
   };
 
   const handleArchive = (stageId: number) => {
@@ -72,20 +127,11 @@ const EntrepriseStagaire: React.FC = () => {
   };
 
   const stats = useMemo(() => ({
-    total: stages.length,
-    enAttente: stages.filter(s => s.statut === 'En attente').length,
-    enCours: stages.filter(s => s.statut === 'En cours').length,
-    termines: stages.filter(s => s.statut === 'Terminé').length,
-  }), [stages]);
-
-//   const filteredStages = stages.filter(stage => {
-//     const matchesFilter = filter === 'all';
-//     const matchesSearch = 
-//       stage.etudiantDetails.nom.toLowerCase().includes(searchQuery.toLowerCase()) ||
-//       stage.etudiantDetails.prenom.toLowerCase().includes(searchQuery.toLowerCase()) ||
-//       stage.offreDetails.titre.toLowerCase().includes(searchQuery.toLowerCase());
-//     return matchesFilter && matchesSearch;
-//   });
+    total: allStages.length,
+    enAttente: allStages.filter(s => s.statut === 'En attente').length,
+    enCours: allStages.filter(s => s.statut === 'En cours').length,
+    termines: allStages.filter(s => s.statut === 'Terminé').length,
+  }), [allStages]);
 
   const getStatutStyles = (statut: string) => {
     switch (statut) {
@@ -108,6 +154,7 @@ const EntrepriseStagaire: React.FC = () => {
 
   return (
     <div className="max-w-[1400px] mx-auto space-y-8 animate-in fade-in duration-500">
+      {/* Toast notification */}
       {toast && (
         <div className={`fixed top-4 right-4 z-[100] px-6 py-3 rounded-lg shadow-2xl flex items-center space-x-3 transition-all transform animate-in slide-in-from-right duration-300 ${toast.type === 'success' ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'}`}>
           <CheckCircle className="w-5 h-5" />
@@ -121,12 +168,11 @@ const EntrepriseStagaire: React.FC = () => {
           <h1 className="text-3xl font-black text-slate-900 tracking-tight">Liste des Stagiaires</h1>
           <p className="text-slate-500">Gérez le cycle de vie de vos stagiaires en un coup d'œil.</p>
         </div>
-        {/* <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <StatMini label="Tous" value={stats.total} color="text-slate-600" />
-          <StatMini label="Actifs" value={stats.enCours} color="text-blue-600" />
-          <StatMini label="Nouveaux" value={stats.enAttente} color="text-amber-600" />
-          <StatMini label="Finis" value={stats.termines} color="text-emerald-600" />
-        </div> */}
+        {/* Optional: Add stats cards here */}
+        <div className="flex gap-4">
+          
+         
+        </div>
       </div>
 
       {/* Filters & Search Bar */}
@@ -136,135 +182,210 @@ const EntrepriseStagaire: React.FC = () => {
             <Search className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 w-4 h-4" />
             <input 
               type="text" 
-              placeholder="Rechercher par nom ou offre..." 
+              placeholder="Rechercher par nom, offre ou statut..." 
               className="w-full pl-9 pr-4 py-2 bg-white border border-slate-200 rounded-xl focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none transition-all text-sm"
               value={searchQuery}
-              onChange={(e) => setSearchQuery(e.target.value)}
+              onChange={handleSearch}
             />
           </div>
-          <div className="flex gap-2 overflow-x-auto pb-1 md:pb-0">
-            {/* {(['all', 'En attente', 'En cours', 'Terminé', 'Archivé'] as const).map((s) => (
-              <button
-                key={s}
-                onClick={() => {}}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
-                  filter === s
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:border-blue-200'
-                }`}
-              >
-                {s === 'all' ? 'Tous les stages' : s}
-              </button>
-            ))} */}
+          <div className="flex items-center gap-2">
+            <span className="text-sm text-slate-600 whitespace-nowrap">Afficher:</span>
+            <select 
+              value={pageSize}
+              onChange={(e) => {
+                setPageSize(Number(e.target.value));
+                setCurrentPage(1);
+              }}
+              className="px-3 py-2 bg-white border border-slate-200 rounded-lg text-slate-900 focus:ring-2 focus:ring-blue-500/20 focus:border-blue-500 outline-none text-sm"
+            >
+              <option value="5">5</option>
+              <option value="10">10</option>
+              <option value="20">20</option>
+              <option value="50">50</option>
+            </select>
           </div>
         </div>
 
         {/* Table Container */}
-        <div className="overflow-x-auto">
+        <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
           <table className="w-full border-collapse min-w-[1000px]">
             <thead>
               <tr className="text-left bg-slate-50/80">
-                <th className="px-6 py-4 text-[11px] font-black text-slate-500 uppercase tracking-widest border-b border-slate-100">Stagiaire</th>
-                <th className="px-6 py-4 text-[11px] font-black text-slate-500 uppercase tracking-widest border-b border-slate-100">Offre & Département</th>
-                <th className="px-6 py-4 text-[11px] font-black text-slate-500 uppercase tracking-widest border-b border-slate-100">Période</th>
-                <th className="px-6 py-4 text-[11px] font-black text-slate-500 uppercase tracking-widest border-b border-slate-100 text-center">Statut</th>
-                <th className="px-6 py-4 text-[11px] font-black text-slate-500 uppercase tracking-widest border-b border-slate-100 text-center">Notes / 20</th>
-                <th className="px-6 py-4 text-[11px] font-black text-slate-500 uppercase tracking-widest border-b border-slate-100 text-right">Actions</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Stagiaire</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Offre & Titre</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Matricule</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">Période</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider text-center">Statut</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider text-center">Notes / 20</th>
+                <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider text-right">Actions</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-50">
-              {stages.map((stage) => (
-                <tr key={stage.id} className="hover:bg-slate-50 transition-colors group">
-                  <td className="px-6 py-4">
-                    <div className="flex items-center gap-3">
-                      {/* <img src={stage.etudiantDetails.avatar} className="w-9 h-9 rounded-full object-cover ring-2 ring-white" alt="" /> */}
-                      <div>
-                        <div className="text-sm font-bold text-slate-900">{stage.name}</div>
-                        {/* <div className="text-xs text-slate-500 font-medium">{stage..email}</div> */}
+            <tbody className="w-full">
+              {paginatedStages.length > 0 ? (
+                paginatedStages.map((stage) => (
+                  <tr key={stage.id} className="hover:bg-slate-50 transition-colors group">
+                    <td className="px-6 py-4">
+                      <div className="flex items-center gap-3">
+                        <div>
+                          <div className="text-sm font-bold text-slate-900">{stage.name}</div>
+                        </div>
                       </div>
-                    </div>
-                  </td>
-                  <td className="px-6 py-4">
-                    <div className="text-sm font-semibold text-slate-800">{stage.titreOffre}</div>
-                    {/* <div className="text-[10px] font-bold text-blue-600 uppercase tracking-tight">{stage.offreDetails.departement}</div> */}
-                  </td>
-                  <td className="px-6 py-4">
-                    <div className="flex items-center gap-1.5 text-xs text-slate-600 font-medium">
-                      <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                      {/* {new Date(stage.dateDebut).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' })} */}
-                    </div>
-                  </td>
-                  <td className="px-6 py-4 text-center">
-                    <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-black border uppercase tracking-wider ${getStatutStyles(stage.statut)}`}>
-                      {stage.statut}
-                    </span>
-                  </td>
-                  <td className="px-6 py-4">
-                    <div className="flex items-center justify-center gap-2">
-                      <NoteBadge label="Ent." note={stage.noteEntreprise} color="blue" />
-                    </div>
-                  </td>
-                  <td className="px-6 py-4 text-right">
-                    <div className="flex items-center  justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                        {/* <ActionButton 
-                            onClick={() =>{}}
-                            icon={<CheckCircle className="w-4 h-4" />}
-                            color="text-blue-600 hover:bg-blue-50"
-                            tooltip="Terminer"
-                          /> */}
-                          <ActionButton 
-                            onClick={() => { setSelectedStage(stage); setShowNoteModal(true); }}
-                            icon={<NotebookIcon className="w-4 h-4" />}
-                            color="text-amber-600 hover:bg-amber-50"
-                            tooltip="Noter"
-                          />
-                      {/* {stage.statut === 'En attente' && (
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="text-sm font-semibold text-slate-800">{stage.titreOffre}</div>
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="text-sm font-semibold text-slate-800">{stage.matricule}</div>
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="flex items-center gap-1.5 text-xs text-slate-600 font-medium">
+                        <Calendar className="w-3.5 h-3.5 text-slate-400" />
+                      
+                          <span>
+                           {stage.periode}
+                          </span>
+                        
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 text-center">
+                      <span className={`inline-flex items-center px-2.5 py-1 rounded-full text-[10px] font-black border uppercase tracking-wider ${getStatutStyles(stage.statut)}`}>
+                        {stage.statut}
+                      </span>
+                    </td>
+                    <td className="px-6 py-4">
+                      <div className="flex items-center justify-center gap-2">
+                        <NoteBadge label="Ent." note={stage.noteEntreprise} color="blue" />
+                      </div>
+                    </td>
+                    <td className="px-6 py-4 text-right">
+                      <div className="flex items-center justify-end gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
                         <ActionButton 
-                          onClick={() => {}}
-                          icon={<CheckCircle className="w-4 h-4" />}
-                          color="text-emerald-600 hover:bg-emerald-50"
-                          tooltip="Accepter"
+                          onClick={() => { 
+                            setSelectedStage(stage); 
+                            setShowNoteModal(true); 
+                            setNote(stage.noteEntreprise?.toString() || ''); 
+                          }}
+                          icon={<NotebookIcon className="w-4 h-4" />}
+                          color="text-amber-600 hover:bg-amber-50"
+                          tooltip={stage.noteEntreprise ? "Modifier la note" : "Ajouter une note"}
                         />
-                      )} */}
-                      {/* {stage.statut === 'En cours' && (
-                        <>
-                          <ActionButton 
-                            onClick={() =>{}}
-                            icon={<CheckCircle className="w-4 h-4" />}
-                            color="text-blue-600 hover:bg-blue-50"
-                            tooltip="Terminer"
-                          />
-                          <ActionButton 
-                            onClick={() => { setSelectedStage(stage); setShowNoteModal(true); }}
-                            icon={<Star className="w-4 h-4" />}
-                            color="text-amber-600 hover:bg-amber-50"
-                            tooltip="Noter"
-                          />
-                        </>
-                      )} */}
-
-                      {/* {stage.statut === 'Terminé' && (
-                        <ActionButton 
-                          onClick={() => handleArchive(stage.id)}
-                          icon={<Archive className="w-4 h-4" />}
-                          color="text-slate-600 hover:bg-slate-100"
-                          tooltip="Archiver"
-                        />
-                      )} */}
-                      {/* <a 
-                        href={stage.etudiantDetails.cv} 
-                        target="_blank" 
-                        className="p-2 text-slate-400 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-all"
-                        title="Voir CV"
-                      >
-                        <Download className="w-4 h-4" />
-                      </a> */}
-                    </div>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              ) : (
+                <tr>
+                  <td colSpan={6} className="px-6 py-8 text-center text-slate-500">
+                    {searchQuery ? 'Aucun stage ne correspond à votre recherche' : 'Aucun stage trouvé'}
                   </td>
                 </tr>
-              ))}
+              )}
             </tbody>
           </table>
+          
+          {/* Pagination */}
+          {filteredStages.length > 0 && (
+            <div className="bg-gray-50 px-4 py-3 border-t border-gray-200">
+              <div className="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                <div className="flex items-center gap-4">
+                  <div className="text-sm text-gray-700">
+                    <span className="font-medium">Résultats :</span>{' '}
+                    {((currentPage - 1) * pageSize) + 1} -{' '}
+                    {Math.min(currentPage * pageSize, filteredStages.length)}{' '}
+                    sur {filteredStages.length} stages
+                  </div>
+                </div>
+                
+                <div className="flex items-center gap-1">
+                  {/* First Page */}
+                  <button
+                    onClick={() => handlePageChange(1)}
+                    disabled={currentPage === 1}
+                    className="p-2 border border-gray-300 rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white transition-colors"
+                    title="Première page"
+                  >
+                    <ChevronsLeft className="w-4 h-4" />
+                  </button>
+                  
+                  {/* Previous Page */}
+                  <button
+                    onClick={() => handlePageChange(currentPage - 1)}
+                    disabled={currentPage === 1}
+                    className="p-2 border border-gray-300 rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white transition-colors"
+                    title="Page précédente"
+                  >
+                    <ChevronLeft className="w-4 h-4" />
+                  </button>
+                  
+                  {/* Page Numbers */}
+                  {(() => {
+                    const pages = [];
+                    const maxVisible = 5;
+                    let start = Math.max(1, currentPage - Math.floor(maxVisible / 2));
+                    let end = Math.min(totalPages, start + maxVisible - 1);
+                    
+                    if (end - start + 1 < maxVisible) {
+                      start = Math.max(1, end - maxVisible + 1);
+                    }
+                    
+                    for (let i = start; i <= end; i++) {
+                      pages.push(
+                        <button
+                          key={i}
+                          onClick={() => handlePageChange(i)}
+                          className={`min-w-[40px] px-3 py-2 border text-sm transition-colors ${
+                            currentPage === i
+                              ? 'bg-blue-600 text-white border-blue-600'
+                              : 'border-gray-300 hover:bg-gray-50'
+                          }`}
+                        >
+                          {i}
+                        </button>
+                      );
+                    }
+                    
+                    if (start > 1) {
+                      pages.unshift(
+                        <span key="start-ellipsis" className="px-2 text-gray-500">
+                          ...
+                        </span>
+                      );
+                    }
+                    
+                    if (end < totalPages) {
+                      pages.push(
+                        <span key="end-ellipsis" className="px-2 text-gray-500">
+                          ...
+                        </span>
+                      );
+                    }
+                    
+                    return pages;
+                  })()}
+                  
+                  {/* Next Page */}
+                  <button
+                    onClick={() => handlePageChange(currentPage + 1)}
+                    disabled={currentPage === totalPages}
+                    className="p-2 border border-gray-300 rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white transition-colors"
+                    title="Page suivante"
+                  >
+                    <ChevronRight className="w-4 h-4" />
+                  </button>
+                  
+                  {/* Last Page */}
+                  <button
+                    onClick={() => handlePageChange(totalPages)}
+                    disabled={currentPage === totalPages}
+                    className="p-2 border border-gray-300 rounded disabled:opacity-50 disabled:cursor-not-allowed hover:bg-white transition-colors"
+                    title="Dernière page"
+                  >
+                    <ChevronsRight className="w-4 h-4" />
+                  </button>
+                </div>
+              </div>
+            </div>
+          )}
         </div>
       </div>
 
@@ -274,26 +395,61 @@ const EntrepriseStagaire: React.FC = () => {
           <div className="bg-white rounded-2xl max-w-sm w-full shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200 border border-slate-100">
             <div className="p-6">
               <div className="flex justify-between items-start mb-4">
-                <h2 className="text-xl font-black text-slate-900">Évaluation</h2>
+                <h2 className="text-xl font-black text-slate-900">
+                  {selectedStage.noteEntreprise ? 'Modifier la note' : 'Ajouter une note'}
+                </h2>
                 <button onClick={() => setShowNoteModal(false)} className="p-1 hover:bg-slate-100 rounded-full transition-colors">
                   <X className="w-5 h-5 text-slate-400" />
                 </button>
               </div>
-              <p className="text-sm text-slate-500 mb-6">Attribuez une note de performance à <strong>{selectedStage.name}</strong>.</p>
+              <p className="text-sm text-slate-500 mb-6">
+                Attribuez une note de performance à <strong>{selectedStage.name}</strong>.
+              </p>
+              
+              {noteError && (
+                <div className="mb-4 p-3 bg-red-50 border border-red-200 rounded-lg text-red-600 text-sm">
+                  {noteError}
+                </div>
+              )}
               
               <form onSubmit={handleAddNote} className="space-y-6">
                 <div className="relative">
                   <input
-                    type="number" step="0.5" min="0" max="20" autoFocus placeholder="0.0"
-                    value={note} onChange={(e) => setNote(e.target.value)}
-                    className="w-full text-center text-5xl font-black py-4 bg-slate-50 border-2 border-slate-100 rounded-2xl focus:border-blue-500 outline-none text-blue-600 transition-all"
+                    type="number" 
+                    step="0.5" 
+                    min="0" 
+                    max="20" 
+                    autoFocus 
+                    placeholder="0.0"
+                    value={note} 
+                    onChange={(e) => {
+                      setNote(e.target.value);
+                      if (noteError) setNoteError('');
+                    }}
+                    className={`w-full text-center text-5xl font-black py-4 bg-slate-50 border-2 rounded-2xl focus:outline-none transition-all ${
+                      noteError 
+                        ? 'border-red-300 text-red-600' 
+                        : 'border-slate-100 text-blue-600 focus:border-blue-500'
+                    }`}
                     required
                   />
                   <span className="absolute bottom-2 right-4 text-xs font-bold text-slate-300">/ 20</span>
                 </div>
-                <button type="submit" className="w-full bg-slate-900 text-white py-3 rounded-xl font-bold hover:bg-black transition-all shadow-lg shadow-slate-200">
-                  Enregistrer la note
-                </button>
+                <div className="flex gap-3">
+                  <button 
+                    type="button"
+                    onClick={() => setShowNoteModal(false)}
+                    className="flex-1 bg-slate-100 text-slate-700 py-3 rounded-xl font-bold hover:bg-slate-200 transition-all"
+                  >
+                    Annuler
+                  </button>
+                  <button 
+                    type="submit" 
+                    className="flex-1 bg-slate-900 text-white py-3 rounded-xl font-bold hover:bg-black transition-all shadow-lg shadow-slate-200"
+                  >
+                    Enregistrer
+                  </button>
+                </div>
               </form>
             </div>
           </div>
@@ -303,18 +459,11 @@ const EntrepriseStagaire: React.FC = () => {
   );
 };
 
-const StatMini = ({ label, value, color }: { label: string, value: number, color: string }) => (
-  <div className="bg-white px-4 py-2 rounded-xl border border-slate-100 shadow-sm flex flex-col min-w-[80px]">
-    <span className="text-[9px] font-black text-slate-400 uppercase tracking-tighter">{label}</span>
-    <span className={`text-lg font-black ${color}`}>{value}</span>
-  </div>
-);
-
 const NoteBadge = ({ label, note, color }: { label: string, note: number | null | undefined, color: 'blue' | 'purple' }) => (
-  <div className={`flex flex-col items-center justify-center w-11 h-11 rounded-xl border ${note ? (color === 'blue' ? 'bg-blue-50 border-blue-100' : 'bg-purple-50 border-purple-100') : 'bg-slate-50 border-slate-100 opacity-40'}`}>
+  <div className={`flex flex-col items-center justify-center w-11 h-11 rounded-xl border ${note !== undefined && note !== null ? (color === 'blue' ? 'bg-blue-50 border-blue-100' : 'bg-purple-50 border-purple-100') : 'bg-slate-50 border-slate-100 opacity-40'}`}>
     <span className="text-[7px] font-black uppercase text-slate-400 leading-none mb-0.5">{label}</span>
-    <span className={`text-xs font-black ${note ? (color === 'blue' ? 'text-blue-700' : 'text-purple-700') : 'text-slate-300'}`}>
-      {note ?? '-'}  {note ==null ? "Pas Note": note}
+    <span className={`text-xs font-black ${note !== undefined && note !== null ? (color === 'blue' ? 'text-blue-700' : 'text-purple-700') : 'text-slate-300'}`}>
+      {note !== undefined && note !== null ? note.toFixed(1) : '-'}
     </span>
   </div>
 );

@@ -15,6 +15,7 @@ export type Stage= {
   entrepriseName: string;
   titreOffre: string;
   statut: string;
+  periode:string;
   noteEntreprise?: number;
   noteJury?: number;
   noteFinale?: number;
@@ -29,4 +30,21 @@ export type Etudiant ={
   niveau: string;
   competences: string[];
   cv?: string;
+}
+
+
+export interface Experience {
+  company: string;
+  role: string;
+  period: string;
+  description: string;
+  status: 'Current' | 'Previous' | string;
+}
+
+export interface PortfolioData {
+  name: string;
+  title: string;
+  bio: string[];
+  expertise: string[];
+  experiences: Experience[];
 }

@@ -1,16 +1,22 @@
+from django.conf import settings
 from django.shortcuts import render
 
-from rest_framework.decorators import api_view
+from rest_framework.decorators import api_view , authentication_classes, permission_classes
 from rest_framework.response import Response
 from rest_framework import status
+
+from etudiant.serializers import EtudiantSerializerDetail
 from .models import Etudiant, Entreprise, Administrateur, OffreEtudiant, OffreStage, Stage, ConventionStage, AttestationStage
 from .serializers import (
-    EtudiantSerializer, EntrepriseSerializer, AdministrateurSerializer, MyTokenObtainPairSerializer, OffreStageEtudiantSerialize, OffreStageEtudiantSerializer,
-    OffreStageSerializer, StageSerializer, ConventionStageSerializer, AttestationStageSerializer, StageSerializerDetails
+    EntrepriseSerializerDetail, EtudiantSerializer, EntrepriseSerializer, AdministrateurSerializer, MyTokenObtainPairSerializer, OffreStageEtudiantSerialize, OffreStageEtudiantSerializer,
+    OffreStageSerializer, OffreStageSerializerDetail, StageSerializer, ConventionStageSerializer, AttestationStageSerializer, StageSerializerDetails
 )
+from django.db.models import Q ,Exists, OuterRef
 
+from rest_framework_simplejwt.authentication import JWTAuthentication
+from rest_framework.permissions import IsAuthenticated
 
-
+from django.shortcuts import get_object_or_404
 
 
 # app/views.py
@@ -19,11 +25,95 @@ from rest_framework.response import Response
 from adminnistrateur.models import CustomUser
 
 
+from rest_framework.pagination import PageNumberPagination
 
 from rest_framework_simplejwt.views import TokenObtainPairView
 
+class StandardResultsSetPagination(PageNumberPagination):
+    page_size = 10  # Nombre d'éléments par page
+    page_size_query_param = 'page_size'
+    max_page_size = 100
+
+
+    def get_paginated_response(self, data):
+            return Response({
+                'results': data,
+                'pagination': {
+                    'count': self.page.paginator.count,
+                    'total_pages': self.page.paginator.num_pages,
+                    'current_page': self.page.number,
+                    'page_size': self.page_size,
+                    'next': self.get_next_link(),
+                    'previous': self.get_previous_link(),
+                }
+            })
+
+
 class MyTokenObtainPairView(TokenObtainPairView):
     serializer_class = MyTokenObtainPairSerializer
+    
+    # def post(self, request, *args, **kwargs):
+    #     response = super().post(request, *args, **kwargs)
+        
+    #     # Récupérer les tokens depuis la réponse
+    #     access_token = response.data.get('access')
+    #     refresh_token = response.data.get('refresh')
+        
+    #     if access_token:
+    #         # Créer une réponse personnalisée avec cookies HTTP-only
+    #         custom_response = self.get_response_with_cookies(
+    #             access_token, 
+    #             refresh_token,
+    #             response.data
+    #         )
+    #         return custom_response
+        
+    #     return response
+    
+    # def get_response_with_cookies(self, access_token, refresh_token, data):
+    #     from django.http import JsonResponse
+        
+    #     response = JsonResponse({
+    #         'success': True,
+    #         'message': 'Connexion réussie',
+    #         'user': data.get('user'),
+    #         'user_type': data.get('user_type')
+    #     })
+        
+    #     # Cookie HTTP-only pour le token d'accès
+    #     response.set_cookie(
+    #         key='access_token',
+    #         value=access_token,
+    #         httponly=True,
+    #         secure=settings.DEBUG is False,  # True en production
+    #         samesite='Lax',
+    #         max_age=60*60*24,  # 24 heures (par défaut de Simple JWT)
+    #         path='/'
+    #     )
+        
+    #     # Cookie HTTP-only pour le refresh token
+    #     response.set_cookie(
+    #         key='refresh_token',
+    #         value=refresh_token,
+    #         httponly=True,
+    #         secure=settings.DEBUG is False,
+    #         samesite='Lax',
+    #         max_age=60*60*24*7,  # 7 jours (par défaut de Simple JWT)
+    #         path='/api/token/refresh/'  # Limiter au endpoint de refresh
+    #     )
+        
+    #     # Cookie pour user_type (accessible en frontend)
+    #     response.set_cookie(
+    #         key='user_type',
+    #         value=data.get('user_type', ''),
+    #         httponly=False,
+    #         secure=settings.DEBUG is False,
+    #         samesite='Lax',
+    #         max_age=60*60*24,
+    #         path='/'
+    #     )
+        
+    #     return response
     
 @api_view(['POST'])
 def create_user(request):
@@ -133,18 +223,80 @@ def administrateur_detail(request, pk):
 # -----------------------
 # CRUD Étudiant
 # -----------------------
+
+
+
 @api_view(['GET', 'POST'])
 def etudiants_list(request):
     if request.method == 'GET':
-        etudiants = Etudiant.objects.all()
-        serializer = EtudiantSerializer(etudiants, many=True)
-        return Response(serializer.data)
+        # Récupérer les paramètres de filtrage
+        level = request.GET.get('level', '').strip()
+        stage = request.GET.get('stage', '').strip()
+        search = request.GET.get('search', '').strip()
+        page_size = request.GET.get('page_size', '10').strip()
+        
+        # Commencer avec tous les étudiants
+        queryset = Etudiant.objects.all()
+        
+        # Appliquer le filtre par niveau
+        if level:
+            queryset = queryset.filter(niveau=level)
+        
+        # Appliquer le filtre par statut de stage actuel
+        if stage:
+            # Sous-requête pour trouver les étudiants avec un stage EN COURS
+            stage_en_cours = Stage.objects.filter(
+                etudiant=OuterRef('pk'),
+                statut='En cours'
+            )
+            
+            if stage == 'En stage':
+                # Étudiants avec au moins un stage en cours
+                queryset = queryset.annotate(
+                    has_current_stage=Exists(stage_en_cours)
+                ).filter(has_current_stage=True)
+            
+            elif stage == 'Pas de stage':
+                # Étudiants sans stage en cours
+                queryset = queryset.annotate(
+                    has_current_stage=Exists(stage_en_cours)
+                ).filter(has_current_stage=False)
+        
+        # Appliquer la recherche
+        if search:
+            queryset = queryset.filter(
+                Q(nom__icontains=search) |
+                Q(prenom__icontains=search) |
+                Q(email__icontains=search) |
+                Q(matricule__icontains=search)
+            )
+        
+        # Pagination avec page_size personnalisé
+        paginator = StandardResultsSetPagination()
+        paginator.page_size = int(page_size) if page_size.isdigit() else 10
+        
+        result_page = paginator.paginate_queryset(queryset, request)
+        
+        # Sérialiser les données avec le contexte de la requête
+        serializer = EtudiantSerializerDetail(
+            result_page, 
+            many=True,
+            context={'request': request}  # Important pour générer les URLs absolues
+        )
+        
+        return paginator.get_paginated_response(serializer.data)
+    
     elif request.method == 'POST':
-        serializer = EtudiantSerializer(data=request.data , many=True)
+        serializer = EtudiantSerializer(
+            data=request.data,
+            context={'request': request}
+        )
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    
+
 
 @api_view(['GET', 'PUT', 'DELETE'])
 def etudiant_detail(request, pk):
@@ -169,12 +321,34 @@ def etudiant_detail(request, pk):
 # -----------------------
 # CRUD Entreprise
 # -----------------------
+
+
+    
+
+    
 @api_view(['GET', 'POST'])
 def entreprises_list(request):
     if request.method == 'GET':
+        # Récupération des paramètres de filtrage
+        search = request.GET.get('search', '')
+        
         entreprises = Entreprise.objects.all()
-        serializer = EntrepriseSerializer(entreprises, many=True)
-        return Response(serializer.data)
+        
+        # Filtre par recherche
+        if search:
+            entreprises = entreprises.filter(
+                Q(raisonSociale__icontains=search) |
+                Q(email__icontains=search) |
+                Q(domaineActivite__icontains=search)
+            )
+        
+                
+        # Pagination
+        paginator = StandardResultsSetPagination()
+        result_page = paginator.paginate_queryset(entreprises, request)
+        serializer = EntrepriseSerializer(result_page, many=True)
+        
+        return paginator.get_paginated_response(serializer.data)
     elif request.method == 'POST':
         try:
         # 1️⃣ Créer le CustomUser
@@ -206,7 +380,13 @@ def entreprises_list(request):
             return Response({"error": str(ve)}, status=status.HTTP_400_BAD_REQUEST)
         except Exception as e:
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
-        
+
+@api_view(['GET'])
+def entreprises_reaison_id(request):
+    if request.method == 'GET':
+        entreprises = Entreprise.objects.all()
+        serializer = EntrepriseSerializerDetail(entreprises, many=True)
+        return Response(serializer.data)      
 
 @api_view(['GET', 'PUT', 'DELETE'])
 def entreprise_detail(request, pk):
@@ -231,12 +411,82 @@ def entreprise_detail(request, pk):
 # -----------------------
 # CRUD OffreStage
 # -----------------------
+# @api_view(['GET', 'POST'])
+# def offres_list(request):
+#     if request.method == 'GET':
+#         offres = OffreStage.objects.all()
+#         serializer = OffreStageSerializerDetail(offres, many=True)
+#         return Response(serializer.data)
+#     elif request.method == 'POST':
+#         serializer = OffreStageSerializer(data=request.data)
+#         if serializer.is_valid():
+#             serializer.save()
+#             return Response(serializer.data, status=status.HTTP_201_CREATED)
+#         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+
 @api_view(['GET', 'POST'])
+# @authentication_classes([JWTAuthentication])
+# @permission_classes([IsAuthenticated])
 def offres_list(request):
     if request.method == 'GET':
-        offres = OffreStage.objects.all()
-        serializer = OffreStageSerializer(offres, many=True)
-        return Response(serializer.data)
+        # Récupérer tous les paramètres de requête
+        params = request.query_params
+        
+        # Initialiser le queryset
+        offres = OffreStage.objects.all().select_related('entreprise')
+        
+        # Appliquer les filtres
+        # Filtre par entreprise (raisonSociale)
+        entreprise_filter = params.get('entreprise', '').strip()
+        if entreprise_filter:
+            offres = offres.filter(
+                Q(entreprise__id=entreprise_filter)
+            )
+        
+        # Filtre par statut
+        status_filter = params.get('status', '').strip()
+        if status_filter:
+            offres = offres.filter(status__iexact=status_filter)
+        
+        # Filtre par niveau
+        niveau_filter = params.get('niveau', '').strip()
+        if niveau_filter:
+            offres = offres.filter(niveauDemande__iexact=niveau_filter)
+        
+        # Filtre de recherche globale
+        search_filter = params.get('search', '').strip()
+        if search_filter:
+            offres = offres.filter(
+                Q(titre__icontains=search_filter) |
+                Q(description__icontains=search_filter) |
+                Q(entreprise__raisonSociale__icontains=search_filter) |
+                Q(competencesRequises__icontains=search_filter)
+            )
+        
+        # Trier par date de création (plus récent d'abord)
+        offres = offres.order_by('-id')
+        
+        # Pagination
+        paginator = StandardResultsSetPagination()
+        
+        # Gérer la taille de page
+        page_size = params.get('page_size')
+        if page_size:
+            try:
+                paginator.page_size = int(page_size)
+            except ValueError:
+                pass
+        
+        # Paginer le queryset
+        result_page = paginator.paginate_queryset(offres, request)
+        
+        # Sérialiser les données
+        serializer = OffreStageSerializerDetail(result_page, many=True)
+        
+        # Retourner la réponse paginée
+        return paginator.get_paginated_response(serializer.data)
+    
     elif request.method == 'POST':
         serializer = OffreStageSerializer(data=request.data)
         if serializer.is_valid():
@@ -253,6 +503,39 @@ def offresEntreprise(request):
         serializer = OffreStageSerializer(offres, many=True)
         return Response(serializer.data)
     
+@api_view(['PUT'])
+# @permission_classes([IsAuthenticated])
+def update_offer_status(request, pk):
+    
+    try:
+        print(request.data
+              )
+        offre = get_object_or_404(OffreStage, pk=pk)
+        
+        
+        new_status = request.data.get('status')
+        
+        if new_status not in ['public', 'prive']:
+            return Response(
+                {'error': 'Le statut doit être "public" ou "prive".'},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+        
+        offre.status = new_status
+        offre.save()
+        
+        serializer = OffreStageSerializerDetail(offre)
+        return Response({
+            'message': f'Statut mis à jour avec succès en "{new_status}".',
+            'offre': serializer.data
+        }, status=status.HTTP_200_OK)
+        
+    except Exception as e:
+        return Response(
+            {'error': str(e)},
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR
+        )
+
 
 @api_view(['POST'])
 def offresEtudiant(request):
@@ -301,12 +584,55 @@ def offre_detail(request, pk):
 # -----------------------
 # CRUD Stage
 # -----------------------
-@api_view(['GET', 'POST'])
+@api_view(['GET'])
 def stages_list(request):
-    if request.method == 'GET':
-        stages = Stage.objects.all()
-        serializer = StageSerializerDetails(stages, many=True)
-        return Response(serializer.data)
+    if request.method =='GET':
+        queryset = Stage.objects.select_related(
+            'etudiant', 'offre__entreprise'
+        ).prefetch_related(
+            'convention', 'attestation'
+        )
+        
+        # 🔹 Récupération des paramètres GET
+        matricule = request.GET.get('matricule')
+        statut = request.GET.get('status')
+        has_attestation = request.GET.get('has_attestation')
+        has_convention = request.GET.get('has_convention')
+
+        # 🔹 Filtre par matricule étudiant
+        if matricule:
+            queryset = queryset.filter(
+                etudiant__matricule=matricule
+            )
+
+    
+
+        # 🔹 Filtre par statut de stage
+        if statut:
+            queryset = queryset.filter(statut=statut)
+
+        # 🔹 Seulement avec attestation
+        if has_attestation == 'true':
+            queryset = queryset.filter(attestation__isnull=False)
+
+        # 🔹 Seulement sans attestation
+        elif has_attestation == 'false':
+            queryset = queryset.filter(attestation__isnull=True)
+
+        # 🔹 Seulement avec convention
+        if has_convention == 'true':
+            queryset = queryset.filter(convention__isnull=False)
+
+        paginator = StandardResultsSetPagination()
+        result_page = paginator.paginate_queryset(queryset, request)
+        
+        # Sérialiser les données
+        serializer = StageSerializerDetails(result_page, many=True)
+        
+        # Retourner la réponse paginée
+        return paginator.get_paginated_response(serializer.data)
+    
+
     elif request.method == 'POST':
         serializer = StageSerializer(data=request.data)
         if serializer.is_valid():
@@ -405,3 +731,6 @@ def attestation_detail(request, pk):
     elif request.method == 'DELETE':
         attestation.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
+
+
+

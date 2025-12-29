@@ -29,10 +29,56 @@ class EtudiantSerializer(serializers.ModelSerializer):
         model = Etudiant
         fields = '__all__'
 
+
+# serializers.py
+
+
+class EtudiantSerializerDetail(serializers.ModelSerializer):
+    cv_url = serializers.SerializerMethodField()
+    stage_status = serializers.SerializerMethodField()
+    competences = serializers.JSONField(default=list)
+    
+    class Meta:
+        model = Etudiant
+        fields = [
+            'id', 'nom', 'prenom', 'email', 
+            'matricule', 'niveau', 'competences',
+            'cv_url', 'stage_status'
+        ]
+        extra_kwargs = {
+            'user': {'write_only': True}  # Cache l'ID user dans la réponse
+        }
+    
+    
+    def get_cv_url(self, obj):
+        """Retourne l'URL complète du CV"""
+        if obj.cv:
+            request = self.context.get('request')
+            if request is not None:
+                return request.build_absolute_uri(obj.cv.url)
+            # Fallback pour les cas où il n'y a pas de request
+            return f"http://127.0.0.1:8000{obj.cv.url}"
+        return None
+    
+    def get_stage_status(self, obj):
+        """Détermine si l'étudiant est actuellement en stage"""
+        from .models import Stage
+        has_current_stage = Stage.objects.filter(
+            etudiant=obj,
+            statut='En cours'
+        ).exists()
+        return 'En stage' if has_current_stage else 'Pas de stage'
+
+
 class EntrepriseSerializer(serializers.ModelSerializer):
     class Meta:
         model = Entreprise
         fields = '__all__'
+
+class EntrepriseSerializerDetail(serializers.ModelSerializer):
+    class Meta:
+        model = Entreprise
+        fields = ['id' , 'raisonSociale']
 
 class AdministrateurSerializer(serializers.ModelSerializer):
     class Meta:
@@ -46,6 +92,12 @@ class OffreStageSerializer(serializers.ModelSerializer):
     class Meta:
         model = OffreStage
         fields = '__all__'
+
+class OffreStageSerializerDetail(serializers.ModelSerializer):
+    entreprise=serializers.CharField(source='entreprise.raisonSociale')
+    class Meta:
+        model = OffreStage
+        fields = ['id','titre','duree','status','competencesRequises','niveauDemande','entreprise']
         
 class OffreStageEtudiantSerialize(serializers.ModelSerializer):
     etudiant = serializers.PrimaryKeyRelatedField(queryset=Etudiant.objects.all())
@@ -80,27 +132,31 @@ class StageSerializer(serializers.ModelSerializer):
 
 
 class StageSerializerDetails(serializers.ModelSerializer):
-    etudiant = serializers.CharField(source='etudiant.nom', read_only=True)
+    etudiant = serializers.SerializerMethodField()
     entreprise = serializers.CharField(source='offre.entreprise.raisonSociale', read_only=True)
     periode = serializers.CharField(source='offre.duree', read_only=True)
     has_convention = serializers.SerializerMethodField()
     has_attestation = serializers.SerializerMethodField()
+    matricule=serializers.CharField(source='etudiant.matricule', read_only=True)
 
     class Meta:
         model = Stage
-        fields = [
+        fields = [ 'matricule',
             'etudiant', 'entreprise', 'statut', 'periode',
             'noteEntreprise', 'noteJury', 'noteFinale',
             'has_convention', 'has_attestation'
         ]
-
+    def get_etudiant(self , obj) :
+         
+         return f"{obj.etudiant.nom}  {obj.etudiant.prenom}"
+    
     def get_has_convention(self, obj):
         # True si la convention existe et est signée
-        return hasattr(obj, 'convention') and obj.convention.estSignee
+        return hasattr(obj, 'convention') and obj.convention.id
 
     def get_has_attestation(self, obj):
         # True si l'attestation existe
-        return hasattr(obj, 'attestation') and obj.attestation.fichier
+        return hasattr(obj, 'attestation') and obj.attestation.id
 
 class ConventionStageSerializer(serializers.ModelSerializer):
     class Meta:

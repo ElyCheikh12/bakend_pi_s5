@@ -18,29 +18,35 @@ class OffreStageEtudiantSerializer(serializers.ModelSerializer):
     nom = serializers.SerializerMethodField()
     cv=serializers.SerializerMethodField()
     email=serializers.CharField(source='etudiant.email')
+    idEtd=serializers.CharField(source='etudiant.id')
     class Meta:
         model = OffreEtudiant
-        fields = ['id', 'nom', 'email' ,'cv']
+        fields = ['id', 'nom', 'email' ,'cv', 'idEtd']
 
     def get_nom(self, obj):
-        if obj.etudiant:
-            return f"{obj.etudiant.nom} {obj.etudiant.prenom}"
-        return None
+            if obj.etudiant:
+                return f"{obj.etudiant.nom} {obj.etudiant.prenom}"
+            return None
     def get_cv(self, obj):
-        if obj.etudiant and obj.etudiant.cv:
-            request = self.context.get('request')
-            cv_url = obj.etudiant.cv.url
-            return request.build_absolute_uri(cv_url)
-        return None
+            """Retourne l'URL complète du CV"""
+            if obj.etudiant.cv:
+                request = self.context.get('request')
+                if request is not None:
+                    return request.build_absolute_uri(obj.etudiant.cv.url)
+                # Fallback pour les cas où il n'y a pas de request
+                return f"http://127.0.0.1:8000{obj.etudiant.cv.url}"
+            return None
     
 
 
 class StagaireSerializer(serializers.ModelSerializer):
     name=serializers.SerializerMethodField()
     titreOffre=serializers.CharField(source='offre.titre')
+    matricule=serializers.CharField(source='etudiant.matricule')
+    periode=serializers.CharField(source='offre.duree')
     class Meta:
         model = Stage
-        fields=['id','name' , 'titreOffre' , 'noteEntreprise' , 'statut']
+        fields=['id','name' , 'periode' , 'matricule' , 'titreOffre' , 'noteEntreprise' , 'statut']
 
     def get_name(self, obj):
         if obj.etudiant:

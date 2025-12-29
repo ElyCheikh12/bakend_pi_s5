@@ -7,6 +7,7 @@ import type {
   Offer,
   Stage,
   CompanyForm,
+  PaginatedResponse,
 //   InternshipOffer,
 //   Internship,
 //   Application,
@@ -186,26 +187,31 @@ class ApiService {
   /**
    * Récupérer la liste des étudiants avec filtres
    */
-  async getStudents(params?: {
-    page?: number;
-    search?: string;
-    level?: string;
-    specialization?: string;
-    ordering?: string;
-  }) {
-    const { data } = await this.api.get<Student[]>('/etudiants/', {
-      params,
-    });
-    return data;
-  }
+async getStudents(params?: {
+  page?: number;
+  level?: string;
+  stage?: string;
+  search?: string;
+  page_size?: number;
+}): Promise<PaginatedResponse<Student>> {
+  const queryParams: any = {
+    page: params?.page || 1,
+  };
 
-  /**
-   * Récupérer un étudiant par ID
-   */
-  async getStudent(id: string) {
-    const { data } = await this.api.get<Student>(`/students/${id}/`);
-    return data;
-  }
+  // Ajouter les paramètres seulement s'ils ont une valeur
+  if (params?.level) queryParams.level = params.level;
+  if (params?.stage) queryParams.stage = params.stage;
+  if (params?.search) queryParams.search = params.search;
+  if (params?.page_size) queryParams.page_size = params.page_size;
+
+  const  data = await this.api.get<PaginatedResponse<Student>>('/etudiants/', {
+    params: queryParams,
+  });
+  console.log(data)
+  return data.data;
+}
+
+ 
 
   /**
    * Créer un nouvel étudiant
@@ -260,14 +266,17 @@ class ApiService {
   /**
    * Récupérer la liste des entreprises avec filtres
    */
-  async getCompanies(params?: {
+ async getCompanies(params?: {
     page?: number;
     search?: string;
     sector?: string;
     city?: string;
     is_verified?: boolean;
+    limit?: number;
+    sortBy?: string;
+    sortOrder?: string;
   }) {
-    const { data } = await this.api.get<Company[]>('/entreprises/', {
+    const { data } = await this.api.get<PaginatedResponse<Company>>('/entreprises/', {
       params,
     });
     return data;
@@ -325,28 +334,74 @@ class ApiService {
   /**
    * Récupérer la liste des offres avec filtres
    */
-  async getOffers(params?: {
-    page?: number;
-    search?: string;
-    company?: string;
-    level?: string;
-    status?: string;
-    is_remote?: boolean;
-  }) {
-    const { data } = await this.api.get<Offer[]>(
-      '/offres/',
-      { params }
-    );
-    return data;
+async getOffers(params?: {
+  page?: number;
+  page_size?: number;
+  search?: string;
+  entreprise?: number;
+  niveau?: string;
+  status?: string;
+  ordering?: string;
+}): Promise<PaginatedResponse<Offer>>{
+  const response = await this.api.get<PaginatedResponse<Offer>>('/offres/', { params });
+  console.log(response);
+  
+     return response.data;
+}
+
+async updateOfferStatus(id: number, status: 'public' | 'prive'): Promise<{message: string; offre: Offer}> {
+  try {
+    const response = await this.api.put<{message: string; offre: Offer}>(
+      `/offres/${id}/status/`, {
+       status 
+  });
+    return response.data;
+  } catch (error: any) {
+    console.error('Erreur lors de la mise à jour du statut:', error);
+    
+    if (error.response) {
+      const errorMessage = error.response.data?.error || error.response.data?.detail || 'Erreur inconnue';
+      throw new Error(`Erreur ${error.response.status}: ${errorMessage}`);
+    } else if (error.request) {
+      throw new Error('Pas de réponse du serveur. Vérifiez votre connexion.');
+    } else {
+      throw new Error('Erreur de configuration de la requête.');
+    }
   }
+}
+
+async deleteOffer(id: number): Promise<void> {
+  try {
+    await this.api.delete(`/offres/${id}/`);
+  } catch (error: any) {
+    console.error('Erreur lors de la suppression:', error);
+    
+    if (error.response) {
+      const errorMessage = error.response.data?.error || error.response.data?.detail || 'Erreur inconnue';
+      throw new Error(`Erreur ${error.response.status}: ${errorMessage}`);
+    } else if (error.request) {
+      throw new Error('Pas de réponse du serveur. Vérifiez votre connexion.');
+    } else {
+      throw new Error('Erreur de configuration de la requête.');
+    }
+  }
+}
+
+
+async getEntreprises(): Promise<Array<{ id: number; raisonSociale: string }>> {
+  const response = await this.api.get('/entreprises_reaison_id/');
+  return response.data;
+}
+
+
 
   /**
    * Récupérer une offre par ID
    */
-  async getOffer(id: string) {
-    const { data } = await this.api.get<Offer>(`/offers/${id}/`);
-    return data;
-  }
+  // async getOffer(id: string) {
+  //   const { data } = await this.api.get<Offer>(`/offers/${id}/`);
+  //   return data;
+  // }
 
   /**
    * Créer une nouvelle offre
@@ -370,9 +425,6 @@ class ApiService {
   /**
    * Supprimer une offre
    */
-  async deleteOffer(id: string) {
-    await this.api.delete(`/offers/${id}/`);
-  }
 
   /**
    * Récupérer les candidatures pour une offre
@@ -391,20 +443,31 @@ class ApiService {
   /**
    * Récupérer la liste des stages avec filtres
    */
-  async getInternships(params?: {
-    page?: number;
-    search?: string;
-    status?: string;
-    student?: string;
-    company?: string;
-    ordering?: string;
-  }) {
-    const { data } = await this.api.get<Stage[]>(
-      '/stages/',
-      { params }
-    );
-    return data;
-  }
+async getInternships(params?: {
+  page?: number;
+  search?: string;
+  status?: string;
+  student?: string;
+  page_size?: number;
+  matricule?:string;
+}): Promise<PaginatedResponse<Stage>> {
+  const queryParams: any = {
+    page: params?.page || 1,
+  };
+
+  if (params?.search) queryParams.search = params.search;
+  if (params?.status) queryParams.status = params.status;
+  if (params?.student) queryParams.student = params.student;
+  if (params?.page_size) queryParams.page_size = params.page_size;
+  if (params?.matricule) queryParams.matricule = params.matricule;
+  
+
+  const { data } = await this.api.get<PaginatedResponse<Stage>>('/stages/', {
+    params: queryParams,
+  });
+  
+  return data;
+}
 
   /**
    * Récupérer un stage par ID

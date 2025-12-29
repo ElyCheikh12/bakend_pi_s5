@@ -43,12 +43,15 @@ class CustomUser(AbstractUser):
 class Etudiant(models.Model):
     nom = models.CharField(max_length=100)
     prenom = models.CharField(max_length=100)
-    email = models.EmailField(unique=True)
+    email = models.EmailField(unique=True , max_length=100)
+    matricule=models.CharField(unique=True , max_length=100)
     niveau = models.CharField(max_length=10, choices=[('L1','L1'),('L2','L2'),('L3','L3')])
     competences = models.JSONField(default=list)
     cv = models.FileField(upload_to='cvs/' , null=True, blank=True)
     user = models.OneToOneField(CustomUser, on_delete=models.CASCADE, related_name='etudiant')
 
+    
+    
 
     def __str__(self):
         return f"{self.nom} {self.prenom}"
@@ -90,7 +93,7 @@ class OffreStage(models.Model):
     niveauDemande = models.CharField(max_length=10, choices=[('L1','L1'),('L2','L2'),('L3','L3')])
     entreprise = models.ForeignKey(Entreprise, on_delete=models.CASCADE, related_name='offres')
     # date=models.DateField(auto_now_add=True)
-    # status public or prive = models.CharField(max_length=10, choices=[('Public','Public'),('Privé','Privé')], default='Public')
+    status = models.CharField(max_length=10, choices=[('Public','Public'),('Prive','Prive')], default='Prive')
 
     def __str__(self):
         return self.titre

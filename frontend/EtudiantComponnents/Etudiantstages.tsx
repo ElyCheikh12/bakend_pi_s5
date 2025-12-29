@@ -41,35 +41,13 @@ const Etudiantstages: React.FC = () => {
     }
   };
 
-  const showToast = (message: string, type: 'success' | 'error' = 'success') => {
-    setToast({ message, type });
-    setTimeout(() => setToast(null), 3000);
-  };
 
-//   const handleUpdateStatut = async (stageId: number, newStatut: StatutStage) => {
-//     setStages(prev => prev.map(s => s.id === stageId ? { ...s, statut: newStatut } : s));
-//     showToast(`Le statut a été mis à jour vers: ${newStatut}`);
-//   };
 
-  const handleAddNote = async (e: React.FormEvent) => {
-    e.preventDefault();
-    if (!selectedStage) return;
-    const n = parseFloat(note);
-    if (isNaN(n) || n < 0 || n > 20) {
-      showToast('Veuillez entrer une note valide entre 0 et 20.', 'error');
-      return;
-    }
-    setStages(prev => prev.map(s => s.id === selectedStage.id ? { ...s, noteEntreprise: n } : s));
-    showToast('Note enregistrée avec succès !');
-    setShowNoteModal(false);
-    setSelectedStage(null);
-    setNote('');
-  };
 
-  const handleArchive = (stageId: number) => {
-    if (!confirm('Êtes-vous sûr de vouloir archiver ce stage ?')) return;
-    // handleUpdateStatut(stageId, 'Archivé');
-  };
+
+
+
+ 
 
   const stats = useMemo(() => ({
     total: stages.length,
@@ -78,14 +56,7 @@ const Etudiantstages: React.FC = () => {
     termines: stages.filter(s => s.statut === 'Terminé').length,
   }), [stages]);
 
-//   const filteredStages = stages.filter(stage => {
-//     const matchesFilter = filter === 'all';
-//     const matchesSearch = 
-//       stage.etudiantDetails.nom.toLowerCase().includes(searchQuery.toLowerCase()) ||
-//       stage.etudiantDetails.prenom.toLowerCase().includes(searchQuery.toLowerCase()) ||
-//       stage.offreDetails.titre.toLowerCase().includes(searchQuery.toLowerCase());
-//     return matchesFilter && matchesSearch;
-//   });
+
 
   const getStatutStyles = (statut: string) => {
     switch (statut) {
@@ -121,12 +92,7 @@ const Etudiantstages: React.FC = () => {
           <h1 className="text-3xl font-black text-slate-900 tracking-tight">Liste des Stagiaires</h1>
           <p className="text-slate-500">Gérez le cycle de vie de vos stagiaires en un coup d'œil.</p>
         </div>
-        {/* <div className="grid grid-cols-2 sm:grid-cols-4 gap-3">
-          <StatMini label="Tous" value={stats.total} color="text-slate-600" />
-          <StatMini label="Actifs" value={stats.enCours} color="text-blue-600" />
-          <StatMini label="Nouveaux" value={stats.enAttente} color="text-amber-600" />
-          <StatMini label="Finis" value={stats.termines} color="text-emerald-600" />
-        </div> */}
+      
       </div>
 
       {/* Filters & Search Bar */}
@@ -142,25 +108,11 @@ const Etudiantstages: React.FC = () => {
               onChange={(e) => setSearchQuery(e.target.value)}
             />
           </div>
-          <div className="flex gap-2 overflow-x-auto pb-1 md:pb-0">
-            {/* {(['all', 'En attente', 'En cours', 'Terminé', 'Archivé'] as const).map((s) => (
-              <button
-                key={s}
-                onClick={() => {}}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-all whitespace-nowrap ${
-                  filter === s
-                    ? 'bg-blue-600 text-white shadow-sm'
-                    : 'bg-white text-slate-600 border border-slate-200 hover:border-blue-200'
-                }`}
-              >
-                {s === 'all' ? 'Tous les stages' : s}
-              </button>
-            ))} */}
-          </div>
+        
         </div>
 
         {/* Table Container */}
-        <div className="overflow-x-auto">
+        <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
           <table className="w-full border-collapse min-w-[1000px]">
             <thead>
               <tr className="text-left bg-slate-50/80">
@@ -191,7 +143,7 @@ const Etudiantstages: React.FC = () => {
                   <td className="px-6 py-4">
                     <div className="flex items-center gap-1.5 text-xs text-slate-600 font-medium">
                       <Calendar className="w-3.5 h-3.5 text-slate-400" />
-                      {/* {new Date(stage.dateDebut).toLocaleDateString('fr-FR', { month: 'short', year: 'numeric' })} */}
+                      {stage.periode}
                     </div>
                   </td>
                   <td className="px-6 py-4 text-center">

@@ -1,3 +1,19 @@
+export interface PaginatedResponse<T> {
+  results: T[];
+  pagination: {
+    count: number;
+    total_pages: number;
+    current_page: number;
+    page_size: number;
+    has_next: boolean;
+    has_previous: boolean;
+    next_page_number: number | null;
+    previous_page_number: number | null;
+  };
+}
+
+
+
 export type OffreStage = {
   id?: string;
   titre: string;
@@ -47,6 +63,19 @@ export type Etudiant ={
   cv?: string;
 }
 
+export type EtudiantOffer ={
+  id: string;
+  nom: string;
+  idEtd:string;
+  prenom: string;
+  email: string;
+//   niveau: 'L1' | 'L2' | 'L3';
+  competences: string[];
+  cv?: string;
+}
+
+
+
 // interface OffreStage {
 //   id: number;
 //   titre: string;
@@ -67,7 +96,9 @@ export type Etudiant ={
 export type Stage= {
   id: number;
   name: number;
+  matricule:string;
   titreOffre: string;
+  periode:string;
   statut: string;
   noteEntreprise?: number;
 }

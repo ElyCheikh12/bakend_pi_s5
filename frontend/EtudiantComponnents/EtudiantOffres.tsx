@@ -140,23 +140,10 @@ const EtudiantOffres: React.FC = () => {
     handleCloseDialog();
   };
 
-//   const handlePartager = (offre: Offre) => {
-//     if (navigator.share) {
-//       navigator.share({
-//         title: offre.titre,
-//         text: `Découvre cette offre : ${offre.titre} chez ${offre.entreprise}`,
-//         url: window.location.href,
-//       });
-//     } else {
-//       navigator.clipboard.writeText(`${offre.titre} - ${offre.entreprise}`);
-//       alert('Lien copié dans le presse-papier !');
-//     }
-//   };
+
 
   const indexDerniereOffre = page * offresParPage;
   const indexPremiereOffre = indexDerniereOffre - offresParPage;
-//   const offresCourantes = offresFiltrees.slice(indexPremiereOffre, indexDerniereOffre);
-//   const nombrePages = Math.ceil(offresFiltrees.length / offresParPage);
 
   const resetFiltres = () => {
     setSearchTerm('');
@@ -209,103 +196,10 @@ const EtudiantOffres: React.FC = () => {
 
       <div className="container mx-auto px-4 py-6">
         {/* Barre de recherche et filtres */}
-        <div className="bg-white rounded-xl shadow-sm border p-4 mb-6">
-          <div className="flex flex-col lg:flex-row gap-4">
-            {/* Barre de recherche */}
-            <div className="flex-1">
-              <div className="relative">
-                <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
-                <input
-                  type="text"
-                  placeholder="Rechercher par titre, entreprise, compétences..."
-                  value={searchTerm}
-                  onChange={(e) => setSearchTerm(e.target.value)}
-                  className="w-full pl-10 pr-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
-                />
-              </div>
-            </div>
-
-            {/* Bouton filtres mobile */}
-            <button
-              onClick={() => setShowMobileFilters(!showMobileFilters)}
-              className="lg:hidden flex items-center justify-center gap-2 px-4 py-2 border border-gray-300 rounded-lg hover:bg-gray-50"
-            >
-              <Filter className="w-5 h-5" />
-              Filtres
-              {(domaineFiltre !== 'tous' || typeContratFiltre !== 'tous') && (
-                <span className="bg-blue-600 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
-                  !
-                </span>
-              )}
-            </button>
-
-            {/* Filtres desktop */}
-            <div className="hidden lg:flex gap-4">
-              <div className="w-48">
-                <select
-                  value={domaineFiltre}
-                  onChange={(e) => setDomaineFiltre(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
-                >
-                  <option value="tous">Tous les domaines</option>
-                  {domaines.map((domaine) => (
-                    <option key={domaine} value={domaine}>
-                      {domaine}
-                    </option>
-                  ))}
-                </select>
-              </div>
-              <div className="w-48">
-                <select
-                  value={typeContratFiltre}
-                  onChange={(e) => setTypeContratFiltre(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
-                >
-                  <option value="tous">Tous les contrats</option>
-                  {typesContrat.map((type) => (
-                    <option key={type} value={type}>
-                      {type}
-                    </option>
-                  ))}
-                </select>
-              </div>
-            </div>
-
-            {/* Bouton reset */}
-            {(searchTerm || domaineFiltre !== 'tous' || typeContratFiltre !== 'tous') && (
-              <button
-                onClick={resetFiltres}
-                className="hidden lg:flex items-center gap-2 px-4 py-2 text-gray-600 hover:text-gray-900"
-              >
-                <X className="w-5 h-5" />
-                Réinitialiser
-              </button>
-            )}
-          </div>
-
-          
-          
-        </div>
+       
         </div>
 
-        {/* Statistiques */}
-        <div className="flex justify-between items-center mb-6">
-          <div>
-            <p className="text-gray-600">
-              {/* <span className="font-semibold text-gray-900">{offresFiltrees.length}</span>  */}
-              {/* offre{offresFiltrees.length > 1 ? 's' : ''} disponible{offresFiltrees.length > 1 ? 's' : ''} */}
-            </p>
-          </div>
-          {(searchTerm || domaineFiltre !== 'tous' || typeContratFiltre !== 'tous') && (
-            <button
-              onClick={resetFiltres}
-              className="lg:hidden flex items-center gap-2 text-sm text-blue-600 hover:text-blue-800"
-            >
-              <X className="w-4 h-4" />
-              Réinitialiser
-            </button>
-          )}
-        </div>
+       
 
         {/* Liste des offres */}
         {offres.length === 0 ? (

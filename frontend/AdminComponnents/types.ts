@@ -16,25 +16,42 @@ password:string;
 }
 
 
-export  type Offer= {
-    id?:string;
-    titre:string;
-    description:string;
-    duree:string;
-    competencesRequises:string;
-    niveauDemande:string;
-    entreprise:string;
-    }
+export interface Offer {
+  id: number;
+  titre: string;
+  entreprise: string;
+  duree: string;
+  niveauDemande: string;
+  competencesRequises: string[];
+  status: string;
+  created_at?: string;
+  updated_at?: string;
+}
+
+export interface PaginatedResponse<T> {
+  results: T[];
+  pagination: {
+    count: number;
+    total_pages: number;
+    current_page: number;
+    page_size: number;
+    has_next: boolean;
+    has_previous: boolean;
+    next_page_number: number | null;
+    previous_page_number: number | null;
+  };
+}
 
 export  type Stage= {
     id?:string;
     etudiant:string;
     entreprise:string;
+    matricule:string;
     statut:string;
     periode:string;
-    noteEntreprise?:string;
-    noteJury?:string;
-    noteFinale?:string;
+    noteEntreprise?:number;
+    noteJury?:number;
+    noteFinale?:number;
     has_convention:boolean;
     has_attestation:boolean;
 }
@@ -57,8 +74,17 @@ export  type Student ={
         email:string;
         niveau:string;
         competences:string;
+        matricule:string;
         cv?:string;
+        stage_status?:string;
 }
+
+
+export  type Entreprise_raison_id ={
+  id: number; 
+  raisonSociale: string
+}
+
 
 
 

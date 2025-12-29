@@ -15,6 +15,8 @@ import EtudiantLayout from './EtudiantComponnents/EtudiantLayout';
 import EtudiantOffres from './EtudiantComponnents/EtudiantOffres';
 import Etudiantstages from './EtudiantComponnents/Etudiantstages';
 import EtudiantProfil from './EtudiantComponnents/EtudiantProfil';
+import PartageProfil from './EtudiantComponnents/profilPartage/PartageProfil';
+import SignInForm from './Login';
 
 const App: React.FC = () => {
   return (
@@ -45,6 +47,17 @@ const App: React.FC = () => {
           <Route path="offres" element={<EtudiantOffres />} />
           <Route path="stages" element={<Etudiantstages />} />
           <Route path="profil" element={<EtudiantProfil />} />
+         <Route path="PartageProfil" element={<PartageProfil />} />
+          
+        </Route>
+          
+        <Route>
+           <Route path="PartageProfil" element={<PartageProfil />} />
+        </Route>
+
+
+        <Route>
+          <Route path='login' element={<SignInForm />} />
         </Route>
 
         

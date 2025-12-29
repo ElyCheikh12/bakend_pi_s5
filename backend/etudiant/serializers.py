@@ -13,9 +13,10 @@ class OffreStageserializer(serializers.ModelSerializer):
 class StageSerializer(serializers.ModelSerializer):
     entrepriseName=serializers.CharField(source='offre.entreprise.raisonSociale')
     titreOffre=serializers.CharField(source='offre.titre')
+    periode=serializers.CharField(source='offre.duree')
     class Meta:
         model = Stage
-        fields=['id' , 'entrepriseName', 'titreOffre' , 'noteEntreprise' , 'statut']
+        fields=['id' , 'periode' ,'entrepriseName', 'titreOffre' , 'noteEntreprise' , 'statut']
 
 
 class EtudiantSerializer(serializers.ModelSerializer):

@@ -7,9 +7,27 @@ from rest_framework.permissions import IsAuthenticated
 
 from adminnistrateur.models import Entreprise, OffreEtudiant, OffreStage, Stage
 from entreprise.serializers import EntrpriseSerializer, OffreStageEtudiantSerializer, OffreStageSerializer, StagaireSerializer
+from rest_framework.pagination import PageNumberPagination
 
 
+class StandardResultsSetPagination(PageNumberPagination):
+    page_size = 10  # Nombre d'éléments par page
+    page_size_query_param = 'page_size'
+    max_page_size = 100
 
+
+    def get_paginated_response(self, data):
+            return Response({
+                'results': data,
+                'pagination': {
+                    'count': self.page.paginator.count,
+                    'total_pages': self.page.paginator.num_pages,
+                    'current_page': self.page.number,
+                    'page_size': self.page_size,
+                    'next': self.get_next_link(),
+                    'previous': self.get_previous_link(),
+                }
+            })
 
 @api_view(['GET', 'POST'])
 @authentication_classes([JWTAuthentication])
@@ -125,8 +143,13 @@ def getStagaire(request):
             entreprise = Entreprise.objects.get(user=user)
             # offreStd=OffreEtudiant.objects.filter(offre_id=pk).all()
             stagaire=Stage.objects.filter(offre__entreprise=entreprise ,statut="En attente" )
-            seri = StagaireSerializer(stagaire, many=True)
-            return Response(seri.data, status=status.HTTP_201_CREATED)
+            paginator = StandardResultsSetPagination()
+            result_page = paginator.paginate_queryset(stagaire, request)
+        
+            # Sérialiser les données
+            serializer = StagaireSerializer(result_page, many=True)
+        
+            return paginator.get_paginated_response(serializer.data)
         except Entreprise.DoesNotExist:
             return Response(
                 {"error": "Profil entreprise non trouvé"},
@@ -165,3 +188,17 @@ def entreprise(request):
         
         # seri = OffreStageEtudiantSerializer(offreStd, many=True)
         # return Response(seri.data, status=status.HTTP_201_CREATED)
+
+
+
+@api_view(['PUT' , 'GET'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
+def addnoteEntreprise(request , pk):
+    if request.method == 'PUT':
+        stage=Stage.objects.get(pk=pk)
+
+        stage.noteEntreprise=request.data['note']
+        stage.save()
+        ser=StagaireSerializer(stage , many=False)
+        return Response(ser.data)

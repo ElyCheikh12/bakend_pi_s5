@@ -112,6 +112,7 @@ async getStages(
   const { data } = await this.api.get<Stage[]>(
     '/etudiant/stages/'
   );
+  console.log(data);
 
   return data;
 }
@@ -139,26 +140,13 @@ async handelProfil() {
 
 
 
-  /**
-   * Récupérer une offre par ID
-   */
+  
   async getOffer(id: string) {
     const { data } = await this.api.get<OffreStage>(`/entreprise/offers/${id}/`);
     return data;
   }
 
-
   
-
-
-
-
-
-
-
-  /**
-   * Soumettre une convention de stage
-   */
   async submitConvention(id: string, file: File) {
     const formData = new FormData();
     formData.append('file', file);
@@ -173,9 +161,7 @@ async handelProfil() {
     return data;
   }
 
-  /**
-   * Soumettre une attestation de stage
-   */
+ 
   async submitAttestation(id: string, file: File) {
     const formData = new FormData();
     formData.append('file', file);
@@ -190,120 +176,17 @@ async handelProfil() {
     return data;
   }
 
-  /**
-   * Évaluer un stage (entreprise)
-   */
-  async evaluateInternship(id: string, grade: number, feedback: string) {
-    const { data } = await this.api.post(`/internships/${id}/evaluate/`, {
-      grade,
-      feedback,
-    });
-    return data;
-  }
-
-  /**
-   * Définir la note du jury (admin)
-   */
-  async setJuryGrade(id: string, grade: number, feedback: string) {
-    const { data } = await this.api.post(`/internships/${id}/set_jury_grade/`, {
-      grade,
-      feedback,
-    });
-    return data;
-  }
-
-  // ========================================
-  // CANDIDATURES
-  // ========================================
-
-  /**
-   * Récupérer la liste des candidatures
-   */
-//   async getApplications(params?: {
-//     page?: number;
-//     status?: string;
-//     student?: string;
-//     offer?: string;
-//   }) {
-//     const { data } = await this.api.get<PaginatedResponse<Application>>(
-//       '/applications/',
-//       { params }
-//     );
-//     return data;
-//   }
-
-  /**
-   * Récupérer une candidature par ID
-   */
-//   async getApplication(id: string) {
-//     const { data } = await this.api.get<Application>(`/applications/${id}/`);
-//     return data;
-//   }
-
-  /**
-   * Créer une nouvelle candidature
-   */
-//   async createApplication(applicationData: { offer_id: string; cover_letter: string }) {
-//     const { data } = await this.api.post<Application>(
-//       '/applications/',
-//       applicationData
-//     );
-//     return data;
-//   }
-
-  /**
-   * Accepter une candidature
-   */
-//   async acceptApplication(id: string) {
-//     const { data } = await this.api.post(`/applications/${id}/accept/`);
-//     return data;
-//   }
-
-  /**
-   * Refuser une candidature
-   */
-//   async rejectApplication(id: string) {
-//     const { data } = await this.api.post(`/applications/${id}/reject/`);
-//     return data;
-//   }
-
-  // ========================================
-  // NOTIFICATIONS
-  // ========================================
-
  
 
-  /**
-   * Marquer une notification comme lue
-   */
-  async markAsRead(id: string) {
-    const { data } = await this.api.post(`/notifications/${id}/mark_as_read/`);
-    return data;
-  }
 
-  /**
-   * Marquer toutes les notifications comme lues
-   */
-  async markAllAsRead() {
-    const { data } = await this.api.post('/notifications/mark_all_as_read/');
-    return data;
-  }
 
-  // ========================================
-  // DASHBOARD & STATISTIQUES
-  // ========================================
 
-  /**
-   * Récupérer les statistiques du tableau de bord
-   */
-//   async getDashboardStats() {
-//     const { data } = await this.api.get<DashboardStats>('/dashboard/stats/');
-//     return data;
-//   }
+ 
+ 
 
-  // ========================================
-  // UTILITAIRES
-  // ========================================
+
+
+
 
   /**
    * Télécharger un fichier
@@ -343,15 +226,7 @@ async handelProfil() {
     return data;
   }
 
-  /**
-   * Recherche globale
-   */
-  async search(query: string, type?: string) {
-    const { data } = await this.api.get('/search/', {
-      params: { q: query, type },
-    });
-    return data;
-  }
+  
 
 }
 export const apiService = new ApiService();

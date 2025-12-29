@@ -6,7 +6,9 @@ import type {
   Entreprise,
   OffreStage,
   Stage,
-  EntrepriseForm
+  EntrepriseForm,
+  EtudiantOffer,
+  PaginatedResponse
 } from './types';
 
 // Configuration de base
@@ -80,7 +82,7 @@ this.api = axios.create({
    * Récupérer la liste des étudiants avec filtres
    */
   async getStudents(id:string) {
-    const { data } = await this.api.get<Etudiant[]>(`/entreprise/etudiantIntersedOffre/${id}/`
+    const { data } = await this.api.get<EtudiantOffer[]>(`/entreprise/etudiantIntersedOffre/${id}/`
 );
     return data;
   }
@@ -94,7 +96,7 @@ this.api = axios.create({
   }
 
   
-  async accepteStudents(id: string) {
+  async accepteStudents(id: string ) {
     const { data } = await this.api.post<Etudiant>(`/entreprise/acceptedStudentsOffre/${id}/`);
     return data;
   }
@@ -125,7 +127,6 @@ this.api = axios.create({
   search?: string;
   level?: string;
   status?: string;
-  is_remote?: boolean;
 }) {
   const token = localStorage.getItem('access_token');
 
@@ -138,6 +139,8 @@ this.api = axios.create({
 
   return data;
 }
+
+
 
 
   /**
@@ -173,13 +176,21 @@ this.api = axios.create({
 
 
   async getInternships() {
-    const { data } = await this.api.get<Stage[]>(
+    const { data } = await this.api.get<PaginatedResponse<Stage>>(
       'entreprise/stages/',
-     
     );
+    console.log(data);
     return data;
   }
 
+
+  async handleAddNote(id:string , note:number){
+        const { data } = await this.api.put<EntrepriseForm>(
+      `entreprise/addnoteEntreprise/${id}/`,{note}
+    );
+  }
+
+  
   async updateProfile(entreprise: EntrepriseForm){
     const { data } = await this.api.put<EntrepriseForm>(
       'entreprise/entreprise/',entreprise
@@ -429,3 +440,7 @@ this.api = axios.create({
 }
 export const apiService = new ApiService();
 export default apiService;
+
+function PaginatedResponseStage<T>(arg0: string) {
+  throw new Error('Function not implemented.');
+}

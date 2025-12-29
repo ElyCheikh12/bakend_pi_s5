@@ -19,6 +19,8 @@ urlpatterns = [
     # Entreprises
     path('entreprises/', views.entreprises_list),
     path('entreprises/<int:pk>/', views.entreprise_detail),
+ path('entreprises_reaison_id/', views.entreprises_reaison_id),
+    
      
     # Administrateurs
     path('administrateurs/', views.administrateurs_list),
@@ -29,6 +31,7 @@ urlpatterns = [
     path('offresEntreprise/', views.offresEntreprise),
     path('offresEtudiant/', views.offresEtudiant),
     # path('offresEtudiant/<int:pk>/', views.offresEtudiant),
+    path('offres/<int:pk>/status/', views.update_offer_status, name='update-offer-status'),
     
     path('offres/<int:pk>/', views.offre_detail),
 
