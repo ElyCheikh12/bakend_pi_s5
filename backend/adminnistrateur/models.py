@@ -39,7 +39,6 @@ class CustomUser(AbstractUser):
 # Étudiant
 # -----------------------------------
 
-
 class Etudiant(models.Model):
     nom = models.CharField(max_length=100)
     prenom = models.CharField(max_length=100)
@@ -50,8 +49,20 @@ class Etudiant(models.Model):
     cv = models.FileField(upload_to='cvs/' , null=True, blank=True)
     user = models.OneToOneField(CustomUser, on_delete=models.CASCADE, related_name='etudiant')
 
+
+class EtudiantData(models.Model):
+    etudiant = models.ForeignKey(
+        Etudiant,
+        on_delete=models.CASCADE,
+        related_name='donnees'
+    )
+    idProgramme = models.CharField(max_length=100)
+    moyenne = models.FloatField()
+    annee = models.IntegerField()
+    niveau = models.IntegerField(choices=[(1,'L1'), (2,'L2'), (3,'L3')])
     
-    
+    class Meta:
+        unique_together = ('etudiant', 'annee')  # Pas deux données pour la même année
 
     def __str__(self):
         return f"{self.nom} {self.prenom}"
@@ -86,20 +97,27 @@ class Administrateur(models.Model):
 # Offre de stage
 # -----------------------------------
 class OffreStage(models.Model):
-    titre = models.CharField(max_length=200)
+    sujet_Stage  = models.CharField(max_length=200)
     description = models.TextField()
     duree = models.CharField(max_length=50)
-    competencesRequises = models.JSONField(default=list)
+    technologie = models.JSONField(default=list)
+    confirmation_stage=models.BooleanField(default=True)  
+    delivrables_attendus=models.TextField()
+    nbre_stagaire=models.IntegerField()
+    remunerer=models.BooleanField()
+    comment_Postuler= models.TextField()
+    commentaires=models.TextField()
+    domaine=models.CharField(max_length=100)
     niveauDemande = models.CharField(max_length=10, choices=[('L1','L1'),('L2','L2'),('L3','L3')])
     entreprise = models.ForeignKey(Entreprise, on_delete=models.CASCADE, related_name='offres')
     # date=models.DateField(auto_now_add=True)
     status = models.CharField(max_length=10, choices=[('Public','Public'),('Prive','Prive')], default='Prive')
 
     def __str__(self):
-        return self.titre
+        return self.sujet_Stage
     
 class OffreEtudiant(models.Model):
-    etudiant = models.ForeignKey(Etudiant, on_delete=models.CASCADE, related_name='offres_etudiant')
+    etudiant = models.ForeignKey(EtudiantData, on_delete=models.CASCADE, related_name='offres_etudiant')
     offre = models.ForeignKey(OffreStage, on_delete=models.CASCADE, related_name='offres_etudiant')
 
 # -----------------------------------
@@ -112,7 +130,7 @@ class Stage(models.Model):
         ('Terminé', 'Terminé'),
         ('Archivé', 'Archivé')
     ]
-    etudiant = models.ForeignKey(Etudiant, on_delete=models.CASCADE, related_name='stages')
+    etudiant = models.ForeignKey(EtudiantData, on_delete=models.CASCADE, related_name='stages')
     offre = models.ForeignKey(OffreStage, on_delete=models.CASCADE, related_name='stages')
     statut = models.CharField(max_length=20, choices=STATUT_CHOICES, default='En attente')
     noteEntreprise = models.FloatField(null=True, blank=True)

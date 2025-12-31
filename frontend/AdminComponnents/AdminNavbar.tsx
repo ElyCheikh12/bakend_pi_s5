@@ -54,7 +54,7 @@ export default function AdminNavbar() {
   ];
 
   const handleLogout = async () => {
-    // await dispatch(logoutUser());
+   localStorage.clear();
     navigate('/login');
   };
 

@@ -24,7 +24,7 @@ class ApiService {
 
   constructor() {
     // Initialiser l'instance Axios
-    const token = this.getTokens(); // Récupère ton token (string)
+  const token = this.getTokens(); // Récupère ton token (string)
 
 this.api = axios.create({
   baseURL: API_URL,
@@ -48,7 +48,7 @@ this.api = axios.create({
 
 
   private getTokens(): string | null {
-    const tokens = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzY3MzkxMTc0LCJpYXQiOjE3NjY3ODYzNzQsImp0aSI6ImQ4ZTRiMzFiZWJiYzQwYjliOWNhN2I4OTJhNDljMTMyIiwidXNlcl9pZCI6MTMsInVzZXJfdHlwZSI6ImVudHJlcHJpc2UifQ.z8RkHpORp8oozjDFobU04d9YcsActjnQ_Dq3mnmJZw8";
+    const tokens = localStorage.getItem('access_token');
     return tokens ? tokens : null;
   }
 
@@ -128,7 +128,6 @@ this.api = axios.create({
   level?: string;
   status?: string;
 }) {
-  const token = localStorage.getItem('access_token');
 
   const { data } = await this.api.get<OffreStage[]>(
     '/entreprise/offers/',
@@ -157,7 +156,7 @@ this.api = axios.create({
   async createOffer(offerData: any) {
      
    
-    const { data } = await this.api.post<OffreStage>('/entreprise/offers/', offerData  );
+    const { data } = await this.api.post('/entreprise/offers/', offerData  );
     console.log(data);
     return data;
     

@@ -136,7 +136,8 @@ export default function EntrepriseStudentsOffre({
       fetchCandidats();
     } catch (error) {
       console.error('Erreur lors de l\'acceptation:', error);
-      showToast('Erreur lors de l\'acceptation', 'error');
+      showToast( error.response
+            .data.error ||'Erreur lors de l\'acceptation', 'error');
     }
   };
 

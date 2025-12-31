@@ -5,18 +5,21 @@ from rest_framework.decorators import api_view , authentication_classes, permiss
 from rest_framework.response import Response
 from rest_framework import status
 
+from adminnistrateur.authentication import CookieJWTAuthentication
 from etudiant.serializers import EtudiantSerializerDetail
 from .models import Etudiant, Entreprise, Administrateur, OffreEtudiant, OffreStage, Stage, ConventionStage, AttestationStage
 from .serializers import (
-    EntrepriseSerializerDetail, EtudiantSerializer, EntrepriseSerializer, AdministrateurSerializer, MyTokenObtainPairSerializer, OffreStageEtudiantSerialize, OffreStageEtudiantSerializer,
+    EntrepriseSerializerDetail, EtudiantDataSerializer, EtudiantSerializer, EntrepriseSerializer, AdministrateurSerializer, MyTokenObtainPairSerializer, OffreStageEtudiantSerialize, OffreStageEtudiantSerializer,
     OffreStageSerializer, OffreStageSerializerDetail, StageSerializer, ConventionStageSerializer, AttestationStageSerializer, StageSerializerDetails
 )
-from django.db.models import Q ,Exists, OuterRef
+from django.db.models import Q ,Exists
 
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework.permissions import IsAuthenticated
+from django.db.models import OuterRef, Subquery
 
 from django.shortcuts import get_object_or_404
+from django.core.mail import send_mail
 
 
 # app/views.py
@@ -144,6 +147,13 @@ def create_user(request):
         return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
 
+# @api_view(["GET"])
+# @authentication_classes([CookieJWTAuthentication])
+# @permission_classes([IsAuthenticated])
+# def me(request):
+#     return Response({
+#         "user_type": request.user.user_type
+#     })
 
 
 
@@ -233,10 +243,21 @@ def etudiants_list(request):
         level = request.GET.get('level', '').strip()
         stage = request.GET.get('stage', '').strip()
         search = request.GET.get('search', '').strip()
+        specialite = request.GET.get('specialite', '').strip()
+        
         page_size = request.GET.get('page_size', '10').strip()
         
         # Commencer avec tous les étudiants
-        queryset = Etudiant.objects.all()
+        # queryset = Etudiant.objects.all()
+        latest_annee = EtudiantData.objects.filter(
+            etudiant=OuterRef('etudiant')
+        ).order_by('-annee').values('annee')[:1]
+
+        queryset = EtudiantData.objects.filter(
+            annee=Subquery(latest_annee)
+        ).select_related('etudiant')
+        if specialite:
+             queryset = queryset.filter(idProgramme=specialite)
         
         # Appliquer le filtre par niveau
         if level:
@@ -631,7 +652,7 @@ def stages_list(request):
         
         # Retourner la réponse paginée
         return paginator.get_paginated_response(serializer.data)
-    
+        
 
     elif request.method == 'POST':
         serializer = StageSerializer(data=request.data)
@@ -734,3 +755,163 @@ def attestation_detail(request, pk):
 
 
 
+
+
+
+
+
+@api_view(['GET'])
+def sendMessgeAttestion(request, pk):
+    try:
+        stage = Stage.objects.get(pk=pk)
+    except Stage.DoesNotExist:
+        return Response(
+            {"error": "Stage introuvable"},
+            status=status.HTTP_404_NOT_FOUND
+        )
+
+    email = stage.etudiant.email
+
+    try:
+        send_mail(
+            subject="Attestation de stage",
+            message = (
+                f"Bonjour {stage.etudiant.prenom},\n\n"
+                "Nous avons constaté que vous êtes en retard pour l'envoi de votre attestation de stage.\n"
+                "Merci de l'envoyer dès que possible afin de régulariser votre dossier.\n\n"
+                "Cordialement,\n"
+                "L'administration"
+            ),
+
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[email],
+            fail_silently=False,
+        )
+    except Exception as e:
+        return Response(
+            {"error": str(e)},
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR
+        )
+
+    return Response(
+        {"message": "Email d’attestation envoyé avec succès"},
+        status=status.HTTP_200_OK
+    )
+
+
+
+@api_view(['GET'])
+def sendMessgeConvention(request , pk) :
+    if request.method == 'GET':
+        try:
+           stage = Stage.objects.get(pk=pk)
+        except Stage.DoesNotExist:
+            return Response(
+                {"error": "Stage introuvable"},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        email = stage.etudiant.email
+
+        try:
+            send_mail(
+                subject="Attestation de stage",
+                message = (
+                    f"Bonjour {stage.etudiant.prenom},\n\n"
+                    "Nous avons constaté que vous êtes en retard pour l'envoi de votre convention  de stage.\n"
+                    "Merci de l'envoyer dès que possible afin de régulariser votre dossier.\n\n"
+                    "Cordialement,\n"   
+                    "L'administration"
+                ),
+
+                from_email=settings.DEFAULT_FROM_EMAIL,
+                recipient_list=[email],
+                fail_silently=False,
+            )
+        except Exception as e:
+            return Response(
+                {"error": str(e)},
+                status=status.HTTP_500_INTERNAL_SERVER_ERROR
+            )
+
+        return Response(
+            {"message": "Email d’attestation envoyé avec succès"},
+            status=status.HTTP_200_OK
+        )
+    
+
+
+import pandas as pd
+from django.contrib.auth.hashers import make_password
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
+from .models import CustomUser, Etudiant, EtudiantData
+
+@api_view(['POST'])
+def importer_etudiant(request):
+    file = request.FILES.get('file')
+    if not file:
+        return Response({"error": "Aucun fichier fourni"}, status=400)
+
+    try:
+        df = pd.read_excel(file)
+
+        for _, row in df.iterrows():
+            matricule = str(row['matricule']).strip()
+            nom_prenom = str(row['nom_prenom']).strip()
+            idProgramme = str(row['idProgramme']).strip()
+            moyenne = float(row['moyenne'])
+            annee = int(row['annee'])
+            niveau = int(row['niveau'])
+
+           
+
+            # Créer ou récupérer l'utilisateur
+            email = f"{matricule}@supnum.mr"
+            user, created_user = CustomUser.objects.get_or_create(
+                username=matricule,
+                defaults={
+                    'email': email,
+                    'password': make_password(matricule),
+                    'user_type': 'etudiant',
+                    'first_name': nom_prenom,
+                   
+                }
+            )
+
+            # Créer ou récupérer l'étudiant
+            etudiant, created_etudiant = Etudiant.objects.get_or_create(
+                matricule=matricule,
+                defaults={
+                    'nom': nom_prenom,
+                    'prenom': nom_prenom,
+                    'email': email,
+                    'niveau': f"L{niveau}",
+                    'user': user,
+                }
+            )
+
+            # Créer les données pour l'année
+            EtudiantData.objects.get_or_create(
+                etudiant=etudiant,
+                annee=annee,
+                defaults={
+                    'idProgramme': idProgramme,
+                    'moyenne': moyenne,
+                    'niveau': niveau
+                }
+            )
+
+        return Response({"success": "Importation terminée avec succès"})
+
+    except Exception as e:
+        return Response({"error": str(e)}, status=500)
+
+
+
+@api_view(['GET'])
+def getStudentsSpecialiteNiveau(request , specialite , niveau):
+    if request.method== 'GET':
+        etd=EtudiantData.objects.filter(idProgramme=specialite, niveau=niveau).all()
+        ser=EtudiantDataSerializer(etd , many=True)
+        return Response(ser.data)

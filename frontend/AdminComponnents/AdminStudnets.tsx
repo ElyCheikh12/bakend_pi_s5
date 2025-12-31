@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import apiService from './apiserver';
 import type { Student, PaginatedResponse } from './types';
 import {
@@ -25,6 +25,7 @@ interface FilterOptions {
   stage: string;
   search: string;
   page: number;
+  specialite:string;
 }
 
 export default function AdminStudents() {
@@ -34,6 +35,7 @@ export default function AdminStudents() {
     level: '',
     stage: '',
     search: '',
+    specialite:'',
     page: 1
   });
   const [showFilters, setShowFilters] = useState(false);
@@ -48,7 +50,8 @@ export default function AdminStudents() {
         level: filters.level || undefined,
         stage: filters.stage || undefined,
         search: filters.search || undefined,
-        page_size: pageSize
+        page_size: pageSize,
+        specialite:filters.specialite
       });
       
       setStudentsData(data);
@@ -90,6 +93,7 @@ export default function AdminStudents() {
       level: '',
       stage: '',
       search: '',
+      specialite:'',
       page: 1
     });
   };
@@ -101,6 +105,7 @@ export default function AdminStudents() {
 
   // Constantes et mémoïsation
   const levels = useMemo(() => ['L1', 'L2', 'L3'], []);
+  const specialite = useMemo(() => ['DSI', 'RSS', 'DWM'], []);
   const stageStatuses = useMemo(() => [
     { value: 'En stage', label: 'En stage', icon: FileCheck },
     { value: 'Pas de stage', label: 'Pas de stage', icon: FileX }
@@ -108,7 +113,8 @@ export default function AdminStudents() {
 
   const students = studentsData?.results || [];
   const pagination = studentsData?.pagination;
-
+const [selectedFile, setSelectedFile] = useState(null);
+  const [uploading, setUploading] = useState(false);
   // Calcul des statistiques
   const stats = useMemo(() => {
     if (!studentsData) return null;
@@ -118,15 +124,40 @@ export default function AdminStudents() {
       return acc;
     }, {} as Record<string, number>);
     
-    const withStage = students.filter(s => s.stage_status === 'En stage').length;
+    // const withStage = students.filter(s => s.stage_status === 'En stage').length;
     
     return {
       total: pagination?.count || 0,
       byLevel,
-      withStage,
+      // withStage,
       onPage: students.length
     };
   }, [studentsData, students, pagination]);
+
+   const fileInputRef = useRef(null);
+
+  const handleClick = () => {
+    fileInputRef.current.click(); // Ouvre la fenêtre de sélection de fichier
+  };
+
+ const handleFileChange = async (event) => {
+    const file = event.target.files[0];
+    if (file) {
+      setSelectedFile(file);
+      console.log("Fichier sélectionné :", file.name);
+      setUploading(true);
+      try {
+        const response = await apiService.uploadFileXl(file);
+        console.log("Upload réussi :", response);
+        alert("Fichier importé avec succès !");
+      } catch (error) {
+        console.error("Erreur lors de l'upload :", error);
+        alert("Erreur lors de l'import du fichier !");
+      } finally {
+        setUploading(false);
+      }
+    }
+  };
 
   return (
     <div className="min-h-screen bg-gray-50 p-4 md:p-6">
@@ -145,14 +176,30 @@ export default function AdminStudents() {
                 </p>
               </div>
               <div className="mt-4 md:mt-0">
-                {/* <div className="grid grid-cols-3 gap-3">
-                  <div className="bg-blue-50 rounded-lg p-3">
-                    <div className="text-xl font-bold text-blue-700">{stats?.total || 0}</div>
-                    <div className="text-sm text-blue-600">Total étudiants</div>
-                  </div>
-                  
-                  
-                </div> */}
+                 <div className="grid grid-cols-3 gap-3">
+      <div className="bg-blue-50 rounded-lg p-3 flex flex-col items-center justify-center">
+        <button
+          type="button"
+          onClick={handleClick}
+          className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition"
+          disabled={uploading}
+        >
+          {uploading ? "Importation..." : "Sélectionner un fichier"}
+        </button>
+        <input
+          type="file"
+          ref={fileInputRef}
+          onChange={handleFileChange}
+          className="hidden"
+          accept=".xls,.xlsx" // facultatif : pour limiter aux fichiers Excel
+        />
+        {selectedFile && (
+          <p className="mt-2 text-sm text-gray-700">
+            Fichier sélectionné : {selectedFile.name}
+          </p>
+        )}
+      </div>
+    </div>
               </div>
             </div>
           </div>
@@ -215,6 +262,23 @@ export default function AdminStudents() {
                       >
                         <option value="">Tous les niveaux</option>
                         {levels.map((level) => (
+                          <option key={level} value={level}>{level}</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        Par Specialite
+                      </label>
+                      <select 
+                        value={filters.specialite}
+                        onChange={(e) => handleFilterChange('specialite', e.target.value)}
+                        className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none disabled:opacity-50"
+                        disabled={loading}
+                      >
+                        <option value="">Tous les niveaux</option>
+                        {specialite.map((level) => (
                           <option key={level} value={level}>{level}</option>
                         ))}
                       </select>
@@ -308,7 +372,7 @@ export default function AdminStudents() {
                         Niveau
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                        Email
+                        Specialite
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                         Statut de stage
@@ -320,9 +384,6 @@ export default function AdminStudents() {
                   </thead>
                   <tbody className="divide-y divide-gray-200">
                     {students.map((student) => {
-                      const StageIcon = student.stage_status === 'En stage' ? FileCheck : FileX;
-                      const isInStage = student.stage_status === 'En stage';
-                      
                       return (
                         <tr 
                           key={student.id} 
@@ -332,7 +393,7 @@ export default function AdminStudents() {
                             <div className="flex items-center">
                               <div>
                                 <div className="text-sm font-medium text-gray-900">
-                                  {student.nom} {student.prenom}
+                                  {student.nom_complet}
                                 </div>
                                 <div className="text-sm text-gray-500">
                                   {student.matricule || 'Sans matricule'}
@@ -345,21 +406,20 @@ export default function AdminStudents() {
                               {student.niveau}
                             </span>
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-600">
-                            <div className="flex items-center">
-                              <Mail className="w-4 h-4 mr-2 text-gray-400" />
-                              {student.email}
-                            </div>
+                           <td className="px-6 py-4 whitespace-nowrap">
+                            <span className="px-2 py-1 text-xs font-medium   rounded-full">
+                              {student.idProgramme}
+                            </span>
                           </td>
+                          
+                         
                           <td className="px-6 py-4 whitespace-nowrap">
                             <div className="flex items-center">
-                              <StageIcon className={`w-4 h-4 mr-2 ${
-                                isInStage ? 'text-green-500' : 'text-gray-400'
-                              }`} />
+                             
                               <span className={`text-sm font-medium ${
-                                isInStage ? 'text-green-700' : 'text-gray-700'
+                                student.has_stage ? 'text-green-700' : 'text-gray-700'
                               }`}>
-                                {student.stage_status}
+                                {student.has_stage ? 'En Stage' : 'Pas En stage'}
                               </span>
                             </div>
                           </td>
@@ -372,15 +432,7 @@ export default function AdminStudents() {
                               >
                                 <Eye className="w-5 h-5" />
                               </button>
-                              {student.cv && (
-                                <button
-                                  onClick={() => handleDownloadCV(student.cv)}
-                                  className="p-2 text-gray-600 hover:text-green-600 hover:bg-green-50 rounded transition-colors"
-                                  title="Télécharger CV"
-                                >
-                                  <Download className="w-5 h-5" />
-                                </button>
-                              )}
+                           
                             </div>
                           </td>
                         </tr>

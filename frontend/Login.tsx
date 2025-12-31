@@ -1,4 +1,4 @@
-import React, { useState, FormEvent } from 'react';
+import React, { useState, FormEvent, useEffect } from 'react';
 import { 
   Mail, 
   Lock, 
@@ -12,135 +12,76 @@ import {
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
 import { motion, AnimatePresence } from 'framer-motion';
+import axios from 'axios';
 
 interface FormData {
-  email: string;
+  username: string;
   password: string;
 }
 
-interface FormErrors {
-  email?: string;
-  password?: string;
-}
+// interface FormErrors {
+//   email?: string;
+//   password?: string;
+// }
+
+
 
 const SignInForm: React.FC = () => {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState<FormData>({
-    email: '',
-    password: ''
-  });
-  const [errors, setErrors] = useState<FormErrors>({});
+  const [formData, setFormData] = useState({ username: "", password: "" });
+  const [errors, setErrors] = useState({});
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
-  const [formMessage, setFormMessage] = useState<{
-    type: 'success' | 'error';
-    text: string;
-  } | null>(null);
+  const [formMessage, setFormMessage] = useState(null);
 
-  // Validation functions
-  const validateEmail = (email: string): string | undefined => {
-    if (!email.trim()) {
-      return 'L\'email est requis';
+  useEffect(() => {
+    const accessToken = localStorage.getItem("access_token");
+    const userType = localStorage.getItem("user_type");
+    if (accessToken && userType) {
+      if (userType === "entreprise") navigate("/entreprise/offres");
+      else if (userType === "etudiant") navigate("/etudiant/offres");
+      else if (userType === "admin") navigate("/admin/offres");
+      else navigate("/login");
     }
-    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-    if (!emailRegex.test(email)) {
-      return 'Veuillez entrer un email valide';
-    }
-    return undefined;
-  };
-
-  const validatePassword = (password: string): string | undefined => {
-    if (!password) {
-      return 'Le mot de passe est requis';
-    }
-    if (password.length < 6) {
-      return 'Le mot de passe doit contenir au moins 6 caractères';
-    }
-    return undefined;
-  };
-
-  const validateForm = (): boolean => {
-    const newErrors: FormErrors = {};
-    
-    const emailError = validateEmail(formData.email);
-    const passwordError = validatePassword(formData.password);
-    
-    if (emailError) newErrors.email = emailError;
-    if (passwordError) newErrors.password = passwordError;
-    
-    setErrors(newErrors);
-    return Object.keys(newErrors).length === 0;
-  };
+  }, [navigate]);
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
-    setFormData(prev => ({
-      ...prev,
-      [name]: value
-    }));
-    
-    // Clear error when user starts typing
-    if (errors[name as keyof FormErrors]) {
-      setErrors(prev => ({
-        ...prev,
-        [name]: undefined
-      }));
-    }
+    setFormData(prev => ({ ...prev, [name]: value }));
+    if (errors[name]) setErrors(prev => ({ ...prev, [name]: undefined }));
   };
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    
-    if (!validateForm()) {
-      return;
-    }
-    
     setIsLoading(true);
     setFormMessage(null);
-    
+
     try {
-      // Simulate API call
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      
-      // Replace with actual API call
-      // const response = await apiService.signIn(formData);
-      
-      setFormMessage({
-        type: 'success',
-        text: 'Connexion réussie ! Redirection en cours...'
-      });
-      
-      // Save to localStorage if remember me is checked
-      if (rememberMe) {
-        localStorage.setItem('rememberedEmail', formData.email);
-      } else {
-        localStorage.removeItem('rememberedEmail');
-      }
-      
-      // Simulate redirection
+      const response = await axios.post("http://127.0.0.1:8000/api/api/token/", formData);
+      const { access, refresh, user_type } = response.data;
+
+      localStorage.setItem("access_token", access);
+      localStorage.setItem("refresh_token", refresh);
+      localStorage.setItem("user_type", user_type);
+
+      if (rememberMe) localStorage.setItem("rememberedEmail", formData.username);
+      else localStorage.removeItem("rememberedEmail");
+
+      setFormMessage({ type: "success", text: "Connexion réussie ! Redirection..." });
+
       setTimeout(() => {
-        navigate('/dashboard');
-      }, 1000);
-      
+        if (user_type === "entreprise") navigate("/entreprise/offres");
+        else if (user_type === "etudiant") navigate("/etudiant/offres");
+        else if (user_type === "admin") navigate("/admin/students");
+        else navigate("/login");
+      }, 100);
     } catch (error) {
-      setFormMessage({
-        type: 'error',
-        text: 'Identifiants incorrects. Veuillez réessayer.'
-      });
+      setFormMessage({ type: "error", text: "Identifiants incorrects. Veuillez réessayer." });
     } finally {
       setIsLoading(false);
     }
   };
-
-  // Load remembered email on component mount
-  React.useEffect(() => {
-    const rememberedEmail = localStorage.getItem('rememberedEmail');
-    if (rememberedEmail) {
-      setFormData(prev => ({ ...prev, email: rememberedEmail }));
-      setRememberMe(true);
-    }
-  }, []);
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 flex items-center justify-center p-4">
@@ -195,32 +136,16 @@ const SignInForm: React.FC = () => {
                   </div>
                   <input
                     id="email"
-                    name="email"
-                    type="email"
+                    name="username"
+                    type="text"
                     autoComplete="email"
-                    value={formData.email}
+                    value={formData.username}
                     onChange={handleInputChange}
-                    className={`block w-full pl-10 pr-3 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-1 transition-all ${
-                      errors.email
-                        ? 'border-red-300 focus:ring-red-500 focus:border-red-500'
-                        : 'border-gray-300 focus:ring-blue-500 focus:border-blue-500'
-                    }`}
+                    className={`block w-full pl-10 pr-3 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-1 transition-all `}
                     placeholder="entreprise@exemple.com"
                   />
                 </div>
-                <AnimatePresence>
-                  {errors.email && (
-                    <motion.p
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      className="mt-2 text-sm text-red-600 flex items-center gap-1"
-                    >
-                      <AlertCircle className="w-4 h-4" />
-                      {errors.email}
-                    </motion.p>
-                  )}
-                </AnimatePresence>
+              
               </div>
 
               {/* Password Field */}
@@ -247,11 +172,7 @@ const SignInForm: React.FC = () => {
                     autoComplete="current-password"
                     value={formData.password}
                     onChange={handleInputChange}
-                    className={`block w-full pl-10 pr-12 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-1 transition-all ${
-                      errors.password
-                        ? 'border-red-300 focus:ring-red-500 focus:border-red-500'
-                        : 'border-gray-300 focus:ring-blue-500 focus:border-blue-500'
-                    }`}
+                    className={`block w-full pl-10 pr-12 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-1 transition-all`}
                     placeholder="••••••••"
                   />
                   <button
@@ -266,19 +187,7 @@ const SignInForm: React.FC = () => {
                     )}
                   </button>
                 </div>
-                <AnimatePresence>
-                  {errors.password && (
-                    <motion.p
-                      initial={{ opacity: 0, height: 0 }}
-                      animate={{ opacity: 1, height: 'auto' }}
-                      exit={{ opacity: 0, height: 0 }}
-                      className="mt-2 text-sm text-red-600 flex items-center gap-1"
-                    >
-                      <AlertCircle className="w-4 h-4" />
-                      {errors.password}
-                    </motion.p>
-                  )}
-                </AnimatePresence>
+               
               </div>
 
               {/* Remember Me & Submit */}

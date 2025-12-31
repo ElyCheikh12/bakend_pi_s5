@@ -52,7 +52,6 @@ MIDDLEWARE = [
       'django.middleware.common.CommonMiddleware',      
     'django.middleware.security.SecurityMiddleware',
     'django.contrib.sessions.middleware.SessionMiddleware',
-    'django.middleware.common.CommonMiddleware',
     'django.middleware.csrf.CsrfViewMiddleware',
     'django.contrib.auth.middleware.AuthenticationMiddleware',
     'django.contrib.messages.middleware.MessageMiddleware',
@@ -118,6 +117,12 @@ REST_FRAMEWORK = {
     ),
 }
 
+# REST_FRAMEWORK = {
+#     'DEFAULT_AUTHENTICATION_CLASSES': (
+#         'adminnistrateur.authentication.CookieJWTAuthentication',
+#     ),
+# }
+
 SIMPLE_JWT = {
     'ACCESS_TOKEN_LIFETIME': timedelta(days=7),  # Token valide 7 jours
     'REFRESH_TOKEN_LIFETIME': timedelta(days=14),  # Refresh token valide 14 jours
@@ -163,3 +168,16 @@ USE_TZ = True
 # https://docs.djangoproject.com/en/6.0/howto/static-files/
 
 STATIC_URL = 'static/'
+
+
+
+
+
+
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587
+EMAIL_USE_TLS = True
+EMAIL_HOST_USER = '23048@supnum.mr'
+EMAIL_HOST_PASSWORD = 'oagf rfln jwfq lfes'  # mot de passe généré depuis Gmail
+DEFAULT_FROM_EMAIL = 'PI S5 <23048@supnum.mr>'

@@ -18,12 +18,13 @@ password:string;
 
 export interface Offer {
   id: number;
-  titre: string;
+  sujet_Stage: string;
   entreprise: string;
   duree: string;
   niveauDemande: string;
-  competencesRequises: string[];
+  technologie: string[];
   status: string;
+  domaine:string;
   created_at?: string;
   updated_at?: string;
 }
@@ -43,7 +44,7 @@ export interface PaginatedResponse<T> {
 }
 
 export  type Stage= {
-    id?:string;
+    id:string;
     etudiant:string;
     entreprise:string;
     matricule:string;
@@ -68,15 +69,16 @@ export  type Internship= {
 
 
 export  type Student ={
-    id?:string;
-      nom:string;
-        prenom:string;
-        email:string;
-        niveau:string;
-        competences:string;
-        matricule:string;
-        cv?:string;
-        stage_status?:string;
+         id:string;
+         nom_complet:string;
+         idProgramme:string;
+        //  prenom:string;
+        //  email:string;
+         niveau:string;
+        //  competences:string;
+         matricule:string;
+        //  cv?:string;
+         has_stage?:boolean;
 }
 
 
@@ -86,5 +88,13 @@ export  type Entreprise_raison_id ={
 }
 
 
+
+export interface SendReminderData {
+  stageId: number;
+  studentId: number;
+  documentType: 'convention' | 'attestation';
+  email: string;
+  studentName: string;
+}
 
 

@@ -126,7 +126,7 @@ const EntrepriseNavbar: React.FC = () => {
   ];
 
   const handleLogout = () => {
-    // Logique de déconnexion
+    localStorage.clear()
     console.log('Déconnexion');
   };
 

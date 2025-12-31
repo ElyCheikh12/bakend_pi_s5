@@ -7,5 +7,7 @@ urlpatterns = [
     path('offers/' , views.getOffers),
     path('stages/' , views.getStage),
      path('profil/' , views.profil),
+     path('uploadFileAttestationConvention/' , views.uploadFileAttestationConvention),
+     path('postuleroffre/<int:pk>/' , views.postuler_offre),
     
 ]

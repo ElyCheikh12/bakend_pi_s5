@@ -8,10 +8,36 @@ class EntrpriseSerializer(serializers.ModelSerializer):
         model = Entreprise
         fields = '__all__'
 
+
 class OffreStageSerializer(serializers.ModelSerializer):
+    candidateur = serializers.SerializerMethodField()
+
     class Meta:
         model = OffreStage
         fields = '__all__'
+
+    def get_fields(self):
+        fields = super().get_fields()
+        request = self.context.get('request')
+
+        if request and request.method == 'GET':
+            allowed_fields = [
+                'id',
+                'sujet_Stage',
+                'confirmation_stage',
+                'niveauDemande',
+                'candidateur',
+                'duree'
+            ]
+            return {key: fields[key] for key in allowed_fields}
+
+        return fields
+
+    def get_candidateur(self, obj):
+        return OffreEtudiant.objects.filter(offre=obj).count()
+
+
+
 
 
 class OffreStageEtudiantSerializer(serializers.ModelSerializer):

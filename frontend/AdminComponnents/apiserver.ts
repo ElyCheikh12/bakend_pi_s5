@@ -8,6 +8,7 @@ import type {
   Stage,
   CompanyForm,
   PaginatedResponse,
+  SendReminderData,
 //   InternshipOffer,
 //   Internship,
 //   Application,
@@ -44,9 +45,11 @@ class ApiService {
     // this.setupInterceptors();
   }
 
-  /**
-   * Configuration des intercepteurs Axios
-   */
+ 
+
+  
+// Dans apiserver.ts
+
 
 
 
@@ -193,6 +196,7 @@ async getStudents(params?: {
   stage?: string;
   search?: string;
   page_size?: number;
+  specialite:string;
 }): Promise<PaginatedResponse<Student>> {
   const queryParams: any = {
     page: params?.page || 1,
@@ -202,6 +206,8 @@ async getStudents(params?: {
   if (params?.level) queryParams.level = params.level;
   if (params?.stage) queryParams.stage = params.stage;
   if (params?.search) queryParams.search = params.search;
+  if (params?.specialite) queryParams.specialite = params.specialite;
+  
   if (params?.page_size) queryParams.page_size = params.page_size;
 
   const  data = await this.api.get<PaginatedResponse<Student>>('/etudiants/', {
@@ -480,10 +486,13 @@ async getInternships(params?: {
   /**
    * Créer un nouveau stage
    */
-//   async createInternship(internshipData: any) {
-//     const { data } = await this.api.post<>('/internships/', internshipData);
-//     return data;
-//   }
+  async getStudentsSpecialiteNiveau(specialite:string , niveau:number) {
+    
+    const { data } = await this.api.get(`/getStudentsSpecialiteNiveau/${specialite}/${niveau}/`);
+   console.log("vous  " , data);
+    return data;
+    
+  }
 
   /**
    * Mettre à jour un stage
@@ -699,81 +708,45 @@ async getInternships(params?: {
     return data;
   }
 
-  /**
-   * Recherche globale
-   */
-  async search(query: string, type?: string) {
-    const { data } = await this.api.get('/search/', {
-      params: { q: query, type },
+
+  async uploadFileXl(file: File) {
+    const formData = new FormData();
+    formData.append('file', file);
+  const { data } = await this.api.post('/importer_etudiants/', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
     });
     return data;
   }
 
-  // ========================================
-  // GESTION DES ERREURS
-  // ========================================
-
-  /**
-   * Extraire le message d'erreur de la réponse API
-   */
+  
 
 
-//   static getErrorMessage(error: any): string {
-//     if (axios.isAxiosError(error)) {
-//       const axiosError = error as AxiosError<ApiError>;
-      
-//       // Message d'erreur du serveur
-//       if (axiosError.response?.data) {
-//         const data = axiosError.response.data;
-        
-//         // Si c'est un objet d'erreurs de validation
-//         if (typeof data === 'object' && !data.detail) {
-//           const errors = Object.entries(data)
-//             .map(([key, value]) => `${key}: ${value}`)
-//             .join(', ');
-//           return errors;
-//         }
-        
-//         // Si c'est un message simple
-//         if (data.detail) {
-//           return data.detail;
-//         }
-//       }
-      
-//       // Message d'erreur HTTP standard
-//       if (axiosError.response?.status) {
-//         const status = axiosError.response.status;
-//         if (status === 401) return 'Non autorisé. Veuillez vous connecter.';
-//         if (status === 403) return 'Accès refusé.';
-//         if (status === 404) return 'Ressource non trouvée.';
-//         if (status === 500) return 'Erreur serveur. Veuillez réessayer.';
-//       }
-      
-//       // Erreur réseau
-//       if (axiosError.message === 'Network Error') {
-//         return 'Erreur réseau. Vérifiez votre connexion.';
-//       }
-      
-//       return axiosError.message;
-//     }
+  async sendReminder(idStage:string , type:string) {
+
+         if (type =='attestation') {
+              const  data  = await this.api.get(`/envoyeMessage/attestation/${idStage}/`, {
+                headers: { 'Content-Type': 'multipart/form-data' },
+              });
+              console.log(data);
+              return data;
+        }else if (type=='convention') {
+
+               const { data } = await this.api.get(`/envoyeMessage/convention/${idStage}/`, {
+                headers: { 'Content-Type': 'multipart/form-data' },
+              });
+              return data;
+     
+       }
     
-//     return 'Une erreur inconnue est survenue.';
-//   }
 
-  /**
-   * Vérifier si l'utilisateur est authentifié
-   */
-//   isAuthenticated(): boolean {
-//     return !!this.getTokens()?.access;
-//   }
+  }
 
-  /**
-   * Récupérer l'utilisateur actuel depuis le localStorage
-   */
-//   getCurrentUser(): User | null {
-//     const user = localStorage.getItem('user');
-//     return user ? JSON.parse(user) : null;
-//   }
+
+
+      
+
+
+
 }
 
 // Exporter une instance unique (Singleton)

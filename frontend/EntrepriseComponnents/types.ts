@@ -16,12 +16,11 @@ export interface PaginatedResponse<T> {
 
 export type OffreStage = {
   id?: string;
-  titre: string;
-  description: string;
+  sujet_Stage: string;
+  confirmation_stage: boolean;
   duree: string;
-  competencesRequises: string[];
-  niveauDemande: 'L1' | 'L2' | 'L3';
-  entreprise?: number;
+  niveauDemande: string;
+  candidateur: number;
 }
 
 export type OffreStageForm = {

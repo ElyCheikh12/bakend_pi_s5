@@ -14,6 +14,7 @@ import {
   Clock,
   AlertCircle,
   Loader2,
+  Send,
 } from 'lucide-react';
 import apiService from './apiServices';
 import { OffreStage } from './types';
@@ -118,27 +119,28 @@ const EtudiantOffres: React.FC = () => {
     setPage(1); // Reset à la première page après filtrage
   }, [searchTerm, domaineFiltre, typeContratFiltre, offres]);
 
-//   const handleToggleFavori = (id: string) => {
-//     setOffres(prev => prev.map(offre =>
-//     //   offre.id === id ? { ...offre, estFavori: !offre.estFavori } : offre
-//     ));
-//   };
 
-//   const handleOpenDialog = (offre: Offre) => {
-//     setOffreSelectionnee(offre);
-//     setDialogOpen(true);
-//   };
 
   const handleCloseDialog = () => {
     setDialogOpen(false);
     // setOffreSelectionnee(null);
   };
 
-  const handlePostuler = (offreId: string) => {
-    // Logique de postulation
-    alert(`Postulation à l'offre ${offreId}`);
-    handleCloseDialog();
-  };
+ const handlePostuler = async (offreId: string) => {
+  try {
+    const res = await apiService.handlePostuler(offreId);
+
+    alert(res.message || "Postulation envoyée avec succès");
+  } catch (error: any) {
+    console.error(error);
+
+    alert(
+      error?.response?.data?.message ||
+      "Erreur lors de la postulation"
+    );
+  }
+};
+
 
 
 
@@ -243,9 +245,6 @@ const EtudiantOffres: React.FC = () => {
             </span>
           </div>
 
-          <p className="text-gray-600 text-sm mb-4 line-clamp-3">
-            {offre.description}
-          </p>
 
           {/* Compétences */}
           <div>
@@ -272,32 +271,40 @@ const EtudiantOffres: React.FC = () => {
           </div>
         </div>
 
-        {/* Actions */}
-        <div className="border-t px-5 py-3 bg-gray-50 flex justify-between items-center">
-          <button className="text-blue-600 hover:text-blue-800 font-medium text-sm">
-            Voir détails
-          </button>
+              {/* Actions */}
+              <div className="border-t px-5 py-3 bg-gray-50 flex justify-between items-center">
+                <button className="text-blue-600 hover:text-blue-800 font-medium text-sm">
+                  Voir détails
+                </button>
 
-          <button className="p-1 text-gray-500 hover:text-gray-700">
-            <Share2 className="w-4 h-4" />
-          </button>
-        </div>
-      </div>
-    ))}
-  </div>
-)}
-
+                <button
+                    onClick={() => handlePostuler(offre.id)}
+                    // disabled={postulations.has(offre.id)}
+                    className={`px-3 py-1.5 text-sm rounded-lg font-medium flex items-center gap-1`
+                      //  ${
+                    //   postulations.has(offre.id)
+                    //     ? 'bg-green-100 text-green-700 cursor-not-allowed'
+                    //     : 'bg-blue-600 text-white hover:bg-blue-700'
+                    // }`
+                  }
+                  >
+                    {/* {postulations.has(offre.id) ? (
+                      '✓ Postulé'
+                    ) : ( */}
+                      <>
+                        <Send className="w-3 h-3" />
+                        Postuler
+                      </>
+                    {/* )} */}
+                  </button>
+              </div>
             </div>
-        
+          ))}
+        </div>
+      )}
 
-
-  )}
+</div>
+    )}
                 
-
-            
-      
-
-   
-      
 
 export default EtudiantOffres;

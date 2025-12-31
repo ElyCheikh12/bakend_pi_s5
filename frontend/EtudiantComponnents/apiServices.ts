@@ -4,6 +4,7 @@ import type {
 //   User,
 //   AuthTokens,
   OffreStage,
+  PaginatedResponse,
   Stage,
 } from './types';
 
@@ -18,13 +19,14 @@ const API_URL = import.meta.env.VITE_HOST;
 class ApiService {
   private api: AxiosInstance;
 
+
+
   constructor() {
     // Initialiser l'instance Axios
     const token = this.getTokens(); // Récupère ton token (string)
 
 this.api = axios.create({
   baseURL: API_URL,
-  // timeout: API_TIMEOUT,
   headers: {
     'Content-Type': 'multipart/form-data',
     'Authorization': `Bearer ${token}`, // <-- syntaxe correcte
@@ -36,14 +38,16 @@ this.api = axios.create({
     // this.setupInterceptors();
   }
 
-
-
-
-
-  private getTokens(): string | null {
-    const tokens = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJ0b2tlbl90eXBlIjoiYWNjZXNzIiwiZXhwIjoxNzY3NDEyOTM5LCJpYXQiOjE3NjY4MDgxMzksImp0aSI6IjY0MzUyYjYyYTE2ZTRlYjk5NDdjM2MwYzM1YWE2NmJhIiwidXNlcl9pZCI6MiwidXNlcl90eXBlIjoiZXR1ZGlhbnQifQ.NHRbUV53iO0A2M7usIWFm_HR81HZ93RTBzKiewwMigw";
+   private getTokens(): string | null {
+    const tokens = localStorage.getItem("access_token");
     return tokens ? tokens : null;
   }
+
+
+
+
+
+ 
 
 //   private setTokens(tokens: AuthTokens): void {
 //     localStorage.setItem('tokens', JSON.stringify(tokens));
@@ -95,10 +99,10 @@ this.api = axios.create({
   
  async getOffers(
 ) {
-
   const { data } = await this.api.get<OffreStage[]>(
     '/etudiant/offers/'
   );
+  console.log(data);
 
   return data;
 }
@@ -109,7 +113,7 @@ async getStages(
 ) {
   const token = localStorage.getItem('access_token');
 
-  const { data } = await this.api.get<Stage[]>(
+  const { data } = await this.api.get<PaginatedResponse<Stage>>(
     '/etudiant/stages/'
   );
   console.log(data);
@@ -137,14 +141,21 @@ async handelProfil() {
 }
 
 
+async handlePostuler(id: string) {
+  const { data } = await this.api.post(
+    `/etudiant/postuleroffre/${id}/`
+  );
+  return data;
+}
+
 
 
 
   
-  async getOffer(id: string) {
-    const { data } = await this.api.get<OffreStage>(`/entreprise/offers/${id}/`);
-    return data;
-  }
+  // async getOffer(id: string) {
+  //   const { data } = await this.api.get<OffreStage>(`/entreprise/offers/${id}/`);
+  //   return data;
+  // }
 
   
   async submitConvention(id: string, file: File) {
@@ -162,27 +173,34 @@ async handelProfil() {
   }
 
  
-  async submitAttestation(id: string, file: File) {
-    const formData = new FormData();
-    formData.append('file', file);
+  // async submitAttestation(id: string, file: File) {
+  //   const formData = new FormData();
+  //   formData.append('file', file);
 
-    const { data } = await this.api.post(
-      `/internships/${id}/submit_attestation/`,
-      formData,
-      {
-        headers: { 'Content-Type': 'multipart/form-data' },
-      }
-    );
-    return data;
-  }
+  //   const { data } = await this.api.post(
+  //     `/internships/${id}/submit_attestation/`,
+  //     formData,
+  //     {
+  //       headers: { 'Content-Type': 'multipart/form-data' },
+  //     }
+  //   );
+  //   return data;
+  // }
+
+ 
+
 
  
 
 
-
-
  
- 
+ async uploadDocument (formData: FormData) {
+           
+        const response =await this.api.post('/etudiant/uploadFileAttestationConvention/' , formData)
+        console.log(response);
+        return response;      
+         
+ }
 
 
 

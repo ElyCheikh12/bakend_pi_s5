@@ -3,7 +3,10 @@ import {
   Plus, Edit2, Trash2, X, Save, Calendar, Award, 
   FileText, Search, Filter, Eye, ChevronDown, ChevronUp,
   ChevronLeft, ChevronRight, MoreVertical, CheckCircle,
-  Clock, Users, SortAsc, SortDesc
+  Clock, Users, SortAsc, SortDesc,
+  CheckSquare,
+  Building,
+  Mail
 } from 'lucide-react';
 import { OffreStage, OffreStageForm } from './types';
 import apiService from './apiService';
@@ -13,6 +16,32 @@ const ITEMS_PER_PAGE = 10;
 const COMPETENCES_MAX_DISPLAY = 3;
 
 const EntrepriseOffres: React.FC = () => {
+
+  const [formData, setFormData] = useState({
+    
+    // Informations stage
+    sujet_Stage: '',
+    domaine: '',
+    description: '',
+    duree: '',
+    technologie:[],
+
+    // Conditions
+    remunerer: false,
+    confirmation_stage: false,
+    stagiairesConfirmes: '',
+    delivrables_attendus: '',
+    nbre_stagaire: '1',
+    
+    // Informations complémentaires
+    comment_Postuler: '',
+    commentaires: '',
+    niveauDemande: 'L1' as 'L1' | 'L2' | 'L3',
+  });
+
+  const [competenceInput, setCompetenceInput] = useState('');
+  const [technologieInput, setTechnologieInput] = useState('');
+  const [technologiesList, setTechnologiesList] = useState<string[]>([]);
   const [offres, setOffres] = useState<OffreStage[]>([]);
   const [loading, setLoading] = useState(true);
   const [showModal, setShowModal] = useState(false);
@@ -40,14 +69,34 @@ const EntrepriseOffres: React.FC = () => {
   const [totalPages, setTotalPages] = useState(1);
   const [totalItems, setTotalItems] = useState(0);
 
-  const [formData, setFormData] = useState<OffreStageForm>({
-    titre: '',
-    description: '',
-    duree: '',
-    competencesRequises: [] as string[],
-    niveauDemande: 'L1' as 'L1' | 'L2' | 'L3',
-  });
-  const [competenceInput, setCompetenceInput] = useState('');
+
+  
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    try {
+      const offreData = {
+        ...formData,
+        technologie: technologiesList,
+        // Autres transformations si nécessaire
+      };
+
+      let response;
+
+      if (editingOffre) {
+        // response = await apiService.updateOffer(editingOffre.id, offreData);
+      } else {
+        response = await apiService.createOffer(offreData);
+        console.log(response);
+      }
+
+      if (response) {
+        fetchOffres();
+        // handleCloseModal();
+      }
+    } catch (error) {
+      console.error('Erreur lors de la sauvegarde:', error);
+    }
+  };
 
   useEffect(() => {
     fetchOffres();
@@ -82,25 +131,25 @@ const EntrepriseOffres: React.FC = () => {
     }
   };
 
-  const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
-    try {
-      let response;
+  // const handleSubmit = async (e: React.FormEvent) => {
+  //   e.preventDefault();
+  //   try {
+  //     let response;
 
-      if (editingOffre) {
-        response = await apiService.updateOffer(editingOffre.id);
-      } else {
-        response = await apiService.createOffer(formData);
-      }
+  //     if (editingOffre) {
+  //       response = await apiService.updateOffer(editingOffre.id);
+  //     } else {
+  //       response = await apiService.createOffer(formData);
+  //     }
 
-      if (response) {
-        fetchOffres();
-        handleCloseModal();
-      }
-    } catch (error) {
-      console.error('Erreur lors de la sauvegarde:', error);
-    }
-  };
+  //     if (response) {
+  //       fetchOffres();
+  //       handleCloseModal();
+  //     }
+  //   } catch (error) {
+  //     console.error('Erreur lors de la sauvegarde:', error);
+  //   }
+  // };
 
   const handleDelete = async (id: string) => {
     if (!confirm('Êtes-vous sûr de vouloir supprimer cette offre ?')) return;
@@ -113,17 +162,17 @@ const EntrepriseOffres: React.FC = () => {
     }
   };
 
-  const handleEdit = (offre: OffreStage) => {
-    setEditingOffre(offre);
-    setFormData({
-      titre: offre.titre,
-      description: offre.description,
-      duree: offre.duree,
-      competencesRequises: offre.competencesRequises,
-      niveauDemande: offre.niveauDemande,
-    });
-    setShowModal(true);
-  };
+  // const handleEdit = (offre: OffreStage) => {
+  //   setEditingOffre(offre);
+  //   setFormData({
+  //     titre: offre.titre,
+  //     description: offre.description,
+  //     duree: offre.duree,
+  //     competencesRequises: offre.competencesRequises,
+  //     niveauDemande: offre.niveauDemande,
+  //   });
+  //   setShowModal(true);
+  // };
 
   const handleViewCandidates = (offre: OffreStage) => {
     setSelectedOffre(offre);
@@ -139,21 +188,21 @@ const EntrepriseOffres: React.FC = () => {
   const handleCloseModal = () => {
     setShowModal(false);
     setEditingOffre(null);
-    setFormData({
-      titre: '',
-      description: '',
-      duree: '',
-      competencesRequises: [],
-      niveauDemande: 'L1',
-    });
+    // setFormData({
+    //   titre: '',
+    //   description: '',
+    //   duree: '',
+    //   competencesRequises: [],
+    //   niveauDemande: 'L1',
+    // });
     setCompetenceInput('');
   };
 
   const addCompetence = () => {
-    if (competenceInput.trim() && !formData.competencesRequises.includes(competenceInput.trim())) {
+    if (technologieInput.trim() && !formData.technologie.includes(competenceInput.trim())) {
       setFormData({
         ...formData,
-        competencesRequises: [...formData.competencesRequises, competenceInput.trim()],
+        technologie: [...formData.technologie, competenceInput.trim()],
       });
       setCompetenceInput('');
     }
@@ -162,7 +211,7 @@ const EntrepriseOffres: React.FC = () => {
   const removeCompetence = (competence: string) => {
     setFormData({
       ...formData,
-      competencesRequises: formData.competencesRequises.filter(c => c !== competence),
+      technologie: formData.technologie.filter(c => c !== competence),
     });
   };
 
@@ -191,6 +240,10 @@ const EntrepriseOffres: React.FC = () => {
     setShowFilters(false);
   };
 
+
+   const removeTechnologie = (technologie: string) => {
+    setTechnologiesList(technologiesList.filter(t => t !== technologie));
+  };
 
 
   // Tri des colonnes
@@ -239,6 +292,13 @@ const EntrepriseOffres: React.FC = () => {
       </div>
     );
   }
+
+   const addTechnologie = () => {
+    if (technologieInput.trim() && !technologiesList.includes(technologieInput.trim())) {
+      setTechnologiesList([...technologiesList, technologieInput.trim()]);
+      setTechnologieInput('');
+    }
+  };
 
   
 
@@ -380,10 +440,10 @@ const EntrepriseOffres: React.FC = () => {
                     <th 
                       scope="col" 
                       className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider cursor-pointer group"
-                      onClick={() => handleSort('titre')}
+                      onClick={() => handleSort('sujet_Stage')}
                     >
                       <div className="flex items-center">
-                        <span>Titre</span>
+                        <span>Sujet Stage</span>
                       </div>
                     </th>
                     <th 
@@ -405,7 +465,7 @@ const EntrepriseOffres: React.FC = () => {
                       </div>
                     </th>
                     <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                      Compétences
+                      Stage Confirmer
                     </th>
                     <th 
                       scope="col" 
@@ -414,7 +474,7 @@ const EntrepriseOffres: React.FC = () => {
                     >
                       <div className="flex items-center">
                         <span>Candidatures</span>
-                        {/* {renderSortIcon('candidaturesCount')} */}
+                       
                       </div>
                     </th>
                     <th scope="col" className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
@@ -433,7 +493,7 @@ const EntrepriseOffres: React.FC = () => {
                               onClick={() => 
                                    {}                              }
                             >
-                              {offre.titre}
+                              {offre.sujet_Stage}
                             </div>
                           </div>
                         </td>
@@ -451,30 +511,28 @@ const EntrepriseOffres: React.FC = () => {
                           </div>
                         </td>
                         <td className="px-6 py-5">
-                          <div className="flex flex-wrap gap-1.5">
-                            {offre.competencesRequises.slice(0, COMPETENCES_MAX_DISPLAY).map((comp, idx) => (
-                              <span
-                                key={idx}
-                                className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-gray-100 text-gray-800 border border-gray-200"
-                              >
-                                {comp}
-                              </span>
-                            ))}
-                            {offre.competencesRequises.length > COMPETENCES_MAX_DISPLAY && (
-                              <span className="inline-flex items-center px-2.5 py-1 rounded-md text-xs font-medium bg-gray-50 text-gray-600 border border-gray-200">
-                                +{offre.competencesRequises.length - COMPETENCES_MAX_DISPLAY}
-                              </span>
-                            )}
-                          </div>
-                        </td>
+                      <div className="flex items-center">
+                        <span
+                          className={`px-2.5 py-1 text-xs font-semibold rounded-full ${
+                            offre.confirmation_stage
+                              ? 'bg-green-100 text-green-800'  // True → vert
+                              : 'bg-red-100 text-red-800'      // False → rouge
+                          }`}
+                        >
+                          {offre.confirmation_stage ? 'Oui' : 'Non'}
+                        </span>
+                      </div>
+                    </td>
+
+                       
                         <td className="px-6 py-5">
                           <div className="flex items-center">
                             <Users className="h-4 w-4 mr-2 text-gray-400" />
-                            {/* <span className={`text-sm font-semibold ${
-                              // (offre.candidaturesCount || 0) > 0 ? 'text-blue-600' : 'text-gray-500'
+                            <span className={`text-sm font-semibold ${
+                              (offre.candidateur || 0) > 0 ? 'text-blue-600' : 'text-gray-500'
                             }`}>
-                              {/* {offre.candidaturesCount || 0} */}
-                            {/* </span> */} 
+                             {offre.candidateur || 0}
+                             </span> 
                           </div>
                         </td>
                         <td className="px-6 py-5">
@@ -492,19 +550,21 @@ const EntrepriseOffres: React.FC = () => {
                               <Eye className="h-5 w-5" />
                             </button>
                             <button
-                              onClick={() => handleEdit(offre)}
+                              onClick={() => {}
+                                //  handleEdit(offre)
+                                }
                               className="p-2 text-green-600 hover:bg-green-50 hover:text-green-700 rounded-lg transition-all duration-200"
                               title="Modifier"
                             >
                               <Edit2 className="h-5 w-5" />
                             </button>
-                            <button
+                            {/* <button
                               onClick={() => handleDelete(offre.id)}
                               className="p-2 text-red-600 hover:bg-red-50 hover:text-red-700 rounded-lg transition-all duration-200"
                               title="Supprimer"
                             >
                               <Trash2 className="h-5 w-5" />
-                            </button>
+                            </button> */}
                             {/* <button
                               onClick={() => toggleRowExpansion(offre.id)}
                               className="p-2 text-gray-600 hover:bg-gray-100 hover:text-gray-800 rounded-lg transition-all duration-200"
@@ -579,21 +639,24 @@ const EntrepriseOffres: React.FC = () => {
       </div>
 
       {/* Modal Créer/Éditer */}
+     
       {showModal && (
         <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4 animate-fadeIn">
-          <div className="bg-white rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto shadow-2xl">
+          <div className="bg-white rounded-2xl max-w-4xl w-full max-h-[95vh] overflow-y-auto shadow-2xl">
             <div className="p-6 md:p-8">
               <div className="flex justify-between items-center mb-8">
                 <div>
                   <h2 className="text-2xl font-bold text-gray-900">
-                    {editingOffre ? 'Modifier l\'offre' : 'Nouvelle offre de stage'}
+                    {editingOffre ? 'Modifier l\'offre' : 'Nouvelle fiche de stage'}
                   </h2>
                   <p className="text-gray-600 mt-1">
-                    {editingOffre ? 'Modifiez les détails de votre offre' : 'Remplissez les détails de votre nouvelle offre de stage'}
+                    {editingOffre ? 'Modifiez les détails de votre offre' : 'Remplissez la fiche descriptive de stage'}
                   </p>
                 </div>
                 <button
-                  onClick={handleCloseModal}
+                  onClick={() => {}
+                    // handleCloseModal
+                  }
                   className="p-2 hover:bg-gray-100 rounded-xl transition-colors"
                   aria-label="Fermer"
                 >
@@ -602,115 +665,284 @@ const EntrepriseOffres: React.FC = () => {
               </div>
 
               <form onSubmit={handleSubmit} className="space-y-8">
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-                  <div className="md:col-span-2">
-                    <label className="block text-sm font-semibold text-gray-700 mb-3">
-                      Titre de l'offre *
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.titre}
-                      onChange={(e) => setFormData({ ...formData, titre: e.target.value })}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
-                      required
-                      maxLength={100}
-                      placeholder="Ex: Stage Développeur Frontend React"
-                    />
-                  </div>
-
-                  <div className="md:col-span-2">
-                    <label className="block text-sm font-semibold text-gray-700 mb-3">
-                      Description détaillée *
-                    </label>
-                    <textarea
-                      value={formData.description}
-                      onChange={(e) => setFormData({ ...formData, description: e.target.value })}
-                      rows={5}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
-                      required
-                      maxLength={2000}
-                      placeholder="Décrivez les missions principales, les responsabilités, les technologies utilisées, et ce que le stagiaire apprendra..."
-                    />
-                    <div className="text-xs text-gray-500 mt-2">
-                      {formData.description.length}/2000 caractères
-                    </div>
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-3">
-                      Durée *
-                    </label>
-                    <input
-                      type="text"
-                      value={formData.duree}
-                      onChange={(e) => setFormData({ ...formData, duree: e.target.value })}
-                      placeholder="Ex: 3 mois (juillet à septembre)"
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
-                      required
-                    />
-                  </div>
-
-                  <div>
-                    <label className="block text-sm font-semibold text-gray-700 mb-3">
-                      Niveau demandé *
-                    </label>
-                    <select
-                      value={formData.niveauDemande}
-                      onChange={(e) => setFormData({ ...formData, niveauDemande: e.target.value as 'L1' | 'L2' | 'L3' })}
-                      className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
-                    >
-                      <option value="L1">L1 - Première année</option>
-                      <option value="L2">L2 - Deuxième année</option>
-                      <option value="L3">L3 - Troisième année</option>
-                    </select>
-                  </div>
-
-                  <div className="md:col-span-2">
-                    <label className="block text-sm font-semibold text-gray-700 mb-3">
-                      Compétences requises
-                      <span className="text-gray-500 font-normal ml-1">(appuyez sur Entrée pour ajouter)</span>
-                    </label>
-                    <div className="flex gap-3 mb-4">
+                {/* Section 2: Informations du stage */}
+                <div className="bg-green-50 p-6 rounded-xl border border-green-200">
+                  <h3 className="text-lg font-semibold text-green-800 mb-4 flex items-center">
+                    <FileText className="h-5 w-5 mr-2" />
+                    Informations du stage
+                  </h3>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div className="md:col-span-2">
+                      <label className="block text-sm font-semibold text-gray-700 mb-3">
+                        Sujet du stage *
+                      </label>
                       <input
                         type="text"
-                        value={competenceInput}
-                        onChange={(e) => setCompetenceInput(e.target.value)}
-                        onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addCompetence())}
-                        placeholder="Ex: React, TypeScript, Git, UI/UX..."
-                        className="flex-1 px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                        value={formData.sujet_Stage}
+                        onChange={(e) => setFormData({ ...formData, sujet_Stage: e.target.value })}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                        required
+                        placeholder="Ex: Développement d'une application web"
                       />
-                      <button
-                        type="button"
-                        onClick={addCompetence}
-                        className="px-6 bg-gradient-to-r from-blue-600 to-blue-700 text-white rounded-xl hover:from-blue-700 hover:to-blue-800 transition-all duration-200 shadow-sm"
-                        aria-label="Ajouter compétence"
-                      >
-                        <Plus className="h-5 w-5" />
-                      </button>
                     </div>
-                    {formData.competencesRequises.length > 0 && (
-                      <div className="flex flex-wrap gap-2 p-4 bg-gray-50 rounded-xl border border-gray-200">
-                        {formData.competencesRequises.map((comp, idx) => (
-                          <span
-                            key={idx}
-                            className="flex items-center space-x-2 px-4 py-2.5 bg-white text-gray-800 text-sm font-medium rounded-lg border border-gray-300 shadow-sm"
-                          >
-                            <span>{comp}</span>
-                            <button
-                              type="button"
-                              onClick={() => removeCompetence(comp)}
-                              className="hover:bg-gray-100 rounded-full p-1 transition-colors"
-                              aria-label={`Supprimer ${comp}`}
-                            >
-                              <X className="h-3 w-3" />
-                            </button>
-                          </span>
-                        ))}
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-3">
+                        Domaine *
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.domaine}
+                        onChange={(e) => setFormData({ ...formData, domaine: e.target.value })}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                        required
+                        placeholder="Ex: Développement Web, Data Science..."
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-3">
+                        Durée du stage *
+                      </label>
+                      <input
+                        type="text"
+                        value={formData.duree}
+                        onChange={(e) => setFormData({ ...formData, duree: e.target.value })}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                        required
+                        placeholder="Ex: 3 mois (juillet à septembre)"
+                      />
+                    </div>
+
+                    <div className="md:col-span-2">
+                      <label className="block text-sm font-semibold text-gray-700 mb-3">
+                        Technologies utilisées
+                      </label>
+                      <div className="flex gap-3 mb-4">
+                        <input
+                          type="text"
+                          value={technologieInput}
+                          onChange={(e) => setTechnologieInput(e.target.value)}
+                          onKeyPress={(e) => e.key === 'Enter' && (e.preventDefault(), addTechnologie())}
+                          placeholder="Ex: React, Node.js, MongoDB, Docker..."
+                          className="flex-1 px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                        />
+                        <button
+                          type="button"
+                          onClick={addTechnologie}
+                          className="px-6 bg-gradient-to-r from-green-600 to-green-700 text-white rounded-xl hover:from-green-700 hover:to-green-800 transition-all duration-200 shadow-sm"
+                          aria-label="Ajouter technologie"
+                        >
+                          <Plus className="h-5 w-5" />
+                        </button>
                       </div>
-                    )}
+                      {technologiesList.length > 0 && (
+                        <div className="flex flex-wrap gap-2 p-4 bg-white rounded-xl border border-gray-200">
+                          {technologiesList.map((tech, idx) => (
+                            <span
+                              key={idx}
+                              className="flex items-center space-x-2 px-4 py-2 bg-green-100 text-green-800 text-sm font-medium rounded-lg border border-green-300"
+                            >
+                              <span>{tech}</span>
+                              <button
+                                type="button"
+                                onClick={() => removeCompetence(tech)}
+                                className="hover:bg-green-200 rounded-full p-1 transition-colors"
+                                aria-label={`Supprimer ${tech}`}
+                              >
+                                <X className="h-3 w-3" />
+                              </button>
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    <div className="md:col-span-2">
+                      <label className="block text-sm font-semibold text-gray-700 mb-3">
+                        Description détaillée *
+                      </label>
+                      <textarea
+                        value={formData.description}
+                        onChange={(e) => setFormData({ ...formData, description: e.target.value })}
+                        rows={6}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                        required
+                        placeholder="Décrivez les missions, les responsabilités, les objectifs du stage..."
+                      />
+                    </div>
                   </div>
                 </div>
 
+                {/* Section 3: Conditions du stage */}
+                <div className="bg-yellow-50 p-6 rounded-xl border border-yellow-200">
+                  <h3 className="text-lg font-semibold text-yellow-800 mb-4 flex items-center">
+                    <CheckSquare className="h-5 w-5 mr-2" />
+                    Conditions du stage
+                  </h3>
+                  
+                  <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-3">
+                        Possibilité de rémunération *
+                      </label>
+                      <div className="flex gap-4">
+                        <label className="flex items-center">
+                          <input
+                            type="radio"
+                            value="oui"
+                            checked={formData.remunerer === true}
+                            onChange={(e) => setFormData({ ...formData, remunerer: true })}
+                            className="h-4 w-4 text-blue-600 focus:ring-blue-500"
+                          />
+                          <span className="ml-2">Oui</span>
+                        </label>
+                        <label className="flex items-center">
+                          <input
+                            type="radio"
+                            value="non"
+                            checked={formData.remunerer === false}
+                            onChange={(e) => setFormData({ ...formData, remunerer: false })}
+                            className="h-4 w-4 text-blue-600 focus:ring-blue-500"
+                          />
+                          <span className="ml-2">Non</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-3">
+                        Le stage est-il déjà confirmé ? *
+                      </label>
+                      <div className="flex gap-4">
+                        <label className="flex items-center">
+                          <input
+                            type="radio"
+                            value="true"
+                            checked={formData.confirmation_stage === true}
+                            onChange={(e) => {
+                              setFormData({ ...formData, confirmation_stage: true });
+                              if (e.target.value === 'non') {
+                                setFormData(prev => ({ ...prev, stagiairesConfirmes: '' }));
+                              }
+                            }}
+                            className="h-4 w-4 text-blue-600 focus:ring-blue-500"
+                          />
+                          <span className="ml-2">Oui</span>
+                        </label>
+                        <label className="flex items-center">
+                          <input
+                            type="radio"
+                            value="false"
+                            checked={formData.confirmation_stage === false}
+                            onChange={(e) => setFormData({ ...formData, confirmation_stage: false })}
+                            className="h-4 w-4 text-blue-600 focus:ring-blue-500"
+                          />
+                          <span className="ml-2">Non</span>
+                        </label>
+                      </div>
+                    </div>
+
+                    {formData.confirmation_stage === true && (
+                      <div className="md:col-span-2">
+                        <label className="block text-sm font-semibold text-gray-700 mb-3">
+                          Noms des stagiaires confirmés
+                        </label>
+                        <input
+                          type="text"
+                          value={formData.stagiairesConfirmes}
+                          onChange={(e) => setFormData({ ...formData, stagiairesConfirmes: e.target.value })}
+                          className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                          placeholder="Ex: Jean Dupont, Marie Martin"
+                        />
+                      </div>
+                    )}
+
+                    <div className="md:col-span-2">
+                      <label className="block text-sm font-semibold text-gray-700 mb-3">
+                        Délivrables attendus
+                      </label>
+                      <textarea
+                        value={formData.delivrables_attendus}
+                        onChange={(e) => setFormData({ ...formData, delivrables_attendus: e.target.value })}
+                        rows={3}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                        placeholder="Listez les livrables attendus à la fin du stage..."
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-3">
+                        Nombre de stagiaires recherchés *
+                      </label>
+                      <select
+                        value={formData.nbre_stagaire}
+                        onChange={(e) => setFormData({ ...formData, nbre_stagaire: e.target.value })}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                      >
+                        {[1, 2, 3, 4, 5].map(num => (
+                          <option key={num} value={num.toString()}>{num} stagiaire(s)</option>
+                        ))}
+                      </select>
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-3">
+                        Niveau demandé *
+                      </label>
+                      <select
+                        value={formData.niveauDemande}
+                        onChange={(e) => setFormData({ ...formData, niveauDemande: e.target.value as 'L1' | 'L2' | 'L3' })}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                      >
+                        <option value="L1">L1 - Première année</option>
+                        <option value="L2">L2 - Deuxième année</option>
+                        <option value="L3">L3 - Troisième année</option>
+                      </select>
+                    </div>
+
+                    
+                  </div>
+                </div>
+
+                {/* Section 4: Informations complémentaires */}
+                <div className="bg-purple-50 p-6 rounded-xl border border-purple-200">
+                  <h3 className="text-lg font-semibold text-purple-800 mb-4 flex items-center">
+                    <Mail className="h-5 w-5 mr-2" />
+                    Informations complémentaires
+                  </h3>
+                  
+                  <div className="grid grid-cols-1 gap-6">
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-3">
+                        Comment postuler ?
+                      </label>
+                      <textarea
+                        value={formData.comment_Postuler}
+                        onChange={(e) => setFormData({ ...formData, comment_Postuler: e.target.value })}
+                        rows={3}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                        placeholder="Indiquez la procédure de candidature (CV, lettre de motivation, etc.)..."
+                      />
+                    </div>
+
+                    <div>
+                      <label className="block text-sm font-semibold text-gray-700 mb-3">
+                        Commentaires supplémentaires
+                      </label>
+                      <textarea
+                        value={formData.commentaires}
+                        onChange={(e) => setFormData({ ...formData, commentaires: e.target.value })}
+                        rows={3}
+                        className="w-full px-4 py-3 border border-gray-300 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
+                        placeholder="Autres informations utiles..."
+                      />
+                    </div>
+                  </div>
+                </div>
+
+                {/* Boutons d'action */}
                 <div className="flex flex-col sm:flex-row justify-end space-y-3 sm:space-y-0 sm:space-x-4 pt-6 border-t border-gray-200">
                   <button
                     type="button"
@@ -725,7 +957,7 @@ const EntrepriseOffres: React.FC = () => {
                   >
                     <div className="flex items-center space-x-2">
                       <Save className="h-5 w-5" />
-                      <span>{editingOffre ? 'Mettre à jour l\'offre' : 'Créer l\'offre'}</span>
+                      <span>{editingOffre ? 'Mettre à jour la fiche' : 'Créer la fiche de stage'}</span>
                     </div>
                   </button>
                 </div>
@@ -734,8 +966,58 @@ const EntrepriseOffres: React.FC = () => {
           </div>
         </div>
       )}
+   
     </div>
   );
 };
 
 export default EntrepriseOffres;
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  // const addCompetence = () => {
+  //   if (competenceInput.trim() && !formData.competencesRequises.includes(competenceInput.trim())) {
+  //     setFormData({
+  //       ...formData,
+  //       competencesRequises: [...formData.competencesRequises, competenceInput.trim()],
+  //     });
+  //     setCompetenceInput('');
+  //   }
+  // };
+
+ 
+
+  // const removeCompetence = (competence: string) => {
+  //   setFormData({
+  //     ...formData,
+  //     competencesRequises: formData.competencesRequises.filter(c => c !== competence),
+  //   });
+  // };
+
+ 
+
+
+
+  
+
+
+
+

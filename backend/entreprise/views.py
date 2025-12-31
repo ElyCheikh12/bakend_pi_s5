@@ -54,21 +54,20 @@ def offres_list(request):
 
     # ================== GET ==================
     if request.method == 'GET':
-        
-        offres = OffreStage.objects.filter(entreprise=user.entreprise)
-        serializer = OffreStageSerializer(offres, many=True)
+        print(entreprise.id)
+        offres = OffreStage.objects.filter(entreprise=entreprise)
+        print(offres)
+        serializer = OffreStageSerializer(
+                offres,
+                many=True,
+                context={'request': request}
+            )
         return Response(serializer.data)
 
     # ================== POST ==================
     elif request.method == 'POST':
-        data = {
-            "titre":request.data['titre'],
-        "description":request.data['description'],
-        "duree":request.data['duree'],
-        "competencesRequises":request.data['competencesRequises'],
-        "niveauDemande":request.data['niveauDemande'],
-        "entreprise":user.entreprise.id
-        }
+        data=request.data
+        data['entreprise']=user.entreprise.id
         print(data)
         serializer = OffreStageSerializer(data=data)
         if serializer.is_valid():

@@ -1,4 +1,5 @@
 import React, { useState, useEffect } from 'react';
+import { useNavigate } from 'react-router-dom'; // Importer useNavigate
 import apiService from './apiserver';
 import type { Entreprise_raison_id, Offer } from './types';
 import {
@@ -26,11 +27,9 @@ import {
 } from 'lucide-react';
 import { toast, ToastContainer } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
-import axios from 'axios';
-
-
 
 export default function AdminOffre() {
+  const navigate = useNavigate(); // Initialiser useNavigate
   const [offers, setOffers] = useState<Offer[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
@@ -146,7 +145,7 @@ export default function AdminOffre() {
 
   const fetchEntreprises = async () => {
     try {
-      const res= await apiService.getEntreprises();
+      const res = await apiService.getEntreprises();
       setEntreprisesList(res);
     } catch (error) {
       console.error('Erreur lors du chargement des entreprises:', error);
@@ -171,6 +170,37 @@ export default function AdminOffre() {
     setShowConfirmModal(false);
     setOfferToUpdate(null);
     setNewStatus(null);
+  };
+
+  // Fonction pour gérer le clic sur "Voir"
+  const handleViewClick = (offer: Offer) => {
+    // Extraire le domaine et le niveau de l'offre
+    const domaine = offer.domaine || '';
+    const niveau = offer.niveauDemande || '';
+    
+    // Convertir le niveau en format numérique si nécessaire
+    const niveauNumerique = convertirNiveauEnNumerique(niveau);
+    
+    // Rediriger vers AdminStudentsSpecialite avec les paramètres
+    navigate('/admin/students-specialite', {
+      state: {
+        domaine: domaine,
+        niveau: niveauNumerique,
+        offerId: offer.id,
+      }
+    });
+  };
+
+  // Fonction utilitaire pour convertir le niveau en format numérique
+  const convertirNiveauEnNumerique = (niveau: string): string => {
+    const niveauMap: Record<string, string> = {
+      'L1': '1',
+      'L2': '2', 
+      'L3': '3',
+      'M1': '4',
+      'M2': '5'
+    };
+    return niveauMap[niveau] || niveau;
   };
 
   // Fonction principale pour changer le statut
@@ -403,7 +433,7 @@ export default function AdminOffre() {
                   {offerToUpdate.entreprise.charAt(0)}
                 </div>
                 <div>
-                  <h4 className="font-semibold text-gray-900">{offerToUpdate.titre}</h4>
+                  <h4 className="font-semibold text-gray-900">{offerToUpdate.sujet_Stage}</h4>
                   <p className="text-sm text-gray-600">{offerToUpdate.entreprise}</p>
                 </div>
               </div>
@@ -527,21 +557,7 @@ export default function AdminOffre() {
               <RefreshCw size={18} className={loading ? 'animate-spin' : ''} />
               {loading ? 'Chargement...' : 'Actualiser'}
             </button>
-            
           </div>
-        </div>
-
-        {/* Stats Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-5 gap-4 mt-6">
-          
-
-          
-
-         
-
-          
-
-         
         </div>
       </div>
 
@@ -652,12 +668,6 @@ export default function AdminOffre() {
                       type="button"
                       onClick={() => {
                         setSelectedStatus("public");
-                        // if (offers.some(o => o.status === 'prive')) {
-                        
-                        //   showToast('Cette fonctionnalité nécessiterait un endpoint backend spécifique', 'info');
-                        // } else {
-                        //   showToast('Toutes les offres sont déjà publiques', 'info');
-                        // }
                       }}
                       className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-green-50 text-green-700 border border-green-200 rounded-xl hover:bg-green-100 transition-colors text-sm font-medium disabled:opacity-50"
                       disabled={loading}
@@ -669,11 +679,6 @@ export default function AdminOffre() {
                       type="button"
                       onClick={() => {
                         setSelectedStatus("prive");
-                        // if (offers.some(o => o.status === 'public')) {
-                        //   showToast('Cette fonctionnalité nécessiterait un endpoint backend spécifique', 'info');
-                        // } else {
-                        //   showToast('Toutes les offres sont déjà privées', 'info');
-                        // }
                       }}
                       className="flex-1 flex items-center justify-center gap-2 px-3 py-2 bg-amber-50 text-amber-700 border border-amber-200 rounded-xl hover:bg-amber-100 transition-colors text-sm font-medium disabled:opacity-50"
                       disabled={loading}
@@ -737,7 +742,6 @@ export default function AdminOffre() {
               >
                 Réinitialiser les filtres
               </button>
-             
             </div>
           </div>
         ) : (
@@ -754,6 +758,9 @@ export default function AdminOffre() {
                     </th>
                     <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                       Durée 
+                    </th>
+                    <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
+                      Domaine
                     </th>
                     <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                       Niveau
@@ -782,13 +789,19 @@ export default function AdminOffre() {
                       </td>
                       
                       <td className="px-6 py-4">
-                        <p className="font-medium text-gray-900">{offer.titre}</p>
+                        <p className="font-medium text-gray-900">{offer.sujet_Stage}</p>
                       </td>
                       
                       <td className="px-6 py-4">
                         <span className={`inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium ${getDureeColor(offer.duree)}`}>
                           <Clock size={14} className="mr-1.5" />
                           {offer.duree}
+                        </span>
+                      </td>
+                      
+                      <td className="px-6 py-4">
+                        <span className="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium bg-blue-50 text-blue-700">
+                          {offer.domaine}
                         </span>
                       </td>
                       
@@ -801,7 +814,7 @@ export default function AdminOffre() {
                       
                       <td className="px-6 py-4">
                         <div className="flex flex-wrap gap-1.5 max-w-xs">
-                          {offer.competencesRequises?.slice(0, 3).map((skill, i) => (
+                          {offer.technologie?.slice(0, 3).map((skill, i) => (
                             <span 
                               key={i} 
                               className="px-2.5 py-1 bg-gray-50 text-gray-700 text-xs font-medium rounded-lg border border-gray-200"
@@ -809,9 +822,9 @@ export default function AdminOffre() {
                               {skill}
                             </span>
                           ))}
-                          {offer.competencesRequises && offer.competencesRequises.length > 3 && (
+                          {offer.technologie && offer.technologie.length > 10 && (
                             <span className="px-2.5 py-1 bg-gray-100 text-gray-600 text-xs font-medium rounded-lg">
-                              +{offer.competencesRequises.length - 3}
+                              +{offer.technologie.length - 3}
                             </span>
                           )}
                         </div>
@@ -860,9 +873,11 @@ export default function AdminOffre() {
                       
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-1">
+                          {/* Bouton Voir - modifié pour rediriger */}
                           <button 
+                            onClick={() => handleViewClick(offer)}
                             className="p-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
-                            title="Voir détails"
+                            title="Voir les étudiants éligibles"
                           >
                             <Eye size={18} />
                           </button>

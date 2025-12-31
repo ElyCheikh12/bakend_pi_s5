@@ -1,22 +1,45 @@
-from adminnistrateur.models import  Etudiant, OffreStage, Stage
+from adminnistrateur.models import  AttestationStage, ConventionStage, Etudiant, EtudiantData, OffreEtudiant, OffreStage, Stage
 from rest_framework import serializers
 
 class OffreStageserializer(serializers.ModelSerializer):
     entreprise=serializers.CharField(source='entreprise.raisonSociale')
     class Meta:
         model = OffreStage
-        fields = ['entreprise' , 'titre', 'description' , 'duree' , 'competencesRequises', 'niveauDemande']
+        fields = [ 'id','entreprise' , 'titre', 'description' , 'duree' , 'competencesRequises', 'niveauDemande']
         
 
 
 
+# class StageSerializer(serializers.ModelSerializer):
+#     entrepriseName=serializers.CharField(source='offre.entreprise.raisonSociale')
+#     titreOffre=serializers.CharField(source='offre.titre')
+#     periode=serializers.CharField(source='offre.duree')
+#     class Meta:
+#         model = Stage
+#         fields=['id' , 'periode' ,'entrepriseName', 'titreOffre' , 'noteEntreprise' , 'statut']
+
 class StageSerializer(serializers.ModelSerializer):
-    entrepriseName=serializers.CharField(source='offre.entreprise.raisonSociale')
-    titreOffre=serializers.CharField(source='offre.titre')
-    periode=serializers.CharField(source='offre.duree')
+    entrepriseName = serializers.CharField(source='offre.entreprise.raisonSociale', read_only=True)
+    periode = serializers.CharField(source='offre.duree', read_only=True)
+    titreOffre=serializers.CharField(source='offre.titre', read_only=True)
+    has_convention = serializers.SerializerMethodField()
+    has_attestation = serializers.SerializerMethodField()
     class Meta:
         model = Stage
-        fields=['id' , 'periode' ,'entrepriseName', 'titreOffre' , 'noteEntreprise' , 'statut']
+        fields = ['id',
+             'entrepriseName', 'titreOffre', 'statut', 'periode',
+            'noteEntreprise', 'noteJury', 'noteFinale',
+            'has_convention', 'has_attestation'
+        ]
+   
+    
+    def get_has_convention(self, obj):
+        # True si la convention existe et est signée
+        return hasattr(obj, 'convention') and obj.convention.id
+
+    def get_has_attestation(self, obj):
+        # True si l'attestation existe
+        return hasattr(obj, 'attestation') and obj.attestation.id
 
 
 class EtudiantSerializer(serializers.ModelSerializer):
@@ -26,19 +49,59 @@ class EtudiantSerializer(serializers.ModelSerializer):
 
 
 
+# class EtudiantSerializerDetail(serializers.ModelSerializer):
+#     cv = serializers.SerializerMethodField()
+
+#     class Meta:
+#         model = Etudiant
+#         fields = ['id', 'nom', 'prenom', 'email', 'niveau', 'competences', 'cv']
+
+#     def get_cv(self, obj):
+#         if obj.cv:  # Vérifie si le champ cv existe
+#             request = self.context.get('request')  # Récupère la requête HTTP du serializer
+#             if request:
+#                 # Retourne l'URL complète (ex: http://localhost:8000/media/cv.pdf)
+#                 return request.build_absolute_uri(obj.cv.url)
+#             # Si pas de request dans le contexte, retourne l'URL relative
+#             return f"http://127.0.0.1:8000{obj.cv.url}"
+#         return None
+
+
 class EtudiantSerializerDetail(serializers.ModelSerializer):
-    cv = serializers.SerializerMethodField()
+    has_stage = serializers.SerializerMethodField()
+    nom_complet=serializers.SerializerMethodField()
+    matricule=serializers.CharField(source='etudiant.matricule')
 
     class Meta:
-        model = Etudiant
-        fields = ['id', 'nom', 'prenom', 'email', 'niveau', 'competences', 'cv']
+        model = EtudiantData
+        fields = ['id', 'matricule', 'nom_complet', 'niveau', 'idProgramme', 'has_stage']
 
-    def get_cv(self, obj):
-        if obj.cv:  # Vérifie si le champ cv existe
-            request = self.context.get('request')  # Récupère la requête HTTP du serializer
-            if request:
-                # Retourne l'URL complète (ex: http://localhost:8000/media/cv.pdf)
-                return request.build_absolute_uri(obj.cv.url)
-            # Si pas de request dans le contexte, retourne l'URL relative
-            return f"http://127.0.0.1:8000{obj.cv.url}"
-        return None
+    def get_has_stage(self, obj):
+        # Vérifie si un stage existe pour cet étudiant
+        return Stage.objects.filter(etudiant=obj.id).exists()
+    def get_nom_complet(self , obj):
+        return f"{obj.etudiant.nom}  {obj.etudiant.prenom}"
+
+
+
+
+
+class AttestationSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=AttestationStage
+        fields='__all__'
+
+
+class ConventionStageSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=ConventionStage
+        fields='__all__'
+
+
+class OffreEtudiantSerializer(serializers.ModelSerializer):
+    class Meta:
+        model=OffreEtudiant
+        fields='__all__'
+
+        
+

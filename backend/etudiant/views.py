@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import get_object_or_404, render
 
 # Create your views here.
 
@@ -8,8 +8,31 @@ from rest_framework.decorators import api_view, authentication_classes, permissi
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework.permissions import IsAuthenticated
 
-from adminnistrateur.models import Etudiant, OffreStage, Stage
-from etudiant.serializers import EtudiantSerializer, EtudiantSerializerDetail, OffreStageserializer, StageSerializer
+from adminnistrateur.models import Etudiant, OffreEtudiant, OffreStage, Stage
+from etudiant.serializers import AttestationSerializer, ConventionStageSerializer, EtudiantSerializer, EtudiantSerializerDetail, OffreEtudiantSerializer, OffreStageserializer, StageSerializer
+
+
+from rest_framework.pagination import PageNumberPagination
+
+class StandardResultsSetPagination(PageNumberPagination):
+    page_size = 10  # Nombre d'éléments par page
+    page_size_query_param = 'page_size'
+    max_page_size = 100
+
+
+    def get_paginated_response(self, data):
+            return Response({
+                'results': data,
+                'pagination': {
+                    'count': self.page.paginator.count,
+                    'total_pages': self.page.paginator.num_pages,
+                    'current_page': self.page.number,
+                    'page_size': self.page_size,
+                    'next': self.get_next_link(),
+                    'previous': self.get_previous_link(),
+                }
+            })
+    
 
 @api_view(['PUT' , 'GET'])
 @authentication_classes([JWTAuthentication])
@@ -29,11 +52,28 @@ def getOffers(request):
 @permission_classes([IsAuthenticated])
 def getStage(request):
     if request.method == 'GET':
-         et=Etudiant.objects.get(user=request.user)
-         stage=Stage.objects.filter(etudiant=et).all()
+        et=Etudiant.objects.get(user=request.user)
+        queryset = Stage.objects.filter(etudiant=et).prefetch_related(
+            'convention', 'attestation'
+              )
+        
+        
 
-         ser=StageSerializer(stage , many=True)
-         return Response(ser.data , status.HTTP_200_OK)
+    
+
+
+        paginator = StandardResultsSetPagination()
+        result_page = paginator.paginate_queryset(queryset, request)
+        
+        # Sérialiser les données
+        serializer = StageSerializer(result_page, many=True)
+        
+        # Retourner la réponse paginée
+        return paginator.get_paginated_response(serializer.data)
+        
+
+        #  ser=StageSerializer(stage , many=True)
+        #  return Response(ser.data , status.HTTP_200_OK)
     
 
 
@@ -73,3 +113,138 @@ def profil(request):
 
 
             
+
+@api_view(['POST'])  # Accepte GET et POST
+def uploadFileAttestationConvention(request):
+    
+    if request.method == 'POST':
+        try:
+            stage_id = request.data.get('stageId')
+            document_type = request.data.get('documentType')
+            file = request.FILES.get('file')
+
+            if not stage_id or not document_type or not file:
+                return Response({
+                    'error': 'Données manquantes: stageId, documentType et file sont requis'
+                }, status=status.HTTP_400_BAD_REQUEST)
+            
+            allowed_extensions = ['.pdf', '.doc', '.docx']
+            file_name = file.name.lower()
+            if not any(file_name.endswith(ext) for ext in allowed_extensions):
+                return Response({
+                    'error': f'Type de fichier non autorisé. Types acceptés: {", ".join(allowed_extensions)}'
+                }, status=status.HTTP_400_BAD_REQUEST)
+            
+            stage = get_object_or_404(Stage, id=stage_id)
+
+            if document_type == 'attestation':
+                data = {
+                    'stage': stage.id,
+                    'fichier': file
+                }
+                ser = AttestationSerializer(data=data)
+                if ser.is_valid():
+                    ser.save()
+                    return Response({
+                        'message': "Attestation uploadée avec succès",
+                        'success': True
+                    }, status=status.HTTP_200_OK)
+                else:
+                    return Response({
+                        'errors': ser.errors,
+                        'success': False
+                    }, status=status.HTTP_400_BAD_REQUEST)
+                    
+            elif document_type == 'convention':
+                data = {
+                    'stage': stage.id,
+                    'fichier': file
+                }
+                ser = ConventionStageSerializer(data=data)
+                if ser.is_valid():
+                    ser.save()
+                    stage.statut = 'Archivé'
+                    stage.save(update_fields=['statut'])
+
+                    return Response({
+                        'message': "Convention uploadée avec succès",
+                        'success': True
+                    }, status=status.HTTP_200_OK)
+                else:
+                    return Response({
+                        'errors': ser.errors,
+                        'success': False
+                    }, status=status.HTTP_400_BAD_REQUEST)
+            else:
+                return Response({
+                    'error': 'documentType doit être "attestation" ou "convention"',
+                    'success': False
+                }, status=status.HTTP_400_BAD_REQUEST)
+                
+        except Stage.DoesNotExist:
+            return Response({
+                'error': 'Stage non trouvé',
+                'success': False
+            }, status=status.HTTP_404_NOT_FOUND)
+        
+        except Exception as e:
+            return Response({
+                'error': f'Erreur lors du téléchargement: {str(e)}',
+                'success': False
+            }, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
+
+@api_view(['POST'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
+def postuler_offre(request, pk):
+
+    try:
+        offre = OffreStage.objects.get(pk=pk)
+    except OffreStage.DoesNotExist:
+        return Response(
+            {"message": "Offre introuvable"},
+            status=status.HTTP_404_NOT_FOUND
+        )
+
+    try:
+        etudiant = Etudiant.objects.get(user=request.user)
+    except Etudiant.DoesNotExist:
+        return Response(
+            {"message": "Étudiant introuvable"},
+            status=status.HTTP_404_NOT_FOUND
+        )
+
+    deja_postule = OffreEtudiant.objects.filter(
+        etudiant=etudiant,
+        offre=offre
+    ).exists()
+
+    if deja_postule:
+        return Response(
+            {"message": "Vous avez déjà postulé à cette offre"},
+            status=status.HTTP_200_OK
+        )
+
+    data = {
+        "etudiant": etudiant.id,
+        "offre": offre.id
+    }
+
+    serializer = OffreEtudiantSerializer(data=data)
+
+    if serializer.is_valid():
+        serializer.save()
+        return Response(
+            {"message": "Candidature envoyée avec succès"},
+            status=status.HTTP_201_CREATED
+        )
+
+    return Response(
+        serializer.errors,
+        status=status.HTTP_400_BAD_REQUEST
+    )
+
+
+

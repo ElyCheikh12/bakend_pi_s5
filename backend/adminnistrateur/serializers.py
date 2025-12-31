@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Etudiant, Entreprise, Administrateur, OffreStage, Stage, ConventionStage, AttestationStage , OffreEtudiant
+from .models import Etudiant, Entreprise, Administrateur, EtudiantData, OffreStage, Stage, ConventionStage, AttestationStage , OffreEtudiant
 
 
 
@@ -97,7 +97,7 @@ class OffreStageSerializerDetail(serializers.ModelSerializer):
     entreprise=serializers.CharField(source='entreprise.raisonSociale')
     class Meta:
         model = OffreStage
-        fields = ['id','titre','duree','status','competencesRequises','niveauDemande','entreprise']
+        fields = ['id','sujet_Stage' , 'domaine','duree','status','technologie','niveauDemande','entreprise']
         
 class OffreStageEtudiantSerialize(serializers.ModelSerializer):
     etudiant = serializers.PrimaryKeyRelatedField(queryset=Etudiant.objects.all())
@@ -141,7 +141,7 @@ class StageSerializerDetails(serializers.ModelSerializer):
 
     class Meta:
         model = Stage
-        fields = [ 'matricule',
+        fields = ['id', 'matricule',
             'etudiant', 'entreprise', 'statut', 'periode',
             'noteEntreprise', 'noteJury', 'noteFinale',
             'has_convention', 'has_attestation'
@@ -167,3 +167,14 @@ class AttestationStageSerializer(serializers.ModelSerializer):
     class Meta:
         model = AttestationStage
         fields = '__all__'
+
+class EtudiantDataSerializer(serializers.ModelSerializer):
+    matricule=serializers.CharField(source='etudiant.matricule')
+    has_stage=serializers.SerializerMethodField()
+    class Meta:
+        model = EtudiantData
+        fields = ['id', 'matricule' , 'idProgramme' , 'niveau' , 'has_stage']
+
+    def get_has_stage(self, obj):
+        # Vérifie si un stage existe pour cet étudiant
+        return Stage.objects.filter(etudiant=obj.id).exists()
