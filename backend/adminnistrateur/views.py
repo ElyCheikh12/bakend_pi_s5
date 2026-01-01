@@ -1,3 +1,4 @@
+from venv import logger
 from django.conf import settings
 from django.shortcuts import render
 
@@ -238,17 +239,15 @@ def administrateur_detail(request, pk):
 
 @api_view(['GET', 'POST'])
 def etudiants_list(request):
+    # Récupérer les paramètres
     if request.method == 'GET':
-        # Récupérer les paramètres de filtrage
         level = request.GET.get('level', '').strip()
-        stage = request.GET.get('stage', '').strip()
+        stage_filter = request.GET.get('stage', '').strip().lower()  # true / false
         search = request.GET.get('search', '').strip()
         specialite = request.GET.get('specialite', '').strip()
-        
         page_size = request.GET.get('page_size', '10').strip()
-        
-        # Commencer avec tous les étudiants
-        # queryset = Etudiant.objects.all()
+
+        # Dernière année pour chaque étudiant
         latest_annee = EtudiantData.objects.filter(
             etudiant=OuterRef('etudiant')
         ).order_by('-annee').values('annee')[:1]
@@ -256,56 +255,45 @@ def etudiants_list(request):
         queryset = EtudiantData.objects.filter(
             annee=Subquery(latest_annee)
         ).select_related('etudiant')
+
+        # Filtrer par spécialité
         if specialite:
-             queryset = queryset.filter(idProgramme=specialite)
-        
-        # Appliquer le filtre par niveau
+            queryset = queryset.filter(idProgramme=specialite)
+
+        # Filtrer par niveau
         if level:
             queryset = queryset.filter(niveau=level)
-        
-        # Appliquer le filtre par statut de stage actuel
-        if stage:
-            # Sous-requête pour trouver les étudiants avec un stage EN COURS
+
+        # Filtrer par stage en cours
+        if stage_filter in ['true', 'false']:
             stage_en_cours = Stage.objects.filter(
-                etudiant=OuterRef('pk'),
-                statut='En cours'
+                etudiant=OuterRef('pk')
             )
-            
-            if stage == 'En stage':
-                # Étudiants avec au moins un stage en cours
-                queryset = queryset.annotate(
-                    has_current_stage=Exists(stage_en_cours)
-                ).filter(has_current_stage=True)
-            
-            elif stage == 'Pas de stage':
-                # Étudiants sans stage en cours
-                queryset = queryset.annotate(
-                    has_current_stage=Exists(stage_en_cours)
-                ).filter(has_current_stage=False)
-        
-        # Appliquer la recherche
+            queryset = queryset.annotate(has_stage=Exists(stage_en_cours))
+            if stage_filter == 'true':
+                queryset = queryset.filter(has_stage=True)
+            elif stage_filter == 'false':
+                queryset = queryset.filter(has_stage=False)
+
+        # Filtre recherche
         if search:
             queryset = queryset.filter(
-                Q(nom__icontains=search) |
-                Q(prenom__icontains=search) |
-                Q(email__icontains=search) |
-                Q(matricule__icontains=search)
+                Q(etudiant__nom__icontains=search) |
+                Q(etudiant__prenom__icontains=search) |
+                Q(etudiant__email__icontains=search) |
+                Q(etudiant__matricule__icontains=search)
             )
-        
-        # Pagination avec page_size personnalisé
+
+        # Pagination
         paginator = StandardResultsSetPagination()
         paginator.page_size = int(page_size) if page_size.isdigit() else 10
-        
         result_page = paginator.paginate_queryset(queryset, request)
-        
-        # Sérialiser les données avec le contexte de la requête
-        serializer = EtudiantSerializerDetail(
-            result_page, 
-            many=True,
-            context={'request': request}  # Important pour générer les URLs absolues
-        )
-        
+
+        # Sérialisation
+        serializer = EtudiantSerializerDetail(result_page, many=True, context={'request': request})
+
         return paginator.get_paginated_response(serializer.data)
+
     
     elif request.method == 'POST':
         serializer = EtudiantSerializer(
@@ -915,3 +903,138 @@ def getStudentsSpecialiteNiveau(request , specialite , niveau):
         etd=EtudiantData.objects.filter(idProgramme=specialite, niveau=niveau).all()
         ser=EtudiantDataSerializer(etd , many=True)
         return Response(ser.data)
+
+
+@api_view(['POST'])
+def assign_students_to_offer(request, pk):
+    """
+    Assigner des étudiants à une offre pour que l'entreprise puisse voir leur CV.
+    """
+    student_ids = request.data.get('student_ids', [])
+
+    if not student_ids:
+        return Response({"error": "Aucun étudiant sélectionné"}, status=status.HTTP_400_BAD_REQUEST)
+
+    try:
+        offre = OffreStage.objects.get(pk=pk)
+    except OffreStage.DoesNotExist:
+        return Response({"error": "Offre introuvable"}, status=status.HTTP_404_NOT_FOUND)
+
+    created = []
+    for student_id in student_ids:
+        try:
+            etudiant = EtudiantData.objects.get(id=student_id)
+        except EtudiantData.DoesNotExist:
+            continue
+
+        # Créer l'enregistrement si n'existe pas déjà
+        obj, created_flag = OffreEtudiant.objects.get_or_create(
+            etudiant=etudiant,
+            offre=offre
+        )
+        if created_flag:
+            created.append(obj.id)
+
+    return Response({
+        "message": f"{len(created)} étudiants assignés à l'offre",
+        "offre_etudiant_ids": created
+    }, status=status.HTTP_201_CREATED)
+
+@api_view(['POST'])
+def assign_students_to_stages(request, pk):
+    """
+    Assigner des étudiants à un stage spécifique.
+    """
+    student_ids = request.data.get('student_ids', [])
+
+    if not student_ids:
+        return Response({"error": "Aucun étudiant sélectionné"}, status=status.HTTP_400_BAD_REQUEST)
+
+    try:
+        offrestage = OffreStage.objects.get(pk=pk)
+    except OffreStage.DoesNotExist:
+        return Response({"error": "Stage introuvable"}, status=status.HTTP_404_NOT_FOUND)
+
+    created = []
+    for student_id in student_ids:
+        try:
+            etudiant = EtudiantData.objects.get(id=student_id)
+        except EtudiantData.DoesNotExist:
+            continue
+
+        # Créer l'enregistrement si n'existe pas déjà
+        obj, created_flag = Stage.objects.get_or_create(
+            etudiant=etudiant,
+            entreprise_nom=offrestage.entreprise.raisonSociale,
+        )
+        if created_flag:
+            created.append(obj.id)
+
+    return Response({
+        "message": f"{len(created)} étudiants assignés au stage",
+        "stage_etudiant_ids": created
+    }, status=status.HTTP_201_CREATED)
+
+
+
+from django.db import transaction
+@api_view(['POST'])
+@permission_classes([IsAuthenticated])
+def assign_students_to_stage_with_company(request):
+    data = request.data
+    student_ids = data.get('studentIds', [])
+    company_name = data.get('companyName', '').strip()
+
+    # Vérifications simples
+    if not student_ids or not isinstance(student_ids, list):
+        return Response({'error': 'studentIds doit être une liste non vide'}, status=status.HTTP_400_BAD_REQUEST)
+    if not company_name:
+        return Response({'error': 'Le nom de l\'entreprise est requis'}, status=status.HTTP_400_BAD_REQUEST)
+
+    etudiants = EtudiantData.objects.filter(id__in=student_ids)
+    if etudiants.count() != len(student_ids):
+        return Response({'error': 'Certains étudiants n\'existent pas'}, status=status.HTTP_400_BAD_REQUEST)
+
+    stages_created = []
+    failed_students = []
+
+    with transaction.atomic():
+        for etudiant in etudiants:
+            try:
+                # Vérifier si un stage existe déjà
+                if Stage.objects.filter(etudiant=etudiant).exists():
+                    failed_students.append({
+                        'student_id': etudiant.id,
+                        'name': f"{etudiant.nom} {etudiant.prenom}",
+                        'error': 'Un stage existe déjà pour cet étudiant'
+                    })
+                    continue
+
+                # Créer le stage
+                stage = Stage.objects.create(
+                    etudiant=etudiant,
+                    entreprise_nom=company_name
+                )
+                stages_created.append(stage)
+
+            except Exception as e:
+                failed_students.append({
+                    'student_id': etudiant.id,
+                    'name': f"{etudiant.nom} {etudiant.prenom}",
+                    'error': str(e)
+                })
+
+    # Préparer la réponse
+    if failed_students:
+        return Response({
+            'success': True,
+            'message': f"{len(stages_created)} étudiants assignés, {len(failed_students)} échecs",
+            'stages_created': StageSerializer(stages_created, many=True).data,
+            'failed_students': failed_students
+        }, status=status.HTTP_207_MULTI_STATUS)
+
+    return Response({
+        'success': True,
+        'message': f"{len(stages_created)} étudiants assignés en stage chez {company_name}",
+        'stages_created': StageSerializer(stages_created, many=True).data
+    }, status=status.HTTP_201_CREATED)

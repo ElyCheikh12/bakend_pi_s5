@@ -10,7 +10,8 @@ urlpatterns =[
     path('acceptedStudentsOffre/<int:pk>/', views.acceptedStudentsOffre, name='offres-etudiant'),
     path('stages/' , views.getStagaire ),
     path('entreprise/' , views.entreprise ),
-    path('addnoteEntreprise/<int:pk>/' , views.addnoteEntreprise)
+    path('addnoteEntreprise/<int:pk>/' , views.addnoteEntreprise),
+   
 
 
 

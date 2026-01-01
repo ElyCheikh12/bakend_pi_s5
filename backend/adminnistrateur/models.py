@@ -64,8 +64,6 @@ class EtudiantData(models.Model):
     class Meta:
         unique_together = ('etudiant', 'annee')  # Pas deux données pour la même année
 
-    def __str__(self):
-        return f"{self.nom} {self.prenom}"
 
 # -----------------------------------
 # Entreprise
@@ -131,7 +129,11 @@ class Stage(models.Model):
         ('Archivé', 'Archivé')
     ]
     etudiant = models.ForeignKey(EtudiantData, on_delete=models.CASCADE, related_name='stages')
-    offre = models.ForeignKey(OffreStage, on_delete=models.CASCADE, related_name='stages')
+    entreprise_nom = models.CharField(
+        max_length=255,
+        null=True,
+        blank=True
+    )
     statut = models.CharField(max_length=20, choices=STATUT_CHOICES, default='En attente')
     noteEntreprise = models.FloatField(null=True, blank=True)
     noteJury = models.FloatField(null=True, blank=True)

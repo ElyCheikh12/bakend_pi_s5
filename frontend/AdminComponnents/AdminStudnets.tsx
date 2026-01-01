@@ -16,7 +16,12 @@ import {
   Filter as FilterIcon,
   FileCheck,
   FileX,
-  User
+  User,
+  CheckCircle,
+  AlertCircle,
+  UserCheck,
+  X,
+  Building
 } from 'lucide-react';
 
 // Interface pour les options de filtre
@@ -25,7 +30,7 @@ interface FilterOptions {
   stage: string;
   search: string;
   page: number;
-  specialite:string;
+  specialite: string;
 }
 
 export default function AdminStudents() {
@@ -35,11 +40,20 @@ export default function AdminStudents() {
     level: '',
     stage: '',
     search: '',
-    specialite:'',
+    specialite: '',
     page: 1
   });
   const [showFilters, setShowFilters] = useState(false);
   const [pageSize, setPageSize] = useState(10);
+  
+  // États pour la sélection multiple
+  const [selectedStudents, setSelectedStudents] = useState<Set<string>>(new Set());
+  const [selectAllOnPage, setSelectAllOnPage] = useState(false);
+  
+  // États pour la modale d'assignation
+  const [showAssignModal, setShowAssignModal] = useState(false);
+  const [companyName, setCompanyName] = useState('');
+  const [assignLoading, setAssignLoading] = useState(false);
 
   // Charger les étudiants avec debounce
   const fetchStudents = useCallback(async () => {
@@ -51,7 +65,7 @@ export default function AdminStudents() {
         stage: filters.stage || undefined,
         search: filters.search || undefined,
         page_size: pageSize,
-        specialite:filters.specialite
+        specialite: filters.specialite
       });
       
       setStudentsData(data);
@@ -71,8 +85,13 @@ export default function AdminStudents() {
     return () => clearTimeout(timer);
   }, [filters, fetchStudents, pageSize]);
 
+  // Réinitialiser la sélection quand la page change
+  useEffect(() => {
+    setSelectedStudents(new Set());
+    setSelectAllOnPage(false);
+  }, [filters.page, pageSize]);
+
   const handleView = (student: Student) => {
-    // Implémentez la logique de visualisation
     console.log('Voir étudiant:', student);
   };
 
@@ -93,7 +112,7 @@ export default function AdminStudents() {
       level: '',
       stage: '',
       search: '',
-      specialite:'',
+      specialite: '',
       page: 1
     });
   };
@@ -103,18 +122,109 @@ export default function AdminStudents() {
     fetchStudents();
   };
 
+  // Gestion de la sélection multiple
+  const toggleStudentSelection = (studentId: string, hasStage: boolean) => {
+    if (hasStage) return; // Ne pas sélectionner si déjà en stage
+    
+    setSelectedStudents(prev => {
+      const newSet = new Set(prev);
+      if (newSet.has(studentId)) {
+        newSet.delete(studentId);
+      } else {
+        newSet.add(studentId);
+      }
+      return newSet;
+    });
+  };
+
+  const toggleSelectAllOnPage = () => {
+    if (!studentsData?.results) return;
+    
+    const studentsOnPage = studentsData.results;
+    const eligibleStudents = studentsOnPage.filter(s => !s.has_stage);
+    
+    if (selectAllOnPage) {
+      // Désélectionner tous
+      setSelectedStudents(prev => {
+        const newSet = new Set(prev);
+        eligibleStudents.forEach(s => newSet.delete(s.id));
+        return newSet;
+      });
+    } else {
+      // Sélectionner tous les éligibles
+      setSelectedStudents(prev => {
+        const newSet = new Set(prev);
+        eligibleStudents.forEach(s => newSet.add(s.id));
+        return newSet;
+      });
+    }
+    
+    setSelectAllOnPage(!selectAllOnPage);
+  };
+
+  // Ouvrir la modale d'assignation
+  const openAssignModal = () => {
+    if (selectedStudents.size === 0) return;
+    setShowAssignModal(true);
+    setCompanyName('');
+  };
+
+  // Fermer la modale
+  const closeAssignModal = () => {
+    setShowAssignModal(false);
+    setCompanyName('');
+  };
+
+  // Assigner les étudiants en stage
+  const assignToStage = async () => {
+    if (selectedStudents.size === 0 || !companyName.trim()) return;
+    
+    try {
+      setAssignLoading(true);
+      
+      // Préparer les données pour l'API
+      const assignmentData = {
+        studentIds: Array.from(selectedStudents),
+        companyName: companyName.trim()
+      };
+      
+      // Appeler l'API pour assigner les étudiants en stage avec le nom de l'entreprise
+      await apiService.assignStudentsWithCompanyNameToStage(assignmentData);
+      
+      // Simuler un appel API (à remplacer par votre vraie API)
+      console.log('Assignation en stage:', assignmentData);
+      await new Promise(resolve => setTimeout(resolve, 1000)); // Simulation
+      
+      // Rafraîchir la liste
+      await fetchStudents();
+      
+      // Réinitialiser
+      setSelectedStudents(new Set());
+      setSelectAllOnPage(false);
+      closeAssignModal();
+      
+      alert(`${selectedStudents.size} étudiant(s) assigné(s) en stage chez ${companyName}!`);
+    } catch (error) {
+      console.error('Erreur lors de l\'assignation en stage:', error);
+      alert('Erreur lors de l\'assignation en stage');
+    } finally {
+      setAssignLoading(false);
+    }
+  };
+
   // Constantes et mémoïsation
   const levels = useMemo(() => ['L1', 'L2', 'L3'], []);
   const specialite = useMemo(() => ['DSI', 'RSS', 'DWM'], []);
   const stageStatuses = useMemo(() => [
-    { value: 'En stage', label: 'En stage', icon: FileCheck },
-    { value: 'Pas de stage', label: 'Pas de stage', icon: FileX }
+    { value: 'true', label: 'En stage', icon: FileCheck },
+    { value: 'false', label: 'Pas de stage', icon: FileX }
   ], []);
 
   const students = studentsData?.results || [];
   const pagination = studentsData?.pagination;
-const [selectedFile, setSelectedFile] = useState(null);
+  const [selectedFile, setSelectedFile] = useState(null);
   const [uploading, setUploading] = useState(false);
+
   // Calcul des statistiques
   const stats = useMemo(() => {
     if (!studentsData) return null;
@@ -124,23 +234,20 @@ const [selectedFile, setSelectedFile] = useState(null);
       return acc;
     }, {} as Record<string, number>);
     
-    // const withStage = students.filter(s => s.stage_status === 'En stage').length;
-    
     return {
       total: pagination?.count || 0,
       byLevel,
-      // withStage,
       onPage: students.length
     };
   }, [studentsData, students, pagination]);
 
-   const fileInputRef = useRef(null);
+  const fileInputRef = useRef(null);
 
   const handleClick = () => {
-    fileInputRef.current.click(); // Ouvre la fenêtre de sélection de fichier
+    fileInputRef.current.click();
   };
 
- const handleFileChange = async (event) => {
+  const handleFileChange = async (event) => {
     const file = event.target.files[0];
     if (file) {
       setSelectedFile(file);
@@ -176,30 +283,30 @@ const [selectedFile, setSelectedFile] = useState(null);
                 </p>
               </div>
               <div className="mt-4 md:mt-0">
-                 <div className="grid grid-cols-3 gap-3">
-      <div className="bg-blue-50 rounded-lg p-3 flex flex-col items-center justify-center">
-        <button
-          type="button"
-          onClick={handleClick}
-          className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition"
-          disabled={uploading}
-        >
-          {uploading ? "Importation..." : "Sélectionner un fichier"}
-        </button>
-        <input
-          type="file"
-          ref={fileInputRef}
-          onChange={handleFileChange}
-          className="hidden"
-          accept=".xls,.xlsx" // facultatif : pour limiter aux fichiers Excel
-        />
-        {selectedFile && (
-          <p className="mt-2 text-sm text-gray-700">
-            Fichier sélectionné : {selectedFile.name}
-          </p>
-        )}
-      </div>
-    </div>
+                <div className="grid grid-cols-3 gap-3">
+                  <div className="bg-blue-50 rounded-lg p-3 flex flex-col items-center justify-center">
+                    <button
+                      type="button"
+                      onClick={handleClick}
+                      className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition"
+                      disabled={uploading}
+                    >
+                      {uploading ? "Importation..." : "Sélectionner un fichier"}
+                    </button>
+                    <input
+                      type="file"
+                      ref={fileInputRef}
+                      onChange={handleFileChange}
+                      className="hidden"
+                      accept=".xls,.xlsx"
+                    />
+                    {selectedFile && (
+                      <p className="mt-2 text-sm text-gray-700">
+                        Fichier sélectionné : {selectedFile.name}
+                      </p>
+                    )}
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -269,7 +376,7 @@ const [selectedFile, setSelectedFile] = useState(null);
 
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
-                        Par Specialite
+                        Par Spécialité
                       </label>
                       <select 
                         value={filters.specialite}
@@ -277,7 +384,7 @@ const [selectedFile, setSelectedFile] = useState(null);
                         className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none disabled:opacity-50"
                         disabled={loading}
                       >
-                        <option value="">Tous les niveaux</option>
+                        <option value="">Toutes les spécialités</option>
                         {specialite.map((level) => (
                           <option key={level} value={level}>{level}</option>
                         ))}
@@ -296,7 +403,7 @@ const [selectedFile, setSelectedFile] = useState(null);
                       >
                         <option value="">Tous les statuts</option>
                         {stageStatuses.map((status) => (
-                          <option key={status.value} value={status.value}>{status.label}</option>
+                          <option key={status.value} value={String(status.value)}>{status.label}</option>
                         ))}
                       </select>
                     </div>
@@ -329,6 +436,36 @@ const [selectedFile, setSelectedFile] = useState(null);
 
         {/* Tableau */}
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden">
+          <div className="px-6 py-4 border-b border-gray-200 flex items-center justify-between">
+            <div>
+              <h2 className="font-bold text-gray-800">
+                Liste des Étudiants ({students.length})
+              </h2>
+              <p className="text-sm text-gray-500 mt-1">
+                {selectedStudents.size > 0 && `${selectedStudents.size} sélectionné(s)`}
+              </p>
+            </div>
+
+            {selectedStudents.size > 0 && (
+              <div className="flex items-center gap-3">
+                <button
+                  onClick={openAssignModal}
+                className="w-full md:w-auto flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+                >
+                  <UserCheck className="w-4 h-4" />
+                  Assigner au stage ({selectedStudents.size})
+                </button>
+             
+                <button
+                  onClick={() => setSelectedStudents(new Set())}
+                  className="px-4 py-2 text-gray-600 border border-gray-300 rounded-lg hover:bg-gray-50 transition-colors"
+                >
+                  Annuler
+                </button>
+              </div>
+            )}
+          </div>
+
           {loading ? (
             <div className="flex flex-col items-center justify-center py-16">
               <div className="relative mb-4">
@@ -366,13 +503,25 @@ const [selectedFile, setSelectedFile] = useState(null);
                   <thead className="bg-gray-50">
                     <tr>
                       <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                        Étudiant
+                        <div className="flex items-center gap-2">
+                          <input
+                            type="checkbox"
+                            checked={selectAllOnPage && students.some(s => !s.has_stage)}
+                            onChange={toggleSelectAllOnPage}
+                            className="h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500"
+                            disabled={students.every(s => s.has_stage)}
+                            title={students.every(s => s.has_stage) 
+                              ? "Tous les étudiants de cette page sont déjà en stage" 
+                              : "Sélectionner tous les étudiants éligibles de cette page"}
+                          />
+                          Étudiant
+                        </div>
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                         Niveau
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                        Specialite
+                        Spécialité
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                         Statut de stage
@@ -384,16 +533,38 @@ const [selectedFile, setSelectedFile] = useState(null);
                   </thead>
                   <tbody className="divide-y divide-gray-200">
                     {students.map((student) => {
+                      const isSelected = selectedStudents.has(student.id);
+                      const isInStage = student.has_stage;
+                      
                       return (
                         <tr 
                           key={student.id} 
-                          className="hover:bg-gray-50 transition-colors"
+                          className={`
+                      transition-colors 
+                      ${isSelected ? 'bg-blue-50' : ''}
+                      ${student.has_stage ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'hover:bg-gray-50'}
+                    `}
                         >
                           <td className="px-6 py-4 whitespace-nowrap">
-                            <div className="flex items-center">
+                            <div className="flex items-center gap-3">
+                              <input
+                                type="checkbox"
+                                checked={isSelected}
+                                onChange={() => toggleStudentSelection(student.id, isInStage)}
+                                disabled={isInStage}
+                                className={`h-4 w-4 rounded border-gray-300 text-blue-600 focus:ring-blue-500 ${
+                                  isInStage ? 'cursor-not-allowed opacity-50' : 'cursor-pointer'
+                                }`}
+                                title={isInStage ? "Cet étudiant est déjà en stage" : "Sélectionner cet étudiant"}
+                              />
                               <div>
                                 <div className="text-sm font-medium text-gray-900">
                                   {student.nom_complet}
+                                  {isSelected && (
+                                    <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800">
+                                      Sélectionné
+                                    </span>
+                                  )}
                                 </div>
                                 <div className="text-sm text-gray-500">
                                   {student.matricule || 'Sans matricule'}
@@ -406,21 +577,29 @@ const [selectedFile, setSelectedFile] = useState(null);
                               {student.niveau}
                             </span>
                           </td>
-                           <td className="px-6 py-4 whitespace-nowrap">
-                            <span className="px-2 py-1 text-xs font-medium   rounded-full">
+                          <td className="px-6 py-4 whitespace-nowrap">
+                            <span className="px-2 py-1 text-xs font-medium rounded-full">
                               {student.idProgramme}
                             </span>
                           </td>
                           
-                         
                           <td className="px-6 py-4 whitespace-nowrap">
-                            <div className="flex items-center">
-                             
-                              <span className={`text-sm font-medium ${
-                                student.has_stage ? 'text-green-700' : 'text-gray-700'
-                              }`}>
-                                {student.has_stage ? 'En Stage' : 'Pas En stage'}
-                              </span>
+                            <div className="flex items-center gap-2">
+                              {isInStage ? (
+                                <>
+                                  <CheckCircle className="w-4 h-4 text-green-600" />
+                                  <span className="text-sm font-medium text-green-700">
+                                    En Stage
+                                  </span>
+                                </>
+                              ) : (
+                                <>
+                                  <AlertCircle className="w-4 h-4 text-gray-500" />
+                                  <span className="text-sm font-medium text-gray-700">
+                                    Pas En stage
+                                  </span>
+                                </>
+                              )}
                             </div>
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
@@ -432,7 +611,6 @@ const [selectedFile, setSelectedFile] = useState(null);
                               >
                                 <Eye className="w-5 h-5" />
                               </button>
-                           
                             </div>
                           </td>
                         </tr>
@@ -465,14 +643,19 @@ const [selectedFile, setSelectedFile] = useState(null);
                           className="px-2 py-1 bg-white border border-gray-300 rounded text-gray-900 focus:ring-1 focus:ring-blue-500 focus:border-blue-500 outline-none text-sm"
                           disabled={loading}
                         >
-                        
+                          <option value="2">2</option>
                           <option value="5">5</option>
-                           <option value="2">2</option>
                           <option value="10">10</option>
                           <option value="20">20</option>
                           <option value="50">50</option>
                         </select>
                       </div>
+                      
+                      {selectedStudents.size > 0 && (
+                        <div className="text-sm text-blue-600 font-medium">
+                          {selectedStudents.size} sélectionné(s)
+                        </div>
+                      )}
                     </div>
                     
                     <div className="flex items-center gap-1">
@@ -569,6 +752,91 @@ const [selectedFile, setSelectedFile] = useState(null);
           )}
         </div>
       </div>
+
+      {/* Modale d'assignation */}
+      {showAssignModal && (
+  <div className="fixed inset-0 bg-black bg-opacity-50 flex items-center justify-center p-4 z-50">
+    <div className="bg-white rounded-xl shadow-lg w-full max-w-md animate-fadeIn">
+      <div className="p-6">
+
+        {/* En-tête */}
+        <div className="flex items-center justify-between mb-6">
+          <div className="flex items-center gap-3">
+            <div className="p-2 bg-green-100 rounded-lg">
+              <UserCheck className="w-6 h-6 text-green-600" />
+            </div>
+            <div>
+              <h3 className="text-lg font-bold text-gray-900">Assigner au stage</h3>
+              <p className="text-sm text-gray-600">{selectedStudents.size} étudiant(s) sélectionné(s)</p>
+            </div>
+          </div>
+          <button onClick={closeAssignModal} className="p-2 text-gray-400 hover:text-gray-600 rounded-lg">
+            <X className="w-5 h-5" />
+          </button>
+        </div>
+
+        {/* Nom de l'entreprise */}
+        <div className="mb-4">
+          <label className="block text-sm font-medium text-gray-700 mb-1 flex items-center gap-2">
+            <Building className="w-4 h-4 text-gray-500" />
+            Nom de l'entreprise
+          </label>
+          <input
+            type="text"
+            value={companyName}
+            onChange={(e) => setCompanyName(e.target.value)}
+            placeholder="Ex: Société ABC"
+            className="w-full px-4 py-3 border border-gray-300 rounded-lg text-gray-900 focus:ring-2 focus:ring-green-500 focus:border-transparent outline-none"
+            autoFocus
+          />
+        </div>
+
+        {/* Étudiants sélectionnés */}
+        <details className="mb-4 border-t border-gray-200 pt-2">
+          <summary className="flex justify-between cursor-pointer text-sm font-medium text-gray-700">
+            Voir les étudiants ({selectedStudents.size})
+            <ChevronRight className="w-4 h-4 group-open:rotate-90 transition-transform" />
+          </summary>
+          <ul className="mt-2 max-h-40 overflow-y-auto text-sm space-y-2">
+            {students.filter(s => selectedStudents.has(s.id)).map(student => (
+              <li key={student.id} className="flex justify-between py-2 px-3 bg-gray-50 rounded">
+                <span className="font-medium text-gray-700">{student.nom_complet}</span>
+                <span className="text-xs text-gray-500">{student.niveau}</span>
+              </li>
+            ))}
+          </ul>
+        </details>
+
+        {/* Boutons */}
+        <div className="flex gap-3">
+          <button
+            onClick={closeAssignModal}
+            disabled={assignLoading}
+            className="flex-1 px-4 py-3 border border-gray-300 text-gray-700 rounded-lg hover:bg-gray-50 transition-colors"
+          >
+            Annuler
+          </button>
+          <button
+            onClick={assignToStage}
+            disabled={!companyName.trim() || assignLoading}
+            className="w-full md:w-auto flex items-center justify-center gap-2 px-4 py-2.5 bg-blue-600 text-white rounded-lg hover:bg-blue-700 transition-all disabled:opacity-50 disabled:cursor-not-allowed"
+          >
+            {assignLoading ? (
+              <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-white"></div>
+            ) : (
+              <>
+                <UserCheck className="w-4 h-4" />
+                Confirmer
+              </>
+            )}
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </div>
+)}
+
     </div>
   );
 }

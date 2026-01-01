@@ -53,6 +53,8 @@ urlpatterns = [
 
     path('importer_etudiants/' , views.importer_etudiant) ,
     path('getStudentsSpecialiteNiveau/<specialite>/<niveau>/' , views.getStudentsSpecialiteNiveau) ,
-    
+    path('offers/<int:pk>/assign_students/', views.assign_students_to_offer),
+    path('stage/<int:pk>/assign_students/' , views.assign_students_to_stages),
+    path('assign_students_to_stage_with_company/' , views.assign_students_to_stage_with_company),
 
 ]

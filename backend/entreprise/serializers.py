@@ -43,7 +43,7 @@ class OffreStageSerializer(serializers.ModelSerializer):
 class OffreStageEtudiantSerializer(serializers.ModelSerializer):
     nom = serializers.SerializerMethodField()
     cv=serializers.SerializerMethodField()
-    email=serializers.CharField(source='etudiant.email')
+    email=serializers.CharField(source='etudiant.etudiant.email')
     idEtd=serializers.CharField(source='etudiant.id')
     class Meta:
         model = OffreEtudiant
@@ -51,16 +51,16 @@ class OffreStageEtudiantSerializer(serializers.ModelSerializer):
 
     def get_nom(self, obj):
             if obj.etudiant:
-                return f"{obj.etudiant.nom} {obj.etudiant.prenom}"
+                return f"{obj.etudiant.etudiant.nom} {obj.etudiant.etudiant.prenom}"
             return None
     def get_cv(self, obj):
             """Retourne l'URL complète du CV"""
-            if obj.etudiant.cv:
+            if obj.etudiant.etudiant.cv:
                 request = self.context.get('request')
                 if request is not None:
-                    return request.build_absolute_uri(obj.etudiant.cv.url)
+                    return request.build_absolute_uri(obj.etudiant.etudiant.cv.url)
                 # Fallback pour les cas où il n'y a pas de request
-                return f"http://127.0.0.1:8000{obj.etudiant.cv.url}"
+                return f"http://127.0.0.1:8000{obj.etudiant.etudiant.cv.url}"
             return None
     
 

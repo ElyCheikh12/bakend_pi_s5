@@ -29,30 +29,62 @@ const API_URL = import.meta.env.VITE_HOST;
  * Gère toutes les requêtes vers le backend Django
  */
 class ApiService {
+ 
+ 
+
+  //       `/internships/${id}/`,
+  //       internshipData
+  //     );
+  //     return data;
+  //   }
+  /**
+   * Supprimer un stage
+   */
+
   private api: AxiosInstance;
 
   constructor() {
     // Initialiser l'instance Axios
-    this.api = axios.create({
-      baseURL: API_URL,
-    //   timeout: API_TIMEOUT,
-      headers: {
-        'Content-Type': 'application/json',
-      },
-    });
+  const token = this.getTokens(); // Récupère ton token (string)
 
-    // Configurer les intercepteurs
-    // this.setupInterceptors();
+    this.api = axios.create({
+  baseURL: API_URL,
+  // timeout: API_TIMEOUT,
+  headers: {
+    'Content-Type': 'application/json',
+    'Authorization': `Bearer ${token}`, // <-- syntaxe correcte
+  },
+});
   }
+
 
  
 
   
 // Dans apiserver.ts
 
+ async assignStudentsToOffer(offerId: any, studentIds: string[]) {
+    const response = await this.api.post(`/offers/${offerId}/assign_students/`, {
+      student_ids: studentIds
+    });
+    return response.data;
+  }
+
+
+   assignStudentsToStage(offerId: string, studentIds: string[]) {
+    return this.api.post(`/stage/${offerId}/assign_students/`, {
+      student_ids: studentIds
+    });
+  }
 
 
 
+
+  async assignStudentsWithCompanyNameToStage(assignmentData: { studentIds: string[]; companyName: string; }) {
+
+    const response = await this.api.post(`/assign_students_to_stage_with_company/`, assignmentData);
+    return response.data;
+  }
 //   private setupInterceptors(): void {
 //     // Intercepteur de requête - Ajouter le token JWT
 //     this.api.interceptors.request.use(
@@ -114,8 +146,8 @@ class ApiService {
   // ========================================
 
   private getTokens(): string | null {
-    const tokens = localStorage.getItem('tokens');
-    return tokens ? JSON.parse(tokens) : null;
+    const tokens = localStorage.getItem('access_token');
+    return tokens ? tokens : null;
   }
 
 //   private setTokens(tokens: AuthTokens): void {

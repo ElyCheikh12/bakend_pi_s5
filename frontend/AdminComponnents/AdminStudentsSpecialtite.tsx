@@ -382,7 +382,7 @@ const AdminStudentsSpecialite: React.FC = () => {
     }
   };
 
-  const handleAssignToStage = async () => {
+  const handleAssignToOffreStage = async () => {
     if (selectedStudentIds.size === 0) {
       alert('Veuillez sélectionner au moins un étudiant');
       return;
@@ -391,6 +391,7 @@ const AdminStudentsSpecialite: React.FC = () => {
     try {
       // Ici, vous pouvez appeler votre API pour assigner les étudiants à l'offre
       // Exemple : await apiService.assignStudentsToOffer(offerId, Array.from(selectedStudentIds));
+      const response = await apiService.assignStudentsToOffer(offerId, Array.from(selectedStudentIds));
       alert(`${selectedStudentIds.size} étudiants assignés avec succès à l'offre "${offerTitle}" !`);
       setSelectedStudentIds(new Set());
       
@@ -401,6 +402,25 @@ const AdminStudentsSpecialite: React.FC = () => {
       console.error(err);
     }
   };
+
+ const handleAssignToStage = async () => {
+    if (selectedStudentIds.size === 0) {
+      alert('Veuillez sélectionner au moins un étudiant');
+      return;
+    }
+    try {
+      // Ici, vous pouvez appeler votre API pour assigner les étudiants au stage
+      const response = await apiService.assignStudentsToStage(offerId, Array.from(selectedStudentIds));
+      alert(`${selectedStudentIds.size} étudiants assignés avec succès !`);
+      setSelectedStudentIds(new Set());
+      // Rafraîchir les données
+      await fetchStudents();
+    } catch (err) {
+      alert('Erreur lors de l\'assignation des étudiants');
+      console.error(err);
+    }
+  };
+
 
   const handleExport = () => {
     const selectedStudents = students.filter(s => selectedStudentIds.has(s.id.toString()));
@@ -593,6 +613,13 @@ const AdminStudentsSpecialite: React.FC = () => {
               >
                 <UserCheck className="w-4 h-4" />
                 Assigner au stage ({selectedStudentIds.size})
+              </button>
+              <button
+                onClick={handleAssignToOffreStage}
+                className="px-4 py-2 bg-blue-600 text-white rounded-lg hover:bg-blue-700 flex items-center gap-2"
+              >
+                <UserCheck className="w-4 h-4" />
+                 Envoye le cvs entreprise  ({selectedStudentIds.size})
               </button>
              
               <button
