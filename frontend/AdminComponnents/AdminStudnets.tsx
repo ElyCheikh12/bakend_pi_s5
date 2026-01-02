@@ -361,24 +361,27 @@ export default function AdminStudents() {
                       <label className="block text-sm font-medium text-gray-700 mb-2">
                         Niveau d'étude
                       </label>
-                      <select 
+                     <input
+                        type="text"
                         value={filters.level}
                         onChange={(e) => handleFilterChange('level', e.target.value)}
                         className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none disabled:opacity-50"
-                        disabled={loading}
-                      >
-                        <option value="">Tous les niveaux</option>
-                        {levels.map((level) => (
-                          <option key={level} value={level}>{level}</option>
-                        ))}
-                      </select>
+                        placeholder="Entrez le niveau d'étude"
+                      />
                     </div>
 
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
                         Par Spécialité
                       </label>
-                      <select 
+                      <input
+                        type="text"
+                        value={filters.specialite}
+                        onChange={(e) => handleFilterChange('specialite', e.target.value)}
+                        className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none disabled:opacity-50"
+                        placeholder="Entrez la spécialité"
+                      />
+                      {/* <select 
                         value={filters.specialite}
                         onChange={(e) => handleFilterChange('specialite', e.target.value)}
                         className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none disabled:opacity-50"
@@ -388,7 +391,7 @@ export default function AdminStudents() {
                         {specialite.map((level) => (
                           <option key={level} value={level}>{level}</option>
                         ))}
-                      </select>
+                      </select> */}
                     </div>
 
                     <div>

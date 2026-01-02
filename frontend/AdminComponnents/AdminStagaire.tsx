@@ -40,6 +40,9 @@ interface FilterOptions {
   status: string;
   student: string;
   matricule:string;
+  specialty:string;
+  niveau:string;
+  documentType:string;
   page: number;
 }
 
@@ -53,6 +56,9 @@ export default function AdminStagaire() {
     status: '',
     student: '',
     matricule:'',
+    specialty:'',
+    niveau:'',
+    documentType:'',
     page: 1
   });
   const [showFilters, setShowFilters] = useState(false);
@@ -86,6 +92,9 @@ export default function AdminStagaire() {
         student: filters.student || undefined,
         search: filters.search || undefined,
         matricule:filters.matricule ||undefined,
+        specialty:filters.specialty ||undefined,
+        niveau:filters.niveau ||undefined,
+        documentType:filters.documentType ||undefined,
         page_size: pageSize
       });
       console.log(data);
@@ -140,7 +149,10 @@ export default function AdminStagaire() {
       status: '',
       student: '',
       matricule:'',
-      page: 1
+      specialty:'',
+      niveau:'',
+      page: 1,
+      documentType:''
     });
   };
 
@@ -265,17 +277,17 @@ export default function AdminStagaire() {
             <div className="p-4">
               <div className="flex flex-col md:flex-row gap-3">
                 <div className="flex-1">
-                  <div className="relative">
+                  {/* <div className="relative">
                     <Search className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 w-5 h-5" />
                     <input
                       type="text"
                       placeholder="Rechercher par matricule étudiant, entreprise..."
-                      value={filters.search}
-                      onChange={(e) => handleFilterChange('search', e.target.value)}
+                      value={filters.matricule}
+                      onChange={(e) => handleFilterChange('matricule', e.target.value)}
                       className="w-full pl-10 pr-4 py-2.5 bg-gray-50 border border-gray-300 rounded-lg text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none transition-all hover:border-gray-400"
                       disabled={loading}
                     />
-                  </div>
+                  </div> */}
                 </div>
                 
                 <div className="flex items-center gap-2">
@@ -307,7 +319,7 @@ export default function AdminStagaire() {
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
                         <span className="flex items-center gap-2">
-                          <Hash className="w-4 h-4" />
+                          {/* <Hash className="w-4 h-4" /> */}
                           Matricule étudiant
                         </span>
                       </label>
@@ -322,6 +334,39 @@ export default function AdminStagaire() {
                     </div>
 
                     <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        <span className="flex items-center gap-2">
+                          {/* <Hash className="w-4 h-4" /> */}
+                          Specialite
+                        </span>
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="specialite"
+                        value={filters.specialty}
+                        onChange={(e) => handleFilterChange('specialty', e.target.value)}
+                        className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none disabled:opacity-50"
+                        disabled={loading}
+                      />
+                    </div>
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        <span className="flex items-center gap-2">
+                          {/* <Hash className="w-4 h-4" /> */}
+                          Niveau
+                        </span>
+                      </label>
+                      <input
+                        type="text"
+                        placeholder="niveau"
+                        value={filters.niveau}
+                        onChange={(e) => handleFilterChange('niveau', e.target.value)}
+                        className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none disabled:opacity-50"
+                        disabled={loading}
+                      />
+                    </div>
+
+                    {/* <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
                         <span className="flex items-center gap-2">
                           <FileSignature className="w-4 h-4" />
@@ -341,18 +386,24 @@ export default function AdminStagaire() {
                           </option>
                         ))}
                       </select>
-                    </div>
+                    </div> */}
 
                     <div>
                       <label className="block text-sm font-medium text-gray-700 mb-2">
                         Documents
                       </label>
                       <div className="flex gap-2">
-                        <select className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none">
+                        <select
+                        value={filters.documentType}
+                        onChange={(e) => handleFilterChange('documentType', e.target.value)}
+                        disabled={loading}
+                        
+                        className="w-full px-3 py-2 bg-white border border-gray-300 rounded-lg text-gray-900 focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none">
                           <option value="">Tous les documents</option>
-                          <option value="with_convention">Avec convention signée</option>
+                          <option value="has_convention">Avec convention signée</option>
                           <option value="without_convention">Sans convention signée</option>
-                          <option value="with_attestation">Avec attestation</option>
+                          <option value="without_attestation">Sans attestation signée</option>
+                          <option value="has_attestation">Avec attestation</option>
                         </select>
                       </div>
                     </div>
@@ -428,17 +479,18 @@ export default function AdminStagaire() {
                         Entreprise
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                        Période
+                        Specialite
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                         Statut
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                        Documents
+                        Niveau
                       </th>
                       <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                        Notes
+                        Documents
                       </th>
+                      
                       <th className="px-6 py-3 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                         Actions
                       </th>
@@ -453,7 +505,7 @@ export default function AdminStagaire() {
                       return (
                         <tr 
                           key={stage.id} 
-                          className={`hover:bg-gray-50 transition-colors ${needsAtt ? 'bg-orange-50' : ''}`}
+                          className={`hover:bg-gray-50 transition-colors`}
                         >
                           <td className="px-6 py-4 whitespace-nowrap">
                             <div className="flex items-center">
@@ -472,16 +524,16 @@ export default function AdminStagaire() {
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap">
                             <div className="flex items-center">
-                              <Building2 className="w-4 h-4 text-gray-400 mr-2" />
-                              <span className="text-sm text-gray-900">
+                              {/* <Building2 className="w-4 h-4 text-gray-400 mr-2" /> */}
+                              {/* <span className="text-sm text-gray-900"> */}
                                 {stage.entreprise}
-                              </span>
+                              {/* </span> */}
                             </div>
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                             <div className="flex items-center">
                               <Calendar className="w-4 h-4 text-gray-400 mr-2" />
-                              <span>{stage.periode}</span>
+                              <span>{stage.idProgramme}</span>
                             </div>
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap">
@@ -489,6 +541,11 @@ export default function AdminStagaire() {
                               <StatusIcon className="w-3 h-3 mr-1.5" />
                               {statusInfo.label}
                             </span>
+                          </td>
+                          <td className="px-6 py-4 whitespace-nowrap text-sm">
+                            <div className="space-y-1.5">
+                              {stage.niveau}
+                            </div>
                           </td>
                           <td className="px-6 py-4 whitespace-nowrap">
                             <div className="space-y-2">
@@ -514,31 +571,7 @@ export default function AdminStagaire() {
                               </div>
                             </div>
                           </td>
-                          <td className="px-6 py-4 whitespace-nowrap text-sm">
-                            <div className="space-y-1.5">
-                              <div className="flex items-center">
-                                <Award className="w-4 h-4 text-gray-400 mr-2" />
-                                <span className="font-medium">Entreprise:</span>
-                                <span className="ml-1 text-gray-900">
-                                  {formatNote(stage.noteEntreprise)}
-                                </span>
-                              </div>
-                              <div className="flex items-center">
-                                <GraduationCap className="w-4 h-4 text-gray-400 mr-2" />
-                                <span className="font-medium">Jury:</span>
-                                <span className="ml-1 text-gray-900">
-                                  {formatNote(stage.noteJury)}
-                                </span>
-                              </div>
-                              <div className="flex items-center">
-                                <Award className="w-4 h-4 text-blue-400 mr-2" />
-                                <span className="font-medium">Finale:</span>
-                                <span className="ml-1 text-blue-600 font-semibold">
-                                  {formatNote(stage.noteFinale)}
-                                </span>
-                              </div>
-                            </div>
-                          </td>
+                          
                           <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                         <div className="flex items-center gap-2">
                               <button

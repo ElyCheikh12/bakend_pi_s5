@@ -48,6 +48,8 @@ export  type Stage= {
     etudiant:string;
     entreprise:string;
     matricule:string;
+    idProgramme:string;
+    niveau:string;
     statut:string;
     periode:string;
     noteEntreprise?:number;

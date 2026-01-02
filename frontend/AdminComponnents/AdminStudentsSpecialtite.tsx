@@ -646,15 +646,22 @@ const AdminStudentsSpecialite: React.FC = () => {
                   />
                 </th>
                 <th className="px-6 py-4">Matricule</th> 
-                <th className="px-6 py-4">Programme</th>
+                <th className="px-6 py-4">Specialite</th>
                 <th className="px-6 py-4">Niveau</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-gray-200">
               {students.length > 0 ? (
                 students.map((student) => (
-                  <tr key={student.id} className="hover:bg-gray-50 transition-colors">
-                    <td className="px-6 py-4">
+                  <tr key={student.id} 
+                     className={`
+                      transition-colors 
+                      ${student.has_stage ? 'bg-gray-100 text-gray-400 cursor-not-allowed' : 'hover:bg-gray-50'}
+                    `}
+                  >
+                    <td 
+                    className="px-6 py-4"
+                    >
                       <input
                         type="checkbox"
                         checked={selectedStudentIds.has(student.id.toString())}

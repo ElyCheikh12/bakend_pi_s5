@@ -48,7 +48,22 @@ class Etudiant(models.Model):
     competences = models.JSONField(default=list)
     cv = models.FileField(upload_to='cvs/' , null=True, blank=True)
     user = models.OneToOneField(CustomUser, on_delete=models.CASCADE, related_name='etudiant')
+    description_generale = models.TextField(
+        blank=True,
+        help_text="Description générale du profil et de l'expérience"
+    )
 
+
+class EtudiantExperience(models.Model):
+    etudiant = models.ForeignKey(Etudiant, on_delete=models.CASCADE, related_name='experiences')
+    titre = models.CharField(max_length=200)            
+    description = models.TextField()
+    date_debut = models.DateField()
+    date_fin = models.DateField(null=True, blank=True)  
+    current = models.BooleanField(default=False)       
+
+    def __str__(self):
+        return f"{self.titre} @ {self.entreprise}"
 
 class EtudiantData(models.Model):
     etudiant = models.ForeignKey(

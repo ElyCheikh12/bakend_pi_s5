@@ -133,22 +133,23 @@ class StageSerializer(serializers.ModelSerializer):
 
 class StageSerializerDetails(serializers.ModelSerializer):
     etudiant = serializers.SerializerMethodField()
-    entreprise = serializers.CharField(source='offre.entreprise.raisonSociale', read_only=True)
-    periode = serializers.CharField(source='offre.duree', read_only=True)
     has_convention = serializers.SerializerMethodField()
     has_attestation = serializers.SerializerMethodField()
-    matricule=serializers.CharField(source='etudiant.matricule', read_only=True)
+    matricule=serializers.CharField(source='etudiant.etudiant.matricule', read_only=True)
+    entreprise=serializers.CharField(source='entreprise_nom', read_only=True)
+    idProgramme=serializers.CharField(source='etudiant.idProgramme', read_only=True)
+    niveau=serializers.CharField(source='etudiant.niveau', read_only=True)
 
     class Meta:
         model = Stage
-        fields = ['id', 'matricule',
-            'etudiant', 'entreprise', 'statut', 'periode',
+        fields = ['id', 'matricule', 'entreprise', 'idProgramme',  'niveau',
+            'etudiant',  'statut',
             'noteEntreprise', 'noteJury', 'noteFinale',
             'has_convention', 'has_attestation'
         ]
     def get_etudiant(self , obj) :
          
-         return f"{obj.etudiant.nom}  {obj.etudiant.prenom}"
+         return f"{obj.etudiant.etudiant.nom}  {obj.etudiant.etudiant.prenom}"
     
     def get_has_convention(self, obj):
         # True si la convention existe et est signée

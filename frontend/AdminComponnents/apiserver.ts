@@ -487,7 +487,11 @@ async getInternships(params?: {
   status?: string;
   student?: string;
   page_size?: number;
+  documentType?: string;
+  
   matricule?:string;
+  niveau?:string;
+  specialty?:string;
 }): Promise<PaginatedResponse<Stage>> {
   const queryParams: any = {
     page: params?.page || 1,
@@ -498,6 +502,9 @@ async getInternships(params?: {
   if (params?.student) queryParams.student = params.student;
   if (params?.page_size) queryParams.page_size = params.page_size;
   if (params?.matricule) queryParams.matricule = params.matricule;
+  if (params?.niveau) queryParams.niveau = params.niveau;
+  if (params?.specialty) queryParams.specialty = params.specialty;
+  if (params?.documentType) queryParams.documentType = params.documentType;
   
 
   const { data } = await this.api.get<PaginatedResponse<Stage>>('/stages/', {

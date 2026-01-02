@@ -1,11 +1,11 @@
-from adminnistrateur.models import  AttestationStage, ConventionStage, Etudiant, EtudiantData, OffreEtudiant, OffreStage, Stage
+from adminnistrateur.models import  AttestationStage, ConventionStage, Etudiant, EtudiantData, EtudiantExperience, OffreEtudiant, OffreStage, Stage
 from rest_framework import serializers
 
 class OffreStageserializer(serializers.ModelSerializer):
     entreprise=serializers.CharField(source='entreprise.raisonSociale')
     class Meta:
         model = OffreStage
-        fields = [ 'id','entreprise' , 'titre', 'description' , 'duree' , 'competencesRequises', 'niveauDemande']
+        fields = [ 'id','entreprise' , 'sujet_Stage', 'description' , 'duree' , 'technologie', 'niveauDemande']
         
 
 
@@ -30,7 +30,7 @@ class StageSerializer(serializers.ModelSerializer):
              'entrepriseName', 'titreOffre', 'statut', 'periode',
             'noteEntreprise', 'noteJury', 'noteFinale',
             'has_convention', 'has_attestation'
-        ]
+]
    
     
     def get_has_convention(self, obj):
@@ -68,21 +68,56 @@ class EtudiantSerializer(serializers.ModelSerializer):
 
 
 class EtudiantSerializerDetail(serializers.ModelSerializer):
-    has_stage = serializers.SerializerMethodField()
-    nom_complet=serializers.SerializerMethodField()
-    matricule=serializers.CharField(source='etudiant.matricule')
+    # has_stage = serializers.SerializerMethodField()
+    # nom_complet=serializers.SerializerMethodField()
+    # matricule=serializers.CharField(source='etudiant.matricule')
+    experiences = serializers.SerializerMethodField()
 
     class Meta:
-        model = EtudiantData
-        fields = ['id', 'matricule', 'nom_complet', 'niveau', 'idProgramme', 'has_stage']
+        model = Etudiant
+        fields = '__all__'
+       
+    def get_experiences(self, obj):
+        experiences = EtudiantExperience.objects.filter(etudiant=obj)
+        return [
+            {
+                'titre': exp.titre,
+                'description': exp.description,
+                'date_debut': exp.date_debut,
+                'date_fin': exp.date_fin,
+                'current': exp.current
+            }
+            for exp in experiences
+        ]
+    # def get_has_stage(self, obj):
+    #     # Vérifie si un stage existe pour cet étudiant
+    #     return Stage.objects.filter(etudiant=obj.id).exists()
+    # def get_nom_complet(self , obj):
+    #     return f"{obj.etudiant.nom}  {obj.etudiant.prenom}"
 
-    def get_has_stage(self, obj):
-        # Vérifie si un stage existe pour cet étudiant
-        return Stage.objects.filter(etudiant=obj.id).exists()
-    def get_nom_complet(self , obj):
-        return f"{obj.etudiant.nom}  {obj.etudiant.prenom}"
 
+class EtudiantSerializerPartage(serializers.ModelSerializer):
+    # has_stage = serializers.SerializerMethodField()
+    # nom_complet=serializers.SerializerMethodField()
+    # matricule=serializers.CharField(source='etudiant.matricule')
+    experiences = serializers.SerializerMethodField()
 
+    class Meta:
+        model = Etudiant
+        fields = ['id', 'nom', 'prenom', 'email' , 'experiences' , 'competences' , 'description_generale']
+       
+    def get_experiences(self, obj):
+        experiences = EtudiantExperience.objects.filter(etudiant=obj)
+        return [
+            {
+                'titre': exp.titre,
+                'description': exp.description,
+                'date_debut': exp.date_debut,
+                'date_fin': exp.date_fin,
+                'current': exp.current
+            }
+            for exp in experiences
+        ]
 
 
 

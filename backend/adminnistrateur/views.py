@@ -597,7 +597,7 @@ def offre_detail(request, pk):
 def stages_list(request):
     if request.method =='GET':
         queryset = Stage.objects.select_related(
-            'etudiant', 'offre__entreprise'
+            'etudiant'
         ).prefetch_related(
             'convention', 'attestation'
         )
@@ -605,32 +605,57 @@ def stages_list(request):
         # 🔹 Récupération des paramètres GET
         matricule = request.GET.get('matricule')
         statut = request.GET.get('status')
-        has_attestation = request.GET.get('has_attestation')
-        has_convention = request.GET.get('has_convention')
-
+        # has_attestation = request.GET.get('has_attestation')
+        documentType = request.GET.get('documentType')
+        # has_convention = request.GET.get('has_convention')
+        # without_convention = request.GET.get('without_convention')
+        niveau = request.GET.get('niveau')
+        specialty = request.GET.get('specialty')
+        if documentType:
+            if documentType == 'has_convention':
+                queryset = queryset.filter(convention__isnull=False)
+            elif documentType == 'without_convention':
+                queryset = queryset.filter(convention__isnull=True)
+            elif documentType == 'without_attestation':
+                queryset = queryset.filter(
+                    attestation__isnull=True
+                )
+            elif documentType == 'has_attestation':
+                queryset =queryset.filter(
+                    attestation__isnull=False
+                )
+            
         # 🔹 Filtre par matricule étudiant
         if matricule:
             queryset = queryset.filter(
-                etudiant__matricule=matricule
+                etudiant__etudiant__matricule=matricule
             )
-
-    
+        # 🔹 Filtre par spécialité
+        if specialty:
+            queryset = queryset.filter(
+                etudiant__idProgramme=specialty
+            )
+        # 🔹 Filtre par niveau
+        if niveau:
+            queryset = queryset.filter(
+                etudiant__niveau=niveau
+            )
 
         # 🔹 Filtre par statut de stage
         if statut:
             queryset = queryset.filter(statut=statut)
 
         # 🔹 Seulement avec attestation
-        if has_attestation == 'true':
-            queryset = queryset.filter(attestation__isnull=False)
+        # if has_attestation == 'true':
+        #     queryset = queryset.filter(attestation__isnull=False)
 
-        # 🔹 Seulement sans attestation
-        elif has_attestation == 'false':
-            queryset = queryset.filter(attestation__isnull=True)
+        # # 🔹 Seulement sans attestation
+        # elif has_attestation == 'false':
+        #     queryset = queryset.filter(attestation__isnull=True)
 
-        # 🔹 Seulement avec convention
-        if has_convention == 'true':
-            queryset = queryset.filter(convention__isnull=False)
+        # # 🔹 Seulement avec convention
+        # if has_convention == 'true':
+        #     queryset = queryset.filter(convention__isnull=False)
 
         paginator = StandardResultsSetPagination()
         result_page = paginator.paginate_queryset(queryset, request)
@@ -758,13 +783,13 @@ def sendMessgeAttestion(request, pk):
             status=status.HTTP_404_NOT_FOUND
         )
 
-    email = stage.etudiant.email
+    email = stage.etudiant.etudiant.email
 
     try:
         send_mail(
             subject="Attestation de stage",
             message = (
-                f"Bonjour {stage.etudiant.prenom},\n\n"
+                f"Bonjour {stage.etudiant.etudiant.prenom},\n\n"
                 "Nous avons constaté que vous êtes en retard pour l'envoi de votre attestation de stage.\n"
                 "Merci de l'envoyer dès que possible afin de régulariser votre dossier.\n\n"
                 "Cordialement,\n"
@@ -799,13 +824,13 @@ def sendMessgeConvention(request , pk) :
                 status=status.HTTP_404_NOT_FOUND
             )
 
-        email = stage.etudiant.email
+        email = stage.etudiant.etudiant.email
 
         try:
             send_mail(
                 subject="Attestation de stage",
                 message = (
-                    f"Bonjour {stage.etudiant.prenom},\n\n"
+                    f"Bonjour {stage.etudiant.etudiant.prenom},\n\n"
                     "Nous avons constaté que vous êtes en retard pour l'envoi de votre convention  de stage.\n"
                     "Merci de l'envoyer dès que possible afin de régulariser votre dossier.\n\n"
                     "Cordialement,\n"   

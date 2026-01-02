@@ -8,8 +8,8 @@ from rest_framework.decorators import api_view, authentication_classes, permissi
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework.permissions import IsAuthenticated
 
-from adminnistrateur.models import Etudiant, OffreEtudiant, OffreStage, Stage
-from etudiant.serializers import AttestationSerializer, ConventionStageSerializer, EtudiantSerializer, EtudiantSerializerDetail, OffreEtudiantSerializer, OffreStageserializer, StageSerializer
+from adminnistrateur.models import Etudiant, EtudiantExperience, OffreEtudiant, OffreStage, Stage
+from etudiant.serializers import AttestationSerializer, ConventionStageSerializer, EtudiantSerializer, EtudiantSerializerDetail, EtudiantSerializerPartage, OffreEtudiantSerializer, OffreStageserializer, StageSerializer
 
 
 from rest_framework.pagination import PageNumberPagination
@@ -39,11 +39,16 @@ class StandardResultsSetPagination(PageNumberPagination):
 @permission_classes([IsAuthenticated])
 def getOffers(request):
     if request.method == 'GET':
-
         offers=OffreStage.objects.all()
         ser=OffreStageserializer(offers , many=True)
-        return Response(ser.data , status.HTTP_200_OK)
-    
+        paginator = StandardResultsSetPagination()
+        result_page = paginator.paginate_queryset(offers, request)
+        
+        # Sérialiser les données
+        serializer = OffreStageserializer(result_page, many=True)
+
+        # Retourner la réponse paginée
+        return paginator.get_paginated_response(serializer.data)    
 
 
 
@@ -112,7 +117,23 @@ def profil(request):
 
 
 
-            
+@api_view(['GET'])
+def profilPartage(request , pk):
+    try:
+        etudiant = Etudiant.objects.get(pk=pk)
+        print(request.data)
+    except Etudiant.DoesNotExist:
+        return Response(
+            {"error": "Profil étudiant introuvable"},
+            status=status.HTTP_404_NOT_FOUND
+        )
+
+    if request.method == 'GET':
+        serializer = EtudiantSerializerPartage(etudiant)
+        return Response(serializer.data, status=status.HTTP_200_OK)
+    
+
+
 
 @api_view(['POST'])  # Accepte GET et POST
 def uploadFileAttestationConvention(request):
@@ -247,4 +268,38 @@ def postuler_offre(request, pk):
     )
 
 
+@api_view(['POST'])
+@authentication_classes([JWTAuthentication])
+def bulk_create_experiences(request):
+    if request.method == 'POST':
+        try:
+            etudiant = Etudiant.objects.get(user=request.user)
+        except Etudiant.DoesNotExist:
+            return Response(
+                {"error": "Profil étudiant introuvable"},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        experiences_data = request.data
+        print(experiences_data)
+        print(experiences_data['experiences'])
+        experiences_instances = []
+
+        for exp_data in experiences_data['experiences']:
+            experience = EtudiantExperience(
+                etudiant=etudiant,
+                titre=exp_data.get('titre'),
+                description=exp_data.get('description'),
+                date_debut=exp_data.get('date_debut'),
+                date_fin=exp_data.get('date_fin'),
+                current=exp_data.get('current', False)
+            )
+            experiences_instances.append(experience)
+
+        EtudiantExperience.objects.bulk_create(experiences_instances)
+
+        return Response(
+            {"message": f"{len(experiences_instances)} expériences ajoutées avec succès."},
+            status=status.HTTP_201_CREATED
+        )
 

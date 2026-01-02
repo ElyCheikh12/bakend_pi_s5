@@ -14,15 +14,56 @@ export interface PaginatedResponse<T> {
 
 export type OffreStage = {
   id?: string;
-  titre: string;
+  sujet_Stage: string;
   description: string;
   duree: string;
-  competencesRequises: string[];
+  technologie: string[];
   niveauDemande: 'L1' | 'L2' | 'L3';
   entreprise?: number;
 }
 
 
+export interface Experience {
+  titre: string;
+  current: boolean;
+  date_debut: string;
+  date_fin: string | null;
+  description: string;
+}
+
+export interface EtudiantProfil {
+  prenom: string;
+  nom: string;
+  email: string;
+  title: string;
+  cv: string;
+  competences: string[];
+  experiences: Experience[];
+  description_generale: string;
+}
+
+
+// types.ts
+export interface Experience {
+  id?: number;
+  titre: string;
+  description: string;
+  date_debut: string; // Format: YYYY-MM-DD
+  date_fin: string | null;
+  current: boolean;
+}
+
+export interface Etudiant {
+  id: number;
+  nom: string;
+  prenom: string;
+  email: string;
+  niveau: string;
+  competences: string[];
+  cv: string;
+  experiences: Experience[];
+  // ... autres champs
+}
 
 // export type Stage= {
 //   id: number;
@@ -49,15 +90,15 @@ export  type Stage= {
 }
 
 
-export type Etudiant ={
-  id: string;
-  nom: string;
-  prenom: string;
-  email: string;
-  niveau: string;
-  competences: string[];
-  cv?: string;
-}
+// export type Etudiant ={
+//   id: string;
+//   nom: string;
+//   prenom: string;
+//   email: string;
+//   niveau: string;
+//   competences: string[];
+//   cv?: string;
+// }
 
 
 export interface Experience {

@@ -1,6 +1,8 @@
 import axios, { AxiosInstance, AxiosError, AxiosRequestConfig } from 'axios';
 import type {
     Etudiant,
+  EtudiantProfil,
+  Experience,
 //   User,
 //   AuthTokens,
   OffreStage,
@@ -17,6 +19,7 @@ const API_URL = import.meta.env.VITE_HOST;
  * Gère toutes les requêtes vers le backend Django
  */
 class ApiService {
+ 
   private api: AxiosInstance;
 
 
@@ -80,32 +83,59 @@ this.api = axios.create({
   
 
   
-  
-
- 
-
- 
-
- 
-
- 
-
-
- 
-
-  
-
-
-  
- async getOffers(
+  async addExperiences(
+  experiencesToSubmit: { titre: string; description: string; date_debut: string; date_fin: string; current: boolean; }[]
 ) {
-  const { data } = await this.api.get<OffreStage[]>(
-    '/etudiant/offers/'
-  );
-  console.log(data);
+  // Construire le payload à partir du paramètre
+  const payload = {
+    experiences: experiencesToSubmit.map(exp => ({
+      titre: exp.titre.trim(),
+      description: exp.description.trim(),
+      date_debut: exp.date_debut,
+      date_fin: exp.current ? null : exp.date_fin,
+      current: exp.current
+    }))
+  };
 
+  // Envoi POST
+  const { data } = await this.api.post(
+    '/etudiant/experiences/bulk_create/',
+    payload, // <-- JSON envoyé
+    {
+      headers: { 'Content-Type': 'application/json' } // <-- obligatoire pour DRF
+    }
+  );
+
+  console.log(data);
   return data;
 }
+
+
+ 
+
+ 
+
+ 
+
+
+ 
+
+  
+
+
+  
+async getOffers(page: number = 1) {
+  const { data } = await this.api.get<PaginatedResponse<OffreStage>>(
+    '/etudiant/offers/',
+    {
+      params: { page } // <-- envoi de la page au backend
+    }
+  );
+
+  console.log('Offres API:', data);
+  return data;
+}
+
 
 
 
@@ -136,6 +166,19 @@ async handelProfil() {
     '/etudiant/profil/'
   );
 
+  console.log('Profil API:', data);
+
+  return data;
+
+}
+
+async handelProfilPartage() {
+    const { data } = await this.api.get<EtudiantProfil>(
+    '/etudiant/profilPartage/1/'
+  );
+
+  console.log('test:', data);
+
   return data;
 
 }
@@ -147,15 +190,6 @@ async handlePostuler(id: string) {
   );
   return data;
 }
-
-
-
-
-  
-  // async getOffer(id: string) {
-  //   const { data } = await this.api.get<OffreStage>(`/entreprise/offers/${id}/`);
-  //   return data;
-  // }
 
   
   async submitConvention(id: string, file: File) {
@@ -173,19 +207,7 @@ async handlePostuler(id: string) {
   }
 
  
-  // async submitAttestation(id: string, file: File) {
-  //   const formData = new FormData();
-  //   formData.append('file', file);
 
-  //   const { data } = await this.api.post(
-  //     `/internships/${id}/submit_attestation/`,
-  //     formData,
-  //     {
-  //       headers: { 'Content-Type': 'multipart/form-data' },
-  //     }
-  //   );
-  //   return data;
-  // }
 
  
 
@@ -245,6 +267,45 @@ async handlePostuler(id: string) {
   }
 
   
+
+
+  async createExperience(experienceData: Omit<Experience, 'id'>) {
+    const response = await fetch('/api/experiences/', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${localStorage.getItem('token')}`
+      },
+      body: JSON.stringify(experienceData)
+    });
+    if (!response.ok) throw new Error('Erreur lors de la création');
+    return response.json();
+  }
+
+  async updateExperience(id: number, experienceData: Partial<Experience>) {
+    const response = await fetch(`/api/experiences/${id}/`, {
+      method: 'PUT',
+      headers: {
+        'Content-Type': 'application/json',
+        'Authorization': `Bearer ${localStorage.getItem('token')}`
+      },
+      body: JSON.stringify(experienceData)
+    });
+    if (!response.ok) throw new Error('Erreur lors de la mise à jour');
+    return response.json();
+  }
+
+  async deleteExperience(id: number) {
+    const response = await fetch(`/api/experiences/${id}/`, {
+      method: 'DELETE',
+      headers: {
+        'Authorization': `Bearer ${localStorage.getItem('token')}`
+      }
+    });
+    if (!response.ok) throw new Error('Erreur lors de la suppression');
+    return response.ok;
+  }
+
 
 }
 export const apiService = new ApiService();
