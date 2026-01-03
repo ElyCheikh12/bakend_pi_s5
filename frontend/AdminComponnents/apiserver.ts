@@ -86,10 +86,23 @@ class ApiService {
 
 
   async assignStudentsWithCompanyNameToStage(assignmentData: { studentIds: string[]; companyName: string; }) {
-
-    const response = await this.api.post(`/assign_students_to_stage_with_company/`, assignmentData);
-    return response.data;
+  if (!assignmentData.studentIds || assignmentData.studentIds.length === 0) {
+    throw new Error("Vous devez sélectionner au moins un étudiant.");
   }
+
+  const response = await this.api.post(
+    `/assign_students_to_stage_with_company/`,
+    assignmentData,
+    {
+      headers: {
+        'Content-Type': 'application/json', // <- crucial pour DRF
+      },
+    }
+  );
+
+  return response.data;
+}
+
 //   private setupInterceptors(): void {
 //     // Intercepteur de requête - Ajouter le token JWT
 //     this.api.interceptors.request.use(

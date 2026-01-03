@@ -973,7 +973,9 @@ def assign_students_to_stages(request, pk):
     """
     Assigner des étudiants à un stage spécifique.
     """
-    student_ids = request.data.get('student_ids', [])
+    print(request.data)
+    # student_ids = request.data.get('student_ids', [])
+    student_ids = request.data.get('student_ids', []) or request.data.get('student_ids[]', [])
 
     if not student_ids:
         return Response({"error": "Aucun étudiant sélectionné"}, status=status.HTTP_400_BAD_REQUEST)
@@ -1010,8 +1012,9 @@ from django.db import transaction
 @permission_classes([IsAuthenticated])
 def assign_students_to_stage_with_company(request):
     data = request.data
-    student_ids = data.get('studentIds', [])
-    company_name = data.get('companyName', '').strip()
+    print(data)
+    student_ids = request.data.get('studentIds') or request.data.get('studentIds[]', [])
+    company_name = request.data.get('companyName')
 
     # Vérifications simples
     if not student_ids or not isinstance(student_ids, list):
