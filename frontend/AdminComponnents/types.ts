@@ -22,6 +22,7 @@ export interface Offer {
   entreprise: string;
   duree: string;
   niveauDemande: string;
+  remunerer: boolean;
   technologie: string[];
   status: string;
   domaine:string;

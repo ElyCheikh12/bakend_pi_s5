@@ -1,4 +1,4 @@
-import axios, { AxiosInstance, AxiosError, AxiosRequestConfig } from 'axios';
+import axios, { AxiosInstance, AxiosError, AxiosRequestConfig, InternalAxiosRequestConfig } from 'axios';
 import type {
     Etudiant,
   EtudiantProfil,
@@ -19,27 +19,38 @@ const API_URL = import.meta.env.VITE_HOST;
  * Gère toutes les requêtes vers le backend Django
  */
 class ApiService {
+  async addStudentsToSatge(payload: { etudiantId: number; entreprise: string; }) {
+     const { data } = await this.api.post(
+    '/etudiant/addStudentToStage/' ,payload
+  );
+  }
  
   private api: AxiosInstance;
 
 
 
-  constructor() {
+ 
     // Initialiser l'instance Axios
-    const token = this.getTokens(); // Récupère ton token (string)
+    // const token = this.getTokens(); // Récupère ton token (string)
 
-this.api = axios.create({
-  baseURL: API_URL,
-  headers: {
-    'Content-Type': 'multipart/form-data',
-    'Authorization': `Bearer ${token}`, // <-- syntaxe correcte
-  },
-});
+constructor() {
+  this.api = axios.create({
+    baseURL: API_URL,
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+  });
 
+  // Interceptor pour injecter le token à chaque requête
+  this.api.interceptors.request.use((config: InternalAxiosRequestConfig) => {
+    const token = localStorage.getItem("access_token");
+    if (token && config.headers) {
+      config.headers['Authorization'] = `Bearer ${token}`;
+    }
+    return config;
+  });
+}
 
-    // Configurer les intercepteurs
-    // this.setupInterceptors();
-  }
 
    private getTokens(): string | null {
     const tokens = localStorage.getItem("access_token");
@@ -172,9 +183,9 @@ async handelProfil() {
 
 }
 
-async handelProfilPartage() {
+async handelProfilPartage(id: string) {
     const { data } = await this.api.get<EtudiantProfil>(
-    '/etudiant/profilPartage/1/'
+    `/etudiant/profilPartage/${id}/`
   );
 
   console.log('test:', data);

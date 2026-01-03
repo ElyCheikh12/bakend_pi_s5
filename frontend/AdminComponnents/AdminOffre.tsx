@@ -769,7 +769,7 @@ export default function AdminOffre() {
                       Compétences
                     </th>
                     <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                      Statut
+                      Remunerer
                     </th>
                     <th className="px-6 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
                       Actions
@@ -829,8 +829,19 @@ export default function AdminOffre() {
                           )}
                         </div>
                       </td>
-                      
                       <td className="px-6 py-4">
+                        {offer.remunerer ? (
+                          <span className="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium bg-green-50 text-green-700">
+                            Oui
+                          </span>
+                        ) : (
+                          <span className="inline-flex items-center px-3 py-1.5 rounded-full text-sm font-medium bg-red-50 text-red-700">
+                            Non 
+                          </span>
+                        )}
+                      </td>
+                      
+                      {/* <td className="px-6 py-4">
                         <button
                           onClick={() => openConfirmModal(offer)}
                           disabled={isStatusButtonDisabled(offer)}
@@ -869,7 +880,7 @@ export default function AdminOffre() {
                             </span>
                           )}
                         </div>
-                      </td>
+                      </td> */}
                       
                       <td className="px-6 py-4">
                         <div className="flex items-center gap-1">

@@ -109,7 +109,7 @@
 
 
 import React from 'react';
-import { Link, useLocation } from 'react-router-dom';
+import { Link, useLocation, useNavigate } from 'react-router-dom';
 import { FileText, User, Users, Briefcase, LogOut, Bell, Home } from 'lucide-react';
 
 const EntrepriseNavbar: React.FC = () => {
@@ -120,15 +120,18 @@ const EntrepriseNavbar: React.FC = () => {
     // { path: '/etudiant/profil', label: 'Profil', icon: User },
     // { path: '/entreprise/profil', label: 'Profil', icon: User },
     { path: '/entreprise/offres', label: 'Mes Offres', icon: FileText },
-    { path: '/entreprise/stagiaires', label: 'Stagiaires', icon: Users },
+    // { path: '/entreprise/stagiaires', label: 'Stagiaires', icon: Users },
     // { path: '/etudiant/offres', label: 'Offres', icon: Briefcase },
     // { path: '/etudiant/stages', label: 'Mes Stages', icon: FileText },
   ];
+  const navigate = useNavigate();
 
-  const handleLogout = () => {
-    localStorage.clear()
-    console.log('Déconnexion');
-  };
+ const handleLogout = () => {
+  localStorage.clear();       
+  console.log('Déconnexion');
+
+  navigate('/login'); // Redirection immédiate
+};
 
   return (
     <nav className="bg-white shadow-lg border-b border-gray-200">
@@ -174,10 +177,10 @@ const EntrepriseNavbar: React.FC = () => {
           {/* Actions utilisateur */}
           <div className="flex items-center space-x-4">
             {/* Bouton notifications */}
-            <button className="relative p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg">
+            {/* <button className="relative p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg">
               <Bell className="w-5 h-5" />
               <span className="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></span>
-            </button>
+            </button> */}
 
             {/* Menu profil */}
             <div className="relative group">

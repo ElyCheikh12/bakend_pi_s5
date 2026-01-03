@@ -29,7 +29,7 @@ const CareerJourney: React.FC<CareerJourneyProps> = ({ experiences }) => {
           </svg>
         </div>
         <h3 className="text-xl font-bold text-white tracking-tight">
-          Career Journey
+          Parcours Professionnel
         </h3>
       </div>
 

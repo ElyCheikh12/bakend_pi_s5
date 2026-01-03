@@ -72,10 +72,36 @@ class EtudiantSerializerDetail(serializers.ModelSerializer):
     # nom_complet=serializers.SerializerMethodField()
     # matricule=serializers.CharField(source='etudiant.matricule')
     experiences = serializers.SerializerMethodField()
+    photo = serializers.SerializerMethodField()
+    has_stage = serializers.SerializerMethodField()
+    idEtdData = serializers.SerializerMethodField()
 
     class Meta:
         model = Etudiant
         fields = '__all__'
+    def get_idEtdData(self, obj):
+        # Récupère le dernier EtudiantData pour cet étudiant
+        derniere_donnee = EtudiantData.objects.filter(etudiant=obj).order_by('-annee', '-id').first()
+        if derniere_donnee:
+            return derniere_donnee.id
+        return None
+    
+    def get_has_stage(self, obj):
+    # Récupère le dernier EtudiantData pour cet étudiant
+        derniere_donnee = EtudiantData.objects.filter(etudiant=obj).order_by('-annee', '-id').first()
+        if not derniere_donnee:
+            return False
+        # Vérifie s'il y a un stage pour ce EtudiantData
+        return Stage.objects.filter(etudiant=derniere_donnee).exists()
+
+    def get_photo(self, obj):
+        if obj.photo:  # Vérifie si le champ photo existe
+            request = self.context.get('request')  # Récupère la requête HTTP du serializer
+            if request:
+                # Retourne l'URL complète (ex: http://localhost:8000/media/photos_etudiants/photo.jpg)
+                return request.build_absolute_uri(obj.photo.url)
+            # Si pas de request dans le contexte, retourne l'URL relative
+            return f"http://localhost:8000{obj.photo.url}"
        
     def get_experiences(self, obj):
         experiences = EtudiantExperience.objects.filter(etudiant=obj)
@@ -101,11 +127,20 @@ class EtudiantSerializerPartage(serializers.ModelSerializer):
     # nom_complet=serializers.SerializerMethodField()
     # matricule=serializers.CharField(source='etudiant.matricule')
     experiences = serializers.SerializerMethodField()
+    photo = serializers.SerializerMethodField()
 
     class Meta:
         model = Etudiant
-        fields = ['id', 'nom', 'prenom', 'email' , 'experiences' , 'competences' , 'description_generale']
-       
+        fields = ['id', 'nom', 'cv', 'photo', 'prenom', 'email' , 'experiences' , 'competences' , 'description_generale']
+    def get_photo(self, obj):
+        if obj.photo:  # Vérifie si le champ photo existe
+            request = self.context.get('request')  # Récupère la requête HTTP du serializer
+            if request:
+                # Retourne l'URL complète (ex: http://localhost:8000/media/photos_etudiants/photo.jpg)
+                return request.build_absolute_uri(obj.photo.url)
+            # Si pas de request dans le contexte, retourne l'URL relative
+            return f"http://localhost:8000{obj.photo.url}"
+        return None
     def get_experiences(self, obj):
         experiences = EtudiantExperience.objects.filter(etudiant=obj)
         return [

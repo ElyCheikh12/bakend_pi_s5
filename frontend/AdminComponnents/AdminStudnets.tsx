@@ -257,6 +257,7 @@ export default function AdminStudents() {
         const response = await apiService.uploadFileXl(file);
         console.log("Upload réussi :", response);
         alert("Fichier importé avec succès !");
+        fetchStudents(); // Recharger les étudiants après l'import
       } catch (error) {
         console.error("Erreur lors de l'upload :", error);
         alert("Erreur lors de l'import du fichier !");
@@ -283,30 +284,64 @@ export default function AdminStudents() {
                 </p>
               </div>
               <div className="mt-4 md:mt-0">
-                <div className="grid grid-cols-3 gap-3">
-                  <div className="bg-blue-50 rounded-lg p-3 flex flex-col items-center justify-center">
-                    <button
-                      type="button"
-                      onClick={handleClick}
-                      className="bg-blue-500 text-white px-4 py-2 rounded hover:bg-blue-600 transition"
-                      disabled={uploading}
-                    >
-                      {uploading ? "Importation..." : "Sélectionner un fichier"}
-                    </button>
-                    <input
-                      type="file"
-                      ref={fileInputRef}
-                      onChange={handleFileChange}
-                      className="hidden"
-                      accept=".xls,.xlsx"
-                    />
-                    {selectedFile && (
-                      <p className="mt-2 text-sm text-gray-700">
-                        Fichier sélectionné : {selectedFile.name}
-                      </p>
-                    )}
-                  </div>
-                </div>
+
+
+               <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+  <div className="bg-white rounded-2xl shadow-md border border-gray-100 p-5 flex flex-col items-center justify-center text-center hover:shadow-lg transition-shadow duration-200">
+    {/* Bouton de sélection */}
+    <button
+      type="button"
+      onClick={handleClick}
+      className={`w-full sm:w-auto bg-blue-500 text-white font-semibold px-5 py-2 rounded-lg shadow hover:bg-blue-600 disabled:bg-blue-300 disabled:cursor-not-allowed transition-colors duration-200`}
+      disabled={uploading}
+    >
+      {uploading ? (
+        <span className="flex items-center justify-center gap-2">
+          <svg
+            className="w-4 h-4 animate-spin text-white"
+            xmlns="http://www.w3.org/2000/svg"
+            fill="none"
+            viewBox="0 0 24 24"
+          >
+            <circle
+              className="opacity-25"
+              cx="12"
+              cy="12"
+              r="10"
+              stroke="currentColor"
+              strokeWidth="4"
+            ></circle>
+            <path
+              className="opacity-75"
+              fill="currentColor"
+              d="M4 12a8 8 0 018-8v8H4z"
+            ></path>
+          </svg>
+          Importation...
+        </span>
+      ) : (
+        "Sélectionner un fichier"
+      )}
+    </button>
+
+    {/* Input hidden */}
+    <input
+      type="file"
+      ref={fileInputRef}
+      onChange={handleFileChange}
+      className="hidden"
+      accept=".xls,.xlsx"
+    />
+
+    {/* Fichier sélectionné */}
+    {selectedFile && (
+      <p className="mt-3 text-sm text-gray-700 truncate w-full">
+        Fichier sélectionné : <span className="font-medium">{selectedFile.name}</span>
+      </p>
+    )}
+  </div>
+</div>
+
               </div>
             </div>
           </div>
@@ -444,9 +479,9 @@ export default function AdminStudents() {
               <h2 className="font-bold text-gray-800">
                 Liste des Étudiants ({students.length})
               </h2>
-              <p className="text-sm text-gray-500 mt-1">
+              {/* <p className="text-sm text-gray-500 mt-1">
                 {selectedStudents.size > 0 && `${selectedStudents.size} sélectionné(s)`}
-              </p>
+              </p> */}
             </div>
 
             {selectedStudents.size > 0 && (
@@ -563,11 +598,11 @@ export default function AdminStudents() {
                               <div>
                                 <div className="text-sm font-medium text-gray-900">
                                   {student.nom_complet}
-                                  {isSelected && (
+                                  {/* {isSelected && (
                                     <span className="ml-2 inline-flex items-center px-2 py-0.5 rounded text-xs font-medium bg-blue-100 text-blue-800">
                                       Sélectionné
                                     </span>
-                                  )}
+                                  )} */}
                                 </div>
                                 <div className="text-sm text-gray-500">
                                   {student.matricule || 'Sans matricule'}

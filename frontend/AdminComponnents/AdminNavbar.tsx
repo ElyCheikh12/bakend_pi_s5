@@ -18,10 +18,7 @@ import {
 export default function AdminNavbar() {
   const location = useLocation();
   const navigate = useNavigate();
-//   const dispatch = useAppDispatch();
-//   const { user } = useAppSelector((state) => state.auth);
-//   const { unreadCount } = useAppSelector((state) => state.notifications);
-  
+
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [isProfileDropdownOpen, setIsProfileDropdownOpen] = useState(false);
 
@@ -53,12 +50,15 @@ export default function AdminNavbar() {
     },
   ];
 
-  const handleLogout = async () => {
-   localStorage.clear();
-    navigate('/login');
-  };
+const handleLogout = () => {
+  localStorage.clear();       
+  console.log('Déconnexion');
 
-  const isActive = (path: string) => location.pathname === path;
+  navigate('/login'); // Redirection immédiate
+};
+
+
+const isActive = (path: string) => location.pathname === path;
 
   return (
     <>

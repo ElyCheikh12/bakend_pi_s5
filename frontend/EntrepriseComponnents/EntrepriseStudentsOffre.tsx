@@ -35,11 +35,9 @@ import {
 import apiService from './apiService';
 import { EtudiantOffer } from './types';
 import { toast, ToastContainer } from 'react-toastify';
+import { useLocation, useNavigate } from 'react-router-dom';
 
-interface EntrepriseStudentsOffreProps {
-  offreId: string;
-  onBack?: () => void;
-}
+
 
 interface CandidateStats {
   total: number;
@@ -51,10 +49,17 @@ interface CandidateStats {
 
 const ITEMS_PER_PAGE = 10;
 
-export default function EntrepriseStudentsOffre({ 
-  offreId, 
-  onBack 
-}: EntrepriseStudentsOffreProps) {
+export default function EntrepriseStudentsOffre() {
+
+  const location = useLocation();
+  const navigate = useNavigate();
+  
+  // Récupérer les paramètres depuis la navigation
+  const { offerId } = location.state || {
+    offerId: ''  // Valeur par défaut si non fournie  
+  };
+
+  const navigation = useNavigate();
   const [candidats, setCandidats] = useState<EtudiantOffer[]>([]);
   const [loading, setLoading] = useState(true);
   const [searchTerm, setSearchTerm] = useState('');
@@ -101,12 +106,17 @@ export default function EntrepriseStudentsOffre({
 
   useEffect(() => {
     fetchCandidats();
-  }, [offreId]);
+  }, [offerId]);
 
+  const handleGoBack = () => {
+    navigate(-1); // Revenir à la page précédente
+    // ou navigate('/admin/offres'); // Pour aller à une page spécifique
+  };
   const fetchCandidats = async () => {
     try {
       setLoading(true);
-      const response = await apiService.getStudents(offreId);
+      const response = await apiService.getStudents(offerId);
+      console.log("Candidats response:", response);
       setCandidats(response);
       
       // Calculer les statistiques
@@ -263,7 +273,11 @@ export default function EntrepriseStudentsOffre({
     );
   };
 
- 
+  const handelVoirProfileDetails = (id:string): void => {
+    navigation('/PartageProfil', {
+      state: { id: id }
+    });
+  };
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
@@ -275,7 +289,7 @@ export default function EntrepriseStudentsOffre({
           <div className="flex items-center justify-between h-20">
             <div className="flex items-center space-x-6">
               <button
-                onClick={onBack}
+                onClick={handleGoBack}
                 className="flex items-center space-x-2 px-4 py-2.5 bg-white text-gray-700 border border-gray-300 rounded-xl hover:bg-gray-50 hover:border-gray-400 transition-all duration-200 shadow-sm"
               >
                 <ChevronLeft className="w-5 h-5" />
@@ -361,7 +375,7 @@ export default function EntrepriseStudentsOffre({
     
                       
                       <th scope="col" className="px-8 py-4 text-left text-xs font-semibold text-gray-700 uppercase tracking-wider">
-                        Actions
+                        Lien Profil
                       </th>
                     </tr>
                   </thead>
@@ -400,7 +414,7 @@ export default function EntrepriseStudentsOffre({
                               {candidat.cv ? (
                                 <>
                                   <button
-                                    onClick={() => openCV(candidat.cv)}
+                                    onClick={() => {handelVoirProfileDetails(candidat.idEtd)}}
                                     className="inline-flex items-center px-4 py-2 bg-blue-50 text-blue-700 rounded-lg hover:bg-blue-100 border border-blue-200 transition-colors"
                                     title="Voir le CV"
                                   >
@@ -428,11 +442,11 @@ export default function EntrepriseStudentsOffre({
                              
                               
                               <button
-                                onClick={() => acceptStudent(candidat.id)}
+                                onClick={() => handelVoirProfileDetails(candidat.idEtd)}
                                 className="p-2 text-green-600 hover:bg-green-50 hover:text-green-700 rounded-lg transition-all duration-200"
                                 title="Accepter"
                               >
-                                <Check className="w-5 h-5" />
+                                <Eye className="w-5 h-5" />
                               </button>
                               
                             

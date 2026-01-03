@@ -36,10 +36,12 @@ export interface EtudiantProfil {
   nom: string;
   email: string;
   title: string;
+  photo: string;
   cv: string;
   competences: string[];
   experiences: Experience[];
   description_generale: string;
+ 
 }
 
 
@@ -55,15 +57,20 @@ export interface Experience {
 
 export interface Etudiant {
   id: number;
+  photo: File | string;       // utilisé pour l'upload
+  photoPreview?: string;      // utilisé pour l'affichage dans <img>
   nom: string;
   prenom: string;
   email: string;
   niveau: string;
   competences: string[];
+  description_generale: string;
   cv: string;
   experiences: Experience[];
-  // ... autres champs
+   has_stage: boolean;
+   idEtdData: number;
 }
+
 
 // export type Stage= {
 //   id: number;

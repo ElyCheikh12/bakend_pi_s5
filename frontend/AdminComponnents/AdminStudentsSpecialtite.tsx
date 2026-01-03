@@ -391,6 +391,7 @@ const AdminStudentsSpecialite: React.FC = () => {
     try {
       // Ici, vous pouvez appeler votre API pour assigner les étudiants à l'offre
       // Exemple : await apiService.assignStudentsToOffer(offerId, Array.from(selectedStudentIds));
+      console.log("offerId",offerId , "selectedStudentIds",Array.from(selectedStudentIds));
       const response = await apiService.assignStudentsToOffer(offerId, Array.from(selectedStudentIds));
       alert(`${selectedStudentIds.size} étudiants assignés avec succès à l'offre "${offerTitle}" !`);
       setSelectedStudentIds(new Set());
@@ -552,36 +553,42 @@ const AdminStudentsSpecialite: React.FC = () => {
   return (
     <div className="min-h-screen bg-gray-50 p-6">
       {/* Header */}
-      <div className="mb-8">
-        <div className="flex items-center justify-between">
-          <div>
-            <div className="flex items-center gap-3 mb-3">
-              <button
-                onClick={handleGoBack}
-                className="p-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors"
-                title="Retour"
-              >
-                <ArrowLeft className="w-5 h-5" />
-              </button>
-              <h1 className="text-3xl font-bold text-gray-900">Étudiants Éligibles</h1>
-            </div>
-            <div className="text-gray-600 space-y-1">
-              <p>
-                <span className="font-medium">Offre:</span> {offerTitle || 'Non spécifiée'}
-                {offerId && <span className="ml-4 text-sm text-gray-500">ID: {offerId}</span>}
-              </p>
-              <p>
-                <span className="font-medium">Critères:</span> Domaine <span className="font-bold text-blue-600">{domaine}</span> • 
-                Niveau <span className="font-bold text-blue-600">{niveau}</span>
-              </p>
-              <p className="text-sm text-gray-500">
-                {students.length} étudiant(s) trouvé(s)
-              </p>
-            </div>
-          </div>
-        
-        </div>
+      <div className="mb-8 bg-white p-6 rounded-2xl shadow-md border border-gray-100">
+  <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <div className="flex items-center gap-3">
+      {/* Bouton retour */}
+      <button
+        onClick={handleGoBack}
+        className="p-2 text-gray-600 hover:text-blue-600 hover:bg-blue-50 rounded-lg transition-colors duration-200"
+        title="Retour"
+      >
+        <ArrowLeft className="w-5 h-5" />
+      </button>
+      {/* Titre principal */}
+      <h1 className="text-3xl font-bold text-gray-900">Étudiants Éligibles</h1>
+    </div>
+
+    {/* Informations sur l'offre */}
+    <div className="flex flex-col md:flex-row md:items-center md:gap-6 text-gray-600">
+      {/* <div className="flex items-center gap-2 text-sm md:text-base">
+        <span className="font-medium">Offre:</span> 
+        <span className="text-gray-800">{offerTitle || 'Non spécifiée'}</span>
+        {offerId && <span className="ml-2 px-2 py-0.5 bg-gray-100 text-gray-500 rounded-full text-xs md:text-sm">ID: {offerId}</span>}
+      </div> */}
+
+      <div className="flex items-center gap-2 text-sm md:text-base">
+        <span className="font-medium">Critères:</span>
+        <span className="px-2 py-0.5 bg-blue-50 text-blue-600 font-semibold rounded-full text-xs md:text-sm">Domaine: {domaine}</span>
+        <span className="px-2 py-0.5 bg-blue-50 text-blue-600 font-semibold rounded-full text-xs md:text-sm">Niveau: {niveau}</span>
       </div>
+
+      <div className="text-sm text-gray-500 md:text-base">
+        {students.length} étudiant(s) trouvé(s)
+      </div>
+    </div>
+  </div>
+</div>
+
 
       {/* Statistiques */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6 mb-8">

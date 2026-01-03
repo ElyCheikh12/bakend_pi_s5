@@ -1,381 +1,4 @@
-// import React, { useEffect, useState, useCallback } from 'react';
-// import { 
-//   Upload, Edit2, Save, X, Plus, Eye, Download, 
-//   XCircle, Sparkles, BrainCircuit, Quote 
-// } from 'lucide-react';
-// import { Button, Card, Input, Badge } from './SharedUI';
-// import { Etudiant } from './types';
-// import apiService from './apiServices';
-// // import { suggestSkills, generateBio } from '../services/geminiService';
-
-// const EtudiantProfil: React.FC = () => {
-//   const [student, setStudent] = useState<Etudiant | null>(null);
-//   const [editedStudent, setEditedStudent] = useState<Etudiant | null>(null);
-//   const [isEditing, setIsEditing] = useState(false);
-//   const [newCompetence, setNewCompetence] = useState('');
-//   const [cvFile, setCvFile] = useState<File | null>(null);
-//   const [isLoading, setIsLoading] = useState(false);
-//   const [isAiProcessing, setIsAiProcessing] = useState(false);
-  
-//   const [showPDFViewer, setShowPDFViewer] = useState(false);
-//   const [pdfLoading, setPdfLoading] = useState(false);
-
-//   const getCVUrl = (cvPath: string): string => {
-//     if (!cvPath) return '';
-//     return cvPath;
-//   };
-
-//   const getFileNameFromPath = (path: string): string => {
-//     if (!path) return '';
-//     const parts = path.split('/');
-//     return parts[parts.length - 1];
-//   };
-
-//   const handleCancel = () => {
-//     setEditedStudent(student);
-//     setCvFile(null);
-//     setIsEditing(false);
-//   };
-
-//   const handleAddCompetence = (compToAdd?: string) => {
-//     const val = compToAdd || newCompetence.trim();
-//     if (!editedStudent || !val) return;
-    
-//     if (!editedStudent.competences.includes(val)) {
-//       setEditedStudent({
-//         ...editedStudent,
-//         competences: [...editedStudent.competences, val]
-//       });
-//       if (!compToAdd) setNewCompetence('');
-//     }
-//   };
-
-//   const handleRemoveCompetence = (comp: string) => {
-//     if (!editedStudent) return;
-//     setEditedStudent({
-//       ...editedStudent,
-//       competences: editedStudent.competences.filter(c => c !== comp)
-//     });
-//   };
-
- 
-
- 
-
-//   const handleFileUpload = (e: React.ChangeEvent<HTMLInputElement>) => {
-//     const file = e.target.files?.[0];
-//     if (file && file.type === 'application/pdf') {
-//       if (file.size > 10 * 1024 * 1024) {
-//         alert('Le fichier est trop volumineux. Maximum 10MB autorisé.');
-//         return;
-//       }
-//       setCvFile(file);
-//       setEditedStudent(prev => prev ? { ...prev, cv: file.name } : null);
-//     } else {
-//       alert('Veuillez sélectionner un fichier PDF');
-//     }
-//   };
-
-//   const handleViewCV = () => {
-//     if (!student?.cv) {
-//       alert('Aucun CV disponible');
-//       return;
-//     }
-//     getCVUrl(student.cv);
-//     setPdfLoading(true);
-//     setShowPDFViewer(true);
-//     setTimeout(() => setPdfLoading(false), 500);
-//   };
-
-//   const handleDownloadCV = async () => {
-//     if (!student?.cv) return;
-//     setIsLoading(true);
-//     try {
-//       const cvUrl = getCVUrl(student.cv);
-//       const link = document.createElement('a');
-//       link.href = cvUrl;
-//       link.download = getFileNameFromPath(student.cv) || 'cv.pdf';
-//       document.body.appendChild(link);
-//       link.click();
-//       document.body.removeChild(link);
-//     } finally {
-//       setIsLoading(false);
-//     }
-//   };
-
-//   const handleUpdateProfile = async () => {
-//     if (!editedStudent) return;
-//     try {
-//       setIsLoading(true);
-//       const formData = new FormData();
-//       formData.append('nom', editedStudent.nom);
-//       formData.append('prenom', editedStudent.prenom);
-//       formData.append('email', editedStudent.email);
-//       formData.append('niveau', editedStudent.niveau);
-//       formData.append('competences', JSON.stringify(editedStudent.competences));
-      
-//       if (cvFile) formData.append('cv', cvFile);
-
-//       const res = await apiService.handelUpdte(formData);
-//       setStudent(res);
-//       setEditedStudent(res);
-//       setCvFile(null);
-//       setIsEditing(false);
-//       alert('Profil mis à jour avec succès !');
-//     } catch (err) {
-//       alert('Erreur lors de la mise à jour');
-//     } finally {
-//       setIsLoading(false);
-//     }
-//   };
-
-//   const loadProfile = useCallback(async () => {
-//     try {
-//       setIsLoading(true);
-//       const res = await apiService.handelProfil();
-//       setStudent(res);
-//       setEditedStudent(res);
-//     } finally {
-//       setIsLoading(false);
-//     }
-//   }, []);
-
-//   useEffect(() => {
-//     loadProfile();
-//   }, [loadProfile]);
-
-//   if (!student || !editedStudent) {
-//     return (
-//       <div className="min-h-screen flex items-center justify-center bg-slate-50">
-//         <div className="text-center animate-pulse">
-//           <div className="w-16 h-16 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-//           <p className="text-slate-600 text-lg">Préparation de votre espace...</p>
-//         </div>
-//       </div>
-//     );
-//   }
-
-//   const cvUrl = getCVUrl(student.cv || '');
-//   const fileName = getFileNameFromPath(student.cv || '');
-
-//   return (
-//     <div className="min-h-screen bg-slate-50 pb-12 pt-6 px-4 md:px-8">
-//       <div className="max-w-5xl mx-auto space-y-6">
-        
-//         {/* Header Section */}
-//         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-//           <div className="flex items-center gap-4">
-//             <div className="w-20 h-20 bg-indigo-100 rounded-2xl flex items-center justify-center text-indigo-600">
-//                <span className="text-3xl font-bold">{student.prenom[0]}{student.nom[0]}</span>
-//             </div>
-//             <div>
-//               <h1 className="text-2xl font-bold text-slate-800">Bonjour, {student.prenom} !</h1>
-//               <p className="text-slate-500">Prêt à booster votre carrière aujourd'hui ?</p>
-//             </div>
-//           </div>
-//           <div className="flex gap-2">
-//             {!isEditing ? (
-//               <Button onClick={() => setIsEditing(true)} variant="primary">
-//                 <Edit2 size={18} /> Modifier le profil
-//               </Button>
-//             ) : (
-//               <>
-//                 <Button onClick={handleUpdateProfile} variant="secondary" disabled={isLoading}>
-//                   <Save size={18} /> {isLoading ? 'Sauvegarde...' : 'Sauvegarder'}
-//                 </Button>
-//                 <Button onClick={handleCancel} variant="outline">
-//                   <X size={18} /> Annuler
-//                 </Button>
-//               </>
-//             )}
-//           </div>
-//         </div>
-
-//         <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
-          
-//           {/* Main Info Columns */}
-//           <div className="lg:col-span-2 space-y-6">
-            
-//             {/* Biography & Personal Info */}
-//             <Card title="Présentation ">
-//               <div className="space-y-4">
-//                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-//                   <Input 
-//                     label="Prénom" 
-//                     value={isEditing ? editedStudent.prenom : student.prenom}
-//                     onChange={(e) => setEditedStudent({...editedStudent, prenom: e.target.value})}
-//                     disabled={!isEditing || isLoading}
-//                   />
-//                   <Input 
-//                     label="Nom" 
-//                     value={isEditing ? editedStudent.nom : student.nom}
-//                     onChange={(e) => setEditedStudent({...editedStudent, nom: e.target.value})}
-//                     disabled={!isEditing || isLoading}
-//                   />
-//                   <Input 
-//                     label="Email" 
-//                     type="email"
-//                     value={isEditing ? editedStudent.email : student.email}
-//                     onChange={(e) => setEditedStudent({...editedStudent, email: e.target.value})}
-//                     disabled={!isEditing || isLoading}
-//                   />
-//                   <Input 
-//                     label="Niveau d'études" 
-//                     value={isEditing ? editedStudent.niveau : student.niveau}
-//                     onChange={(e) => setEditedStudent({...editedStudent, niveau: e.target.value})}
-//                     disabled={!isEditing || isLoading}
-//                   />
-//                 </div>
-              
-//               </div>
-//             </Card>
-
-//             {/* Skills Section */}
-//             <Card title="Compétences Techniques">
-//               <div className="space-y-4">
-//                 <div className="flex flex-wrap gap-2 min-h-[40px]">
-//                   {(isEditing ? editedStudent : student).competences.map((comp, idx) => (
-//                     <div key={idx} className="group flex items-center gap-2 bg-indigo-50 border border-indigo-100 px-3 py-1.5 rounded-full transition-all hover:border-indigo-300">
-//                       <span className="text-indigo-700 font-medium text-sm">{comp}</span>
-//                       {isEditing && (
-//                         <button onClick={() => handleRemoveCompetence(comp)} className="text-indigo-400 hover:text-red-500 transition-colors">
-//                           <X size={14} />
-//                         </button>
-//                       )}
-//                     </div>
-//                   ))}
-                 
-//                 </div>
-
-//                 {isEditing && (
-//                   <div className="flex gap-2 pt-4 border-t border-slate-100">
-//                     <input 
-//                       type="text"
-//                       placeholder="Ex: Docker, Marketing Digital..."
-//                       className="flex-1 px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
-//                       value={newCompetence}
-//                       onChange={(e) => setNewCompetence(e.target.value)}
-//                       onKeyPress={(e) => e.key === 'Enter' && handleAddCompetence()}
-//                     />
-//                     <Button onClick={() => handleAddCompetence()} variant="outline">
-//                       <Plus size={18} />
-//                     </Button>
-//                   </div>
-//                 )}
-//               </div>
-//             </Card>
-//           </div>
-
-//           {/* Sidebar Area */}
-//           <div className="space-y-6">
-            
-//             {/* CV Management */}
-//             <Card title="Mon CV (PDF)">
-//               <div className="space-y-4">
-//                 {student.cv ? (
-//                   <div className="p-4 rounded-xl bg-slate-50 border border-slate-200">
-//                     <div className="flex items-center gap-3 mb-4">
-//                       <div className="w-10 h-10 bg-red-100 text-red-600 rounded-lg flex items-center justify-center">
-//                         <i className="fas fa-file-pdf text-xl"></i>
-//                       </div>
-//                       <div className="overflow-hidden">
-//                         <p className="font-semibold text-slate-800 text-sm truncate">{fileName}</p>
-//                         <p className="text-[10px] text-slate-400">PDF Document</p>
-//                       </div>
-//                     </div>
-//                     <div className="flex flex-col gap-2">
-//                       <Button onClick={handleViewCV} variant="outline" className="w-full text-xs">
-//                         <Eye size={14} /> Visualiser
-//                       </Button>
-//                       <Button onClick={handleDownloadCV} variant="outline" className="w-full text-xs">
-//                         <Download size={14} /> Télécharger
-//                       </Button>
-//                       {isEditing && (
-//                         <label className="w-full">
-//                           <input type="file" accept=".pdf" className="hidden" onChange={handleFileUpload} />
-//                           <div className="w-full py-2 bg-white border border-dashed border-slate-400 rounded-lg text-slate-600 text-xs font-medium text-center cursor-pointer hover:bg-slate-100 transition-colors">
-//                             Remplacer le fichier
-//                           </div>
-//                         </label>
-//                       )}
-//                     </div>
-//                   </div>
-//                 ) : (
-//                   <div className="text-center py-8 border-2 border-dashed border-slate-300 rounded-2xl bg-slate-50">
-//                     <Upload className="w-8 h-8 mx-auto text-slate-400 mb-2" />
-//                     <p className="text-xs text-slate-500 px-4">Importez votre CV pour augmenter vos chances de recrutement</p>
-//                     {isEditing && (
-//                       <label className="mt-4 inline-block">
-//                         <input type="file" accept=".pdf" className="hidden" onChange={handleFileUpload} />
-//                         <span className="px-4 py-2 bg-indigo-600 text-white rounded-lg text-xs font-medium cursor-pointer">Choisir un fichier</span>
-//                       </label>
-//                     )}
-//                   </div>
-//                 )}
-//               </div>
-//             </Card>
-
-
-//             {/* Quick Stats */}
-           
-
-//           </div>
-//         </div>
-//       </div>
-
-//       {/* PDF Viewer Modal */}
-//       {showPDFViewer && (
-//         <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-300">
-//           <div className="relative w-full max-w-5xl h-[90vh] bg-white rounded-2xl shadow-2xl flex flex-col overflow-hidden animate-in zoom-in duration-300">
-//             {/* Modal Header */}
-//             <div className="flex items-center justify-between px-6 py-4 bg-slate-900 text-white">
-//               <div className="flex items-center gap-3">
-//                 <div className="w-8 h-8 bg-red-500 rounded flex items-center justify-center">
-//                   <i className="fas fa-file-pdf"></i>
-//                 </div>
-//                 <div>
-//                   <h3 className="font-semibold text-sm">{fileName}</h3>
-//                   <p className="text-[10px] text-slate-400">Visionneuse sécurisée</p>
-//                 </div>
-//               </div>
-//               <button onClick={() => setShowPDFViewer(false)} className="p-2 hover:bg-slate-700 rounded-lg transition-colors">
-//                 <X size={20} />
-//               </button>
-//             </div>
-
-//             {/* Content */}
-//             <div className="flex-1 bg-slate-100 flex items-center justify-center relative">
-//               {pdfLoading ? (
-//                 <div className="text-center">
-//                   <div className="w-12 h-12 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto mb-4"></div>
-//                   <p className="text-slate-500 text-sm">Chargement du document...</p>
-//                 </div>
-//               ) : (
-//                 <iframe src={cvUrl} className="w-full h-full border-none" title="CV PDF Viewer" />
-//               )}
-//             </div>
-
-//             {/* Footer */}
-//             <div className="p-4 bg-slate-50 border-t flex justify-end gap-3">
-//                <Button onClick={() => window.open(cvUrl, '_blank')} variant="outline" className="text-xs">
-//                   <Quote size={14} /> Ouvrir plein écran
-//                </Button>
-//                <Button onClick={() => setShowPDFViewer(false)} variant="primary" className="text-xs">
-//                   Fermer
-//                </Button>
-//             </div>
-//           </div>
-//         </div>
-//       )}
-//     </div>
-//   );
-// };
-
-// export default EtudiantProfil;
-
-
-
-import React, { useEffect, useState, useCallback, use } from 'react';
+import React, { useEffect, useState, useCallback } from 'react';
 import { 
   Upload, Edit2, Save, X, Plus, Eye, Download, 
   XCircle, Sparkles, BrainCircuit, Quote, Calendar,
@@ -428,6 +51,7 @@ const ExperienceFormRow: React.FC<{
 
   return (
     <div className="p-4 border border-slate-200 rounded-xl bg-white space-y-4">
+      
       <div className="flex items-center justify-between">
         <div className="flex items-center gap-2">
           <div className="w-8 h-8 bg-indigo-100 rounded-lg flex items-center justify-center">
@@ -587,9 +211,20 @@ const EtudiantProfil: React.FC = () => {
   const [newCompetence, setNewCompetence] = useState('');
   const [cvFile, setCvFile] = useState<File | null>(null);
   const [isLoading, setIsLoading] = useState(false);
-  
+  const navigate = useNavigate();
   const [showPDFViewer, setShowPDFViewer] = useState(false);
   const [pdfLoading, setPdfLoading] = useState(false);
+
+
+
+  const [isLookingForStage, setIsLookingForStage] = useState(false); // Cherche un stage
+const [foundStageEntreprise, setFoundStageEntreprise] = useState(''); // Nom de l'entreprise trouvé
+const [foundStageStartDate, setFoundStageStartDate] = useState(''); // Date de début trouvée
+const [foundStage, setFoundStage] = useState(false); // Date de fin trouvée
+const [has_stage, setHas_stage] = useState(false); // A un stage actuel
+  // États séparés pour la photo
+  const [photoFile, setPhotoFile] = useState<File | null>(null);
+  const [photoPreview, setPhotoPreview] = useState<string>('');
 
   // États pour le formulaire d'expériences multiples
   const [showExperienceForm, setShowExperienceForm] = useState(false);
@@ -623,8 +258,11 @@ const EtudiantProfil: React.FC = () => {
   };
 
   const handleCancel = () => {
+    // Réinitialiser à l'état original
     setEditedStudent(student);
     setCvFile(null);
+    setPhotoFile(null);
+    setPhotoPreview('');
     setIsEditing(false);
     setShowExperienceForm(false);
     setExperiences([{
@@ -666,7 +304,6 @@ const EtudiantProfil: React.FC = () => {
         return;
       }
       setCvFile(file);
-      setEditedStudent(prev => prev ? { ...prev, cv: file.name } : null);
     } else {
       alert('Veuillez sélectionner un fichier PDF');
     }
@@ -701,25 +338,57 @@ const EtudiantProfil: React.FC = () => {
 
   const handleUpdateProfile = async () => {
     if (!editedStudent) return;
+    
     try {
       setIsLoading(true);
       const formData = new FormData();
+      
+      // Ajouter les champs texte
       formData.append('nom', editedStudent.nom);
       formData.append('prenom', editedStudent.prenom);
       formData.append('email', editedStudent.email);
       formData.append('niveau', editedStudent.niveau);
       formData.append('competences', JSON.stringify(editedStudent.competences));
+      formData.append('description_generale', editedStudent.description_generale);
       
-      if (cvFile) formData.append('cv', cvFile);
-
+      // Gérer la photo
+      if (photoFile) {
+        // Si un nouveau fichier photo a été sélectionné
+        formData.append('photo', photoFile);
+      } else if (editedStudent.photo && typeof editedStudent.photo === 'string') {
+        // Si c'est l'ancienne photo (URL string)
+        formData.append('photo_url', editedStudent.photo);
+      }
+      
+      // Gérer le CV
+      if (cvFile) {
+        formData.append('cv', cvFile);
+      }
+      
+      console.log('Données à envoyer pour mise à jour:', {
+        nom: editedStudent.nom,
+        prenom: editedStudent.prenom,
+        email: editedStudent.email,
+        niveau: editedStudent.niveau,
+        competences: editedStudent.competences,
+        description_generale: editedStudent.description_generale,
+        has_photo_file: !!photoFile,
+        has_cv_file: !!cvFile
+      });
+      
       const res = await apiService.handelUpdte(formData);
+      
+      // Mettre à jour les états avec la réponse du serveur
       setStudent(res);
       setEditedStudent(res);
       setCvFile(null);
+      setPhotoFile(null);
+      setPhotoPreview('');
       setIsEditing(false);
       alert('Profil mis à jour avec succès !');
     } catch (err) {
-      alert('Erreur lors de la mise à jour');
+      console.error('Erreur lors de la mise à jour:', err);
+      alert('Erreur lors de la mise à jour du profil');
     } finally {
       setIsLoading(false);
     }
@@ -874,23 +543,9 @@ const EtudiantProfil: React.FC = () => {
       console.log('Envoi des expériences:', experiencesToSubmit);
       
       const response = await apiService.addExperiences(experiencesToSubmit);
-      // Dans la réalité, vous aurez une API qui accepte un tableau d'expériences
-      console.log('Données à envoyer:', experiencesToSubmit);
       
-      // Simuler l'envoi à l'API (à remplacer par votre vrai appel)
+      // Simuler l'envoi à l'API
       await new Promise(resolve => setTimeout(resolve, 1000));
-      
-
-      // if (student) {
-      //   setStudent({
-      //     ...student,
-      //     experiences: [...student.experiences, ...newExperiences]
-      //   });
-      //   setEditedStudent({
-      //     ...editedStudent!,
-      //     experiences: [...student.experiences, ...newExperiences]
-      //   });
-      // }
 
       // Réinitialiser le formulaire
       setExperiences([{
@@ -913,7 +568,6 @@ const EtudiantProfil: React.FC = () => {
   };
 
   const handleEditExperience = (experience: Experience) => {
-    // Pour l'édition simple d'une expérience existante
     const updatedExperiences = student?.experiences.map(exp => 
       exp.id === experience.id ? experience : exp
     ) || [];
@@ -928,10 +582,8 @@ const EtudiantProfil: React.FC = () => {
     if (!confirm('Êtes-vous sûr de vouloir supprimer cette expérience ?')) return;
     
     try {
-      // Simuler l'appel API de suppression
       await apiService.deleteExperience(id);
       
-      // Mettre à jour les états locaux
       if (student) {
         const updatedExperiences = student.experiences.filter(exp => exp.id !== id);
         setStudent({...student, experiences: updatedExperiences});
@@ -963,20 +615,38 @@ const EtudiantProfil: React.FC = () => {
     return duration.trim();
   };
 
-  const loadProfile = useCallback(async () => {
+  const loadProfile = async () => {
     try {
       setIsLoading(true);
       const res = await apiService.handelProfil();
+      console.log('Données du profil chargé :', res);
+      
+      // Initialiser les états avec les données du serveur
       setStudent(res);
       setEditedStudent(res);
-    } finally {
+      
+      // Si la photo est une URL, initialiser le preview
+      if (res.photo && typeof res.photo === 'string') {
+        setPhotoPreview(res.photo);
+      }
+    } catch (err) {
+      console.error('Erreur lors du chargement du profil:', err);
+      alert('Erreur lors du chargement du profil');
+    } 
+    finally {
       setIsLoading(false);
     }
-  }, []);
+  };
 
   useEffect(() => {
     loadProfile();
-  }, [loadProfile]);
+  }, []);
+
+  const handelVoirProfileDetails = (): void => {
+    navigate('/PartageProfil', {
+      state: { id: student?.id }
+    });
+  };
 
   if (!student || !editedStudent) {
     return (
@@ -991,36 +661,143 @@ const EtudiantProfil: React.FC = () => {
 
   const cvUrl = getCVUrl(student.cv || '');
   const fileName = getFileNameFromPath(student.cv || '');
-  const navigate = useNavigate();
+  
+  // Déterminer quelle image afficher pour la photo
+  const getPhotoSrc = () => {
+    if (isEditing && photoPreview) {
+      return photoPreview;
+    }
+    if (isEditing && photoFile) {
+      return URL.createObjectURL(photoFile);
+    }
+    if (editedStudent.photo && typeof editedStudent.photo === 'string') {
+      return editedStudent.photo;
+    }
+    return "/avatar_etudiant.png";
+  };
 
-  const handelVoirProfileDetails = (id: number): void => {
-    navigate('/etudiant/profil', {
-      state: {
-        idStudents: student.id,
-      }
-    });
+
+
+  const handleInformAdminStage = async () => {
+  if (!foundStageEntreprise ) {
+    alert("Veuillez remplir le nom de l'entreprise et la date de début");
+    return;
   }
+
+  try {
+    const payload = {
+      etudiantId: student.idEtdData,
+      entreprise: foundStageEntreprise,
+    };
+
+    const res = await apiService.addStudentsToSatge(payload); // API côté Django
+
+    alert("votre stage est effectue.");
+    
+    // Réinitialiser le formulaire
+    setFoundStageEntreprise('');
+    setFoundStageStartDate('');
+    setIsLookingForStage(false);
+
+  } catch (error) {
+    console.error(error);
+    alert(
+      error?.response?.data?.error ||
+      "Une erreur est survenue lors de la déclaration du stage."
+    );
+  }
+};
+
+
 
   return (
     <div className="min-h-screen bg-slate-50 pb-12 pt-6 px-4 md:px-8">
       <div className="max-w-5xl mx-auto space-y-6">
-        
-        {/* Section Expériences Professionnelles */}
+         
+      {!student.has_stage && (  // <-- inversé: seulement si l'étudiant n'a pas de stage
+  <Card title="Stage trouvé / Recherche">
+    <div className="flex flex-col gap-3">
+      <div className="flex items-center gap-2">
+        <input
+          type="checkbox"
+          id="lookingForStage"
+          checked={foundStage}
+          onChange={(e) => setFoundStage(e.target.checked)} // <-- permet décocher/cliquer
+          className="w-4 h-4 text-indigo-600 border-slate-300 rounded focus:ring-indigo-500"
+        />
+        <label htmlFor="lookingForStage" className="text-sm text-slate-700">
+          J'ai trouvé un stage
+        </label>
+      </div>
 
+      {foundStage && (
+        <>
+          <Input
+            label="Nom de l'entreprise trouvée"
+            value={foundStageEntreprise}
+            onChange={(e) => setFoundStageEntreprise(e.target.value)}
+            placeholder="Ex: SUPNUM"
+          />
+      
+
+          <Button
+            onClick={handleInformAdminStage}
+            variant="primary"
+          >
+            Informer l'administrateur
+          </Button>
+        </>
+      )}
+    </div>
+  </Card>
+)}
+
+
+        
+        {/* Bouton Voir profil en détails */}
         <button
-          onClick={() => handelVoirProfileDetails(student.id)}
+          onClick={handelVoirProfileDetails}
           className="mb-4 px-4 py-2 bg-indigo-600 text-white rounded-lg flex items-center gap-2 hover:bg-indigo-700 transition-colors"
         >
-          <Plus size={16} /> Voir profile en details
+          <Plus size={16} /> Voir profil en détails
         </button>
-       
 
         {/* Header Section */}
         <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
           <div className="flex items-center gap-4">
-            <div className="w-20 h-20 bg-indigo-100 rounded-2xl flex items-center justify-center text-indigo-600">
-               <span className="text-3xl font-bold">{student.prenom[0]}{student.nom[0]}</span>
+            <div className="relative w-20 h-20 rounded-2xl flex items-center justify-center">
+              <img
+                src={getPhotoSrc()}
+                alt="Avatar"
+                className="w-16 h-16 rounded-full object-cover"
+              />
+              
+              {isEditing && (
+                <label className="absolute bottom-0 right-0 bg-white p-1 rounded-full border border-slate-300 cursor-pointer hover:bg-slate-100 transition-colors">
+                  <Upload size={16} className="text-slate-600" />
+                  <input
+                    type="file"
+                    accept="image/*"
+                    className="hidden"
+                    onChange={(e) => {
+                      const file = e.target.files?.[0];
+                      if (!file) return;
+
+                      // Stocker le fichier dans un état séparé
+                      setPhotoFile(file);
+                      
+                      // Créer un aperçu pour l'affichage
+                      const reader = new FileReader();
+                      reader.onload = () => {
+                        setPhotoPreview(reader.result as string);
+                      };
+                      reader.readAsDataURL(file);
+                    }}
+                  />
+                </label>
+              )}
             </div>
+
             <div>
               <h1 className="text-2xl font-bold text-slate-800">Bonjour, {student.prenom} !</h1>
               <p className="text-slate-500">Prêt à booster votre carrière aujourd'hui ?</p>
@@ -1050,7 +827,7 @@ const EtudiantProfil: React.FC = () => {
           <div className="lg:col-span-2 space-y-6">
             
             {/* Biography & Personal Info */}
-            <Card title="Présentation ">
+            <Card title="Présentation">
               <div className="space-y-4">
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                   <Input 
@@ -1079,7 +856,6 @@ const EtudiantProfil: React.FC = () => {
                     disabled={!isEditing || isLoading}
                   />
                 </div>
-              
               </div>
             </Card>
 
@@ -1097,7 +873,6 @@ const EtudiantProfil: React.FC = () => {
                       )}
                     </div>
                   ))}
-                 
                 </div>
 
                 {isEditing && (
@@ -1115,6 +890,20 @@ const EtudiantProfil: React.FC = () => {
                     </Button>
                   </div>
                 )}
+              </div>
+            </Card>
+
+            {/* Personal Description Section */}
+            <Card title="Description des compétences personnelles">
+              <div className="space-y-4">
+                <textarea
+                  rows={4}
+                  placeholder="Ex: Travail en équipe, Résolution de problèmes..."
+                  className="w-full px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-indigo-500 outline-none"
+                  value={isEditing ? editedStudent.description_generale : student.description_generale}
+                  onChange={(e) => setEditedStudent({...editedStudent, description_generale: e.target.value})}
+                  disabled={!isEditing}
+                />
               </div>
             </Card>
           </div>
@@ -1170,12 +959,8 @@ const EtudiantProfil: React.FC = () => {
           </div>
         </div>
 
-
-
-
-
-
-         <Card title="Expériences Professionnelles">
+        {/* Experiences Section */}
+        <Card title="Expériences Professionnelles">
           <div className="space-y-6">
             {/* Liste des expériences existantes */}
             <div className="space-y-4">
@@ -1184,11 +969,9 @@ const EtudiantProfil: React.FC = () => {
                   <Briefcase className="w-12 h-12 mx-auto text-slate-400 mb-3" />
                   <h3 className="text-lg font-semibold text-slate-700 mb-2">Aucune expérience ajoutée</h3>
                   <p className="text-sm text-slate-500 mb-4">Commencez par ajouter vos expériences professionnelles</p>
-                  {/* {isEditing && !showExperienceForm && ( */}
-                    <Button onClick={() => setShowExperienceForm(true)} variant="primary">
-                      <Plus size={18} /> Ajouter des expériences
-                    </Button>
-                  {/* )} */}
+                  <Button onClick={() => setShowExperienceForm(true)} variant="primary">
+                    <Plus size={18} /> Ajouter des expériences
+                  </Button>
                 </div>
               ) : (
                 <>
@@ -1198,14 +981,14 @@ const EtudiantProfil: React.FC = () => {
                         <div className="flex-1">
                           <h4 className="font-bold text-slate-800 text-lg">{experience.titre}</h4>
                           <div className="flex items-center gap-2 mt-2">
-                            <Badge >
+                            <Badge>
                               {formatDate(experience.date_debut)} - {experience.current ? 'Présent' : formatDate(experience.date_fin!)}
                             </Badge>
                             <span className="text-sm text-slate-500">
                               • {getDuration(experience.date_debut, experience.date_fin)}
                             </span>
                             {experience.current && (
-                              <Badge  >
+                              <Badge>
                                 Actuel
                               </Badge>
                             )}
@@ -1263,7 +1046,6 @@ const EtudiantProfil: React.FC = () => {
                     <Button 
                       onClick={handleAddExperienceRow} 
                       variant="outline" 
-                      
                       disabled={isSubmittingExperiences}
                     >
                       <Plus size={16} /> Ajouter une ligne
@@ -1337,11 +1119,6 @@ const EtudiantProfil: React.FC = () => {
         </Card>
       </div>
 
-
-
-
-
-
       {/* PDF Viewer Modal */}
       {showPDFViewer && (
         <div className="fixed inset-0 z-[200] flex items-center justify-center bg-black/80 backdrop-blur-sm p-4 animate-in fade-in duration-300">
@@ -1386,26 +1163,6 @@ const EtudiantProfil: React.FC = () => {
           </div>
         </div>
       )}
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-      
     </div>
   );
 };

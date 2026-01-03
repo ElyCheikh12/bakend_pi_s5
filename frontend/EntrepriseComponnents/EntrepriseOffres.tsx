@@ -11,6 +11,7 @@ import {
 import { OffreStage, OffreStageForm } from './types';
 import apiService from './apiService';
 import EntrepriseStudentsOffre from './EntrepriseStudentsOffre';
+import { useNavigate } from 'react-router-dom';
 
 const ITEMS_PER_PAGE = 10;
 const COMPETENCES_MAX_DISPLAY = 3;
@@ -48,6 +49,7 @@ const EntrepriseOffres: React.FC = () => {
   const [editingOffre, setEditingOffre] = useState<OffreStage | null>(null);
   const [viewingCandidates, setViewingCandidates] = useState<string | null>(null);
   const [selectedOffre, setSelectedOffre] = useState<OffreStage | null>(null);
+  const navigate = useNavigate();
   
   // États pour les filtres
   const [filters, setFilters] = useState({
@@ -282,16 +284,27 @@ const EntrepriseOffres: React.FC = () => {
   };
 
   // Si on est en mode visualisation des candidats
-  if (viewingCandidates && selectedOffre) {
-    return (
-      <div className="fixed inset-0 bg-white z-50 overflow-y-auto">
-        <EntrepriseStudentsOffre
-          offreId={viewingCandidates}
-          onBack={handleBackToOffres}
-        />
-      </div>
-    );
-  }
+  // if (viewingCandidates && selectedOffre) {
+  //   return (
+  //     <div className="fixed inset-0 bg-white z-50 overflow-y-auto">
+  //       <EntrepriseStudentsOffre
+  //         offreId={viewingCandidates}
+  //         onBack={handleBackToOffres}
+  //       />
+  //     </div>
+  //   );
+  // }
+
+
+  const handleViewClick = (offer: string) => {
+      
+      console.log(offer);
+      navigate('/entreprise/students-offre', {
+        state: {
+          offerId: offer
+        }
+      });
+    };
 
    const addTechnologie = () => {
     if (technologieInput.trim() && !technologiesList.includes(technologieInput.trim())) {
@@ -316,7 +329,7 @@ const EntrepriseOffres: React.FC = () => {
         
         <div className="flex flex-col sm:flex-row gap-3 w-full lg:w-auto">
           {/* Barre de recherche */}
-          <div className="relative flex-grow lg:flex-grow-0">
+          {/* <div className="relative flex-grow lg:flex-grow-0">
             <div className="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none">
               <Search className="h-5 w-5 text-gray-400" />
             </div>
@@ -328,10 +341,10 @@ const EntrepriseOffres: React.FC = () => {
               placeholder="Rechercher une offre..."
               className="pl-10 pr-4 py-2.5 w-full lg:w-72 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 transition-all"
             />
-          </div>
+          </div> */}
           
           {/* Bouton Filtres */}
-          <button
+          {/* <button
             onClick={() => setShowFilters(!showFilters)}
             className={`flex items-center justify-center space-x-2 px-4 py-2.5 rounded-lg transition-all ${
               showFilters || filters.level || filters.status !== 'active'
@@ -341,7 +354,7 @@ const EntrepriseOffres: React.FC = () => {
           >
             <Filter className="h-5 w-5" />
             <span className="hidden sm:inline">Filtres</span>
-          </button>
+          </button> */}
           
           {/* Bouton Nouvelle Offre */}
           <button
@@ -355,7 +368,7 @@ const EntrepriseOffres: React.FC = () => {
       </div>
 
       {/* Panneau de filtres */}
-      {showFilters && (
+      {/* {showFilters && (
         <div className="bg-white rounded-xl border border-gray-200 shadow-sm p-6 mb-6 animate-slideDown">
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div>
@@ -406,7 +419,7 @@ const EntrepriseOffres: React.FC = () => {
             </div>
           </div>
         </div>
-      )}
+      )} */}
 
       {/* Tableau des offres */}
       <div className="bg-white rounded-xl border border-gray-200 shadow-sm overflow-hidden mb-8">
@@ -538,7 +551,10 @@ const EntrepriseOffres: React.FC = () => {
                         <td className="px-6 py-5">
                           <div className="flex items-center space-x-1">
                             <button
-                              onClick={() => handleViewCandidates(offre)}
+                              onClick={() => {handleViewClick(offre.id)}
+                                //  handleViewCandidates(offre)
+
+                              }
                               // disabled={!(offre.candidaturesCount || 0) > 0}
                               // className={`p-2 rounded-lg transition-all duration-200 ${
                               //   // (offre.candidaturesCount || 0) > 0
@@ -547,11 +563,13 @@ const EntrepriseOffres: React.FC = () => {
                               // }`}
                               title="Voir les candidatures"
                             >
+                            
                               <Eye className="h-5 w-5" />
                             </button>
                             <button
                               onClick={() => {}
                                 //  handleEdit(offre)
+
                                 }
                               className="p-2 text-green-600 hover:bg-green-50 hover:text-green-700 rounded-lg transition-all duration-200"
                               title="Modifier"

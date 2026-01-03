@@ -32,3 +32,4 @@ const EtudiantLayout: React.FC = () => {
 };
 
 export default EtudiantLayout;
+

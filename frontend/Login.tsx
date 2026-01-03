@@ -1,4 +1,4 @@
-import React, { useState, FormEvent, useEffect } from 'react';
+import React, { useState, useEffect } from 'react';
 import { 
   Mail, 
   Lock, 
@@ -7,11 +7,8 @@ import {
   Loader2, 
   AlertCircle,
   CheckCircle,
-  Building,
-  Sparkles
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import { motion, AnimatePresence } from 'framer-motion';
 import axios from 'axios';
 
 interface FormData {
@@ -19,37 +16,24 @@ interface FormData {
   password: string;
 }
 
-// interface FormErrors {
-//   email?: string;
-//   password?: string;
-// }
+interface FormMessage {
+  type: 'success' | 'error';
+  text: string;
+}
 
-
-
-const SignInForm: React.FC = () => {
+const Login: React.FC = () => {
   const navigate = useNavigate();
-  const [formData, setFormData] = useState({ username: "", password: "" });
-  const [errors, setErrors] = useState({});
+  const [formData, setFormData] = useState<FormData>({ username: "", password: "" });
   const [showPassword, setShowPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
   const [rememberMe, setRememberMe] = useState(false);
-  const [formMessage, setFormMessage] = useState(null);
+  const [formMessage, setFormMessage] = useState<FormMessage | null>(null);
 
-  useEffect(() => {
-    const accessToken = localStorage.getItem("access_token");
-    const userType = localStorage.getItem("user_type");
-    if (accessToken && userType) {
-      if (userType === "entreprise") navigate("/entreprise/offres");
-      else if (userType === "etudiant") navigate("/etudiant/offres");
-      else if (userType === "admin") navigate("/admin/offres");
-      else navigate("/login");
-    }
-  }, [navigate]);
+
 
   const handleInputChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
-    if (errors[name]) setErrors(prev => ({ ...prev, [name]: undefined }));
   };
 
   const handleSubmit = async (e: React.FormEvent) => {
@@ -61,23 +45,42 @@ const SignInForm: React.FC = () => {
       const response = await axios.post("http://127.0.0.1:8000/api/api/token/", formData);
       const { access, refresh, user_type } = response.data;
 
+      // Stocker les tokens et informations utilisateur
       localStorage.setItem("access_token", access);
       localStorage.setItem("refresh_token", refresh);
       localStorage.setItem("user_type", user_type);
 
-      if (rememberMe) localStorage.setItem("rememberedEmail", formData.username);
-      else localStorage.removeItem("rememberedEmail");
+      if (rememberMe) {
+        localStorage.setItem("rememberedEmail", formData.username);
+      } else {
+        localStorage.removeItem("rememberedEmail");
+      }
 
       setFormMessage({ type: "success", text: "Connexion réussie ! Redirection..." });
 
+      // Rediriger selon le type d'utilisateur
       setTimeout(() => {
-        if (user_type === "entreprise") navigate("/entreprise/offres");
-        else if (user_type === "etudiant") navigate("/etudiant/offres");
-        else if (user_type === "admin") navigate("/admin/students");
-        else navigate("/login");
+        switch (user_type) {
+          case "entreprise":
+            navigate("/entreprise/offres");
+            break;
+          case "etudiant":
+            navigate("/etudiant/profil");
+            break;
+          case "admin":
+            navigate("/admin/students");
+            break;
+          default:
+            navigate("/login");
+        }
       }, 100);
+
     } catch (error) {
-      setFormMessage({ type: "error", text: "Identifiants incorrects. Veuillez réessayer." });
+      setFormMessage({ 
+        type: "error", 
+        text: "Identifiants incorrects. Veuillez réessayer." 
+      });
+      console.error("Erreur de connexion:", error);
     } finally {
       setIsLoading(false);
     }
@@ -85,39 +88,22 @@ const SignInForm: React.FC = () => {
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-blue-50 via-white to-indigo-50 flex items-center justify-center p-4">
-      <motion.div 
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.5 }}
-        className="w-full max-w-md"
-      >
+      <div className="w-full max-w-md">
         {/* Header */}
         <div className="text-center mb-8">
-          <motion.div
-            initial={{ scale: 0 }}
-            animate={{ scale: 1 }}
-            transition={{ delay: 0.2 }}
-            className="flex justify-center mb-4"
-          >
+          <div className="flex justify-center mb-4">
             <div className="relative">
               <div className="w-16 h-16 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-100">
-                <Building className="w-8 h-8 text-white" />
+                <div className="text-white font-bold text-xl">GS</div>
               </div>
-              <motion.div
-                animate={{ rotate: 360 }}
-                transition={{ duration: 20, repeat: Infinity, ease: "linear" }}
-                className="absolute -top-2 -right-2"
-              >
-                <Sparkles className="w-5 h-5 text-amber-500" />
-              </motion.div>
             </div>
-          </motion.div>
+          </div>
           
           <h1 className="text-3xl font-bold text-gray-900 mb-2">
-            Bienvenue
+            Connexion
           </h1>
           <p className="text-gray-600">
-            Connectez-vous à votre espace entreprise
+            Connectez-vous à votre espace
           </p>
         </div>
 
@@ -141,11 +127,11 @@ const SignInForm: React.FC = () => {
                     autoComplete="email"
                     value={formData.username}
                     onChange={handleInputChange}
-                    className={`block w-full pl-10 pr-3 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-1 transition-all `}
-                    placeholder="entreprise@exemple.com"
+                    className="block w-full pl-10 pr-3 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-150 ease-in-out"
+                    placeholder="email@exemple.com"
+                    required
                   />
                 </div>
-              
               </div>
 
               {/* Password Field */}
@@ -172,8 +158,9 @@ const SignInForm: React.FC = () => {
                     autoComplete="current-password"
                     value={formData.password}
                     onChange={handleInputChange}
-                    className={`block w-full pl-10 pr-12 py-3 border rounded-xl focus:outline-none focus:ring-2 focus:ring-offset-1 transition-all`}
+                    className="block w-full pl-10 pr-12 py-3 border border-gray-300 rounded-xl focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition duration-150 ease-in-out"
                     placeholder="••••••••"
+                    required
                   />
                   <button
                     type="button"
@@ -187,10 +174,9 @@ const SignInForm: React.FC = () => {
                     )}
                   </button>
                 </div>
-               
               </div>
 
-              {/* Remember Me & Submit */}
+              {/* Remember Me */}
               <div className="flex items-center justify-between">
                 <div className="flex items-center">
                   <input
@@ -199,44 +185,37 @@ const SignInForm: React.FC = () => {
                     type="checkbox"
                     checked={rememberMe}
                     onChange={(e) => setRememberMe(e.target.checked)}
-                    className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded"
+                    className="h-4 w-4 text-blue-600 focus:ring-blue-500 border-gray-300 rounded cursor-pointer"
                   />
-                  <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-700">
+                  <label htmlFor="remember-me" className="ml-2 block text-sm text-gray-700 cursor-pointer">
                     Se souvenir de moi
                   </label>
                 </div>
               </div>
 
               {/* Form Message */}
-              <AnimatePresence>
-                {formMessage && (
-                  <motion.div
-                    initial={{ opacity: 0, y: -10 }}
-                    animate={{ opacity: 1, y: 0 }}
-                    exit={{ opacity: 0, y: -10 }}
-                    className={`p-4 rounded-xl flex items-center gap-3 ${
-                      formMessage.type === 'success'
-                        ? 'bg-green-50 text-green-800 border border-green-200'
-                        : 'bg-red-50 text-red-800 border border-red-200'
-                    }`}
-                  >
-                    {formMessage.type === 'success' ? (
-                      <CheckCircle className="w-5 h-5 flex-shrink-0" />
-                    ) : (
-                      <AlertCircle className="w-5 h-5 flex-shrink-0" />
-                    )}
-                    <span className="text-sm font-medium">{formMessage.text}</span>
-                  </motion.div>
-                )}
-              </AnimatePresence>
+              {formMessage && (
+                <div
+                  className={`p-4 rounded-xl flex items-center gap-3 transition-all duration-300 ease-in-out ${
+                    formMessage.type === 'success'
+                      ? 'bg-green-50 text-green-800 border border-green-200'
+                      : 'bg-red-50 text-red-800 border border-red-200'
+                  }`}
+                >
+                  {formMessage.type === 'success' ? (
+                    <CheckCircle className="w-5 h-5 flex-shrink-0" />
+                  ) : (
+                    <AlertCircle className="w-5 h-5 flex-shrink-0" />
+                  )}
+                  <span className="text-sm font-medium">{formMessage.text}</span>
+                </div>
+              )}
 
               {/* Submit Button */}
-              <motion.button
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
+              <button
                 type="submit"
                 disabled={isLoading}
-                className="w-full flex justify-center items-center py-4 px-4 border border-transparent rounded-xl shadow-lg text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200"
+                className="w-full flex justify-center items-center py-4 px-4 border border-transparent rounded-xl shadow-lg text-sm font-medium text-white bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-blue-500 disabled:opacity-50 disabled:cursor-not-allowed transition-all duration-200 ease-in-out transform hover:scale-[1.02] active:scale-[0.98]"
               >
                 {isLoading ? (
                   <>
@@ -246,7 +225,7 @@ const SignInForm: React.FC = () => {
                 ) : (
                   'Se connecter'
                 )}
-              </motion.button>
+              </button>
             </form>
 
             {/* Divider */}
@@ -257,7 +236,7 @@ const SignInForm: React.FC = () => {
                 </div>
                 <div className="relative flex justify-center text-sm">
                   <span className="px-4 bg-white text-gray-500">
-                    Nouvelle entreprise ?
+                    Nouveau compte ?
                   </span>
                 </div>
               </div>
@@ -269,14 +248,10 @@ const SignInForm: React.FC = () => {
                 to="/signup"
                 className="inline-flex items-center text-sm font-medium text-blue-600 hover:text-blue-500 transition-colors group"
               >
-                Créer un compte entreprise
-                <motion.span
-                  className="ml-1 group-hover:translate-x-1 transition-transform"
-                  initial={false}
-                  animate={{ x: 0 }}
-                >
+                Créer un compte
+                <span className="ml-1 group-hover:translate-x-1 transition-transform inline-block">
                   →
-                </motion.span>
+                </span>
               </Link>
             </div>
           </div>
@@ -297,12 +272,7 @@ const SignInForm: React.FC = () => {
         </div>
 
         {/* Demo Credentials */}
-        <motion.div
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 0.5 }}
-          className="mt-8 bg-blue-50 border border-blue-200 rounded-xl p-4 text-center"
-        >
+        <div className="mt-8 bg-blue-50 border border-blue-200 rounded-xl p-4 text-center">
           <p className="text-sm text-blue-800 font-medium mb-2">
             🚀 Accès démo (pour test)
           </p>
@@ -314,10 +284,10 @@ const SignInForm: React.FC = () => {
               <span className="font-semibold">Mot de passe:</span> demo123
             </p>
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </div>
   );
 };
 
-export default SignInForm;
+export default Login;

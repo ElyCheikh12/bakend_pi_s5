@@ -22,23 +22,28 @@ const API_URL = import.meta.env.VITE_HOST;
 class ApiService {
   private api: AxiosInstance;
 
+ 
+
+
+
   constructor() {
-    // Initialiser l'instance Axios
-  const token = this.getTokens(); // Récupère ton token (string)
+  this.api = axios.create({
+    baseURL: API_URL,
+    headers: {
+      'Content-Type': 'multipart/form-data',
+    },
+  });
 
-this.api = axios.create({
-  baseURL: API_URL,
-  // timeout: API_TIMEOUT,
-  headers: {
-    'Content-Type': 'application/json',
-    'Authorization': `Bearer ${token}`, // <-- syntaxe correcte
-  },
-});
+  // Intercepteur pour injecter le token à chaque requête
+  this.api.interceptors.request.use((config) => {
+    const token = localStorage.getItem("access_token");
+    if (token && config.headers) {
+      config.headers['Authorization'] = `Bearer ${token}`;
+    }
+    return config;
+  });
+}
 
-
-    // Configurer les intercepteurs
-    // this.setupInterceptors();
-  }
 
   /**
    * Configuration des intercepteurs Axios

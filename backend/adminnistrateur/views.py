@@ -7,7 +7,7 @@ from rest_framework.response import Response
 from rest_framework import status
 
 from adminnistrateur.authentication import CookieJWTAuthentication
-from etudiant.serializers import EtudiantSerializerDetail
+from .serializers import EtudiantSerializerDetail
 from .models import Etudiant, Entreprise, Administrateur, OffreEtudiant, OffreStage, Stage, ConventionStage, AttestationStage
 from .serializers import (
     EntrepriseSerializerDetail, EtudiantDataSerializer, EtudiantSerializer, EntrepriseSerializer, AdministrateurSerializer, MyTokenObtainPairSerializer, OffreStageEtudiantSerialize, OffreStageEtudiantSerializer,
@@ -290,7 +290,7 @@ def etudiants_list(request):
         result_page = paginator.paginate_queryset(queryset, request)
 
         # Sérialisation
-        serializer = EtudiantSerializerDetail(result_page, many=True, context={'request': request})
+        serializer = EtudiantDataSerializer(result_page, many=True, context={'request': request})
 
         return paginator.get_paginated_response(serializer.data)
 
@@ -935,7 +935,10 @@ def assign_students_to_offer(request, pk):
     """
     Assigner des étudiants à une offre pour que l'entreprise puisse voir leur CV.
     """
-    student_ids = request.data.get('student_ids', [])
+    print(request.data)
+    student_ids = request.data.get('student_ids', []) or request.data.get('student_ids[]', [])
+
+    print(student_ids)
 
     if not student_ids:
         return Response({"error": "Aucun étudiant sélectionné"}, status=status.HTTP_400_BAD_REQUEST)

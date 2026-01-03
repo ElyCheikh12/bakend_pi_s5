@@ -42,6 +42,7 @@ class CustomUser(AbstractUser):
 class Etudiant(models.Model):
     nom = models.CharField(max_length=100)
     prenom = models.CharField(max_length=100)
+    photo= models.ImageField(upload_to='photos_etudiants/', null=True, blank=True)
     email = models.EmailField(unique=True , max_length=100)
     matricule=models.CharField(unique=True , max_length=100)
     niveau = models.CharField(max_length=10, choices=[('L1','L1'),('L2','L2'),('L3','L3')])
@@ -50,7 +51,7 @@ class Etudiant(models.Model):
     user = models.OneToOneField(CustomUser, on_delete=models.CASCADE, related_name='etudiant')
     description_generale = models.TextField(
         blank=True,
-        help_text="Description générale du profil et de l'expérience"
+        null=True
     )
 
 

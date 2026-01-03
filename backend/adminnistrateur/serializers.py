@@ -97,7 +97,7 @@ class OffreStageSerializerDetail(serializers.ModelSerializer):
     entreprise=serializers.CharField(source='entreprise.raisonSociale')
     class Meta:
         model = OffreStage
-        fields = ['id','sujet_Stage' , 'domaine','duree','status','technologie','niveauDemande','entreprise']
+        fields = ['id','sujet_Stage'  , 'remunerer', 'domaine','duree','status','technologie','niveauDemande','entreprise']
         
 class OffreStageEtudiantSerialize(serializers.ModelSerializer):
     etudiant = serializers.PrimaryKeyRelatedField(queryset=Etudiant.objects.all())

@@ -44,7 +44,7 @@ class OffreStageEtudiantSerializer(serializers.ModelSerializer):
     nom = serializers.SerializerMethodField()
     cv=serializers.SerializerMethodField()
     email=serializers.CharField(source='etudiant.etudiant.email')
-    idEtd=serializers.CharField(source='etudiant.id')
+    idEtd=serializers.CharField(source='etudiant.etudiant.id')
     class Meta:
         model = OffreEtudiant
         fields = ['id', 'nom', 'email' ,'cv', 'idEtd']

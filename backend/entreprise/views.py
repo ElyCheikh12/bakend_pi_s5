@@ -55,7 +55,7 @@ def offres_list(request):
     # ================== GET ==================
     if request.method == 'GET':
         print(entreprise.id)
-        offres = OffreStage.objects.filter(entreprise=entreprise)
+        offres = OffreStage.objects.filter(entreprise=entreprise).order_by('-id')
         print(offres)
         serializer = OffreStageSerializer(
                 offres,

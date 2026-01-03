@@ -8,7 +8,7 @@ from rest_framework.decorators import api_view, authentication_classes, permissi
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework.permissions import IsAuthenticated
 
-from adminnistrateur.models import Etudiant, EtudiantExperience, OffreEtudiant, OffreStage, Stage
+from adminnistrateur.models import Etudiant, EtudiantData, EtudiantExperience, OffreEtudiant, OffreStage, Stage
 from etudiant.serializers import AttestationSerializer, ConventionStageSerializer, EtudiantSerializer, EtudiantSerializerDetail, EtudiantSerializerPartage, OffreEtudiantSerializer, OffreStageserializer, StageSerializer
 
 
@@ -89,6 +89,7 @@ def profil(request):
 
     try:
         etudiant = Etudiant.objects.get(user=request.user)
+        
         print(request.data)
     except Etudiant.DoesNotExist:
         return Response(
@@ -97,6 +98,12 @@ def profil(request):
         )
 
     if request.method == 'GET':
+        etudiant_data = (
+        EtudiantData.objects
+        .filter(etudiant=etudiant)
+        .order_by('-annee', '-id')  # si plusieurs pour la même année, on prend le dernier créé
+        .first()
+    )
         serializer = EtudiantSerializerDetail(etudiant)
         return Response(serializer.data, status=status.HTTP_200_OK)
     
@@ -303,3 +310,50 @@ def bulk_create_experiences(request):
             status=status.HTTP_201_CREATED
         )
 
+
+
+@api_view(['POST'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
+def addStudentToStage(request):
+    try:
+        # 1. Étudiant connecté
+        etudiant = Etudiant.objects.get(user=request.user)
+
+        # 2. Dernier EtudiantData (année courante)
+        etd_data = (
+            EtudiantData.objects
+            .filter(etudiant=etudiant)
+            .order_by('-annee', '-id')
+            .first()
+        )
+
+        if not etd_data:
+            return Response(
+                {"error": "Aucune donnée académique trouvée pour cet étudiant"},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        # 3. Vérifier s’il a déjà un stage
+        if Stage.objects.filter(etudiant=etd_data).exists():
+            return Response(
+                {"error": "Un stage existe déjà pour cette année"},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        # 4. Création du stage
+        Stage.objects.create(
+            etudiant=etd_data,
+            entreprise_nom=request.data.get('entreprise')
+        )
+
+        return Response(
+            {"message": "Stage déclaré avec succès. L'administration sera informée."},
+            status=status.HTTP_201_CREATED
+        )
+
+    except Etudiant.DoesNotExist:
+        return Response(
+            {"error": "Profil étudiant introuvable"},
+            status=status.HTTP_404_NOT_FOUND
+        )
