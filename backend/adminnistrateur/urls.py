@@ -8,6 +8,7 @@ urlpatterns = [
 
     
     path('api/token/', views.MyTokenObtainPairView.as_view(), name='token_obtain_pair'),
+    path('user_profil/' , views.user_profile),
     path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('create_user/', views.create_user),
     path('envoyeMessage/attestation/<int:pk>/' , views.sendMessgeAttestion),
@@ -56,5 +57,7 @@ urlpatterns = [
     path('offers/<int:pk>/assign_students/', views.assign_students_to_offer),
     path('stage/<int:pk>/assign_students/' , views.assign_students_to_stages),
     path('assign_students_to_stage_with_company/' , views.assign_students_to_stage_with_company),
+
+    path('sendEmailToEntreprise/' , views.sendEmailToEntreprise)
 
 ]

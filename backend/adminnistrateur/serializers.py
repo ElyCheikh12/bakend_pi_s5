@@ -97,7 +97,7 @@ class OffreStageSerializerDetail(serializers.ModelSerializer):
     entreprise=serializers.CharField(source='entreprise.raisonSociale')
     class Meta:
         model = OffreStage
-        fields = ['id','sujet_Stage'  , 'remunerer', 'domaine','duree','status','technologie','niveauDemande','entreprise']
+        fields = ['id','sujet_Stage' , 'remunerer', 'domaine','duree','status','technologie','niveauDemande','entreprise']
         
 class OffreStageEtudiantSerialize(serializers.ModelSerializer):
     etudiant = serializers.PrimaryKeyRelatedField(queryset=Etudiant.objects.all())
@@ -172,9 +172,10 @@ class AttestationStageSerializer(serializers.ModelSerializer):
 class EtudiantDataSerializer(serializers.ModelSerializer):
     matricule=serializers.CharField(source='etudiant.matricule')
     has_stage=serializers.SerializerMethodField()
+    share_token=serializers.CharField(source='etudiant.share_token')
     class Meta:
         model = EtudiantData
-        fields = ['id', 'matricule' , 'idProgramme' , 'niveau' , 'has_stage']
+        fields = ['id', 'matricule' , 'idProgramme', 'share_token' , 'niveau' , 'has_stage']
 
     def get_has_stage(self, obj):
         # Vérifie si un stage existe pour cet étudiant

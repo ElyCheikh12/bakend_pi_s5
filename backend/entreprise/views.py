@@ -1,3 +1,4 @@
+import logging
 from django.shortcuts import render
 from rest_framework.response import Response
 from rest_framework import status
@@ -6,28 +7,10 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework.permissions import IsAuthenticated
 
 from adminnistrateur.models import Entreprise, OffreEtudiant, OffreStage, Stage
+from adminnistrateur.utils import StandardResultsSetPagination
 from entreprise.serializers import EntrpriseSerializer, OffreStageEtudiantSerializer, OffreStageSerializer, StagaireSerializer
-from rest_framework.pagination import PageNumberPagination
 
-
-class StandardResultsSetPagination(PageNumberPagination):
-    page_size = 10  # Nombre d'éléments par page
-    page_size_query_param = 'page_size'
-    max_page_size = 100
-
-
-    def get_paginated_response(self, data):
-            return Response({
-                'results': data,
-                'pagination': {
-                    'count': self.page.paginator.count,
-                    'total_pages': self.page.paginator.num_pages,
-                    'current_page': self.page.number,
-                    'page_size': self.page_size,
-                    'next': self.get_next_link(),
-                    'previous': self.get_previous_link(),
-                }
-            })
+logger = logging.getLogger(__name__)
 
 @api_view(['GET', 'POST'])
 @authentication_classes([JWTAuthentication])
@@ -66,7 +49,8 @@ def offres_list(request):
 
     # ================== POST ==================
     elif request.method == 'POST':
-        data=request.data
+        data = request.data.copy()
+        # data=request.data
         data['entreprise']=user.entreprise.id
         print(data)
         serializer = OffreStageSerializer(data=data)

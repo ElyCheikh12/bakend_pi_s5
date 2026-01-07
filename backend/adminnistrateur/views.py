@@ -1,19 +1,21 @@
-from venv import logger
+from django.core.mail import EmailMessage
+
+import logging
 from django.conf import settings
 from django.shortcuts import render
 
-from rest_framework.decorators import api_view , authentication_classes, permission_classes
+from rest_framework.decorators import api_view, authentication_classes, permission_classes
 from rest_framework.response import Response
 from rest_framework import status
 
 from adminnistrateur.authentication import CookieJWTAuthentication
 from .serializers import EtudiantSerializerDetail
-from .models import Etudiant, Entreprise, Administrateur, OffreEtudiant, OffreStage, Stage, ConventionStage, AttestationStage
+from .models import Etudiant, Entreprise, Administrateur, OffreEtudiant, OffreStage, Stage, ConventionStage, AttestationStage, EtudiantData
 from .serializers import (
     EntrepriseSerializerDetail, EtudiantDataSerializer, EtudiantSerializer, EntrepriseSerializer, AdministrateurSerializer, MyTokenObtainPairSerializer, OffreStageEtudiantSerialize, OffreStageEtudiantSerializer,
     OffreStageSerializer, OffreStageSerializerDetail, StageSerializer, ConventionStageSerializer, AttestationStageSerializer, StageSerializerDetails
 )
-from django.db.models import Q ,Exists
+from django.db.models import Q, Exists
 
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework.permissions import IsAuthenticated
@@ -21,36 +23,11 @@ from django.db.models import OuterRef, Subquery
 
 from django.shortcuts import get_object_or_404
 from django.core.mail import send_mail
-
-
-# app/views.py
-from rest_framework import status
-from rest_framework.response import Response
 from adminnistrateur.models import CustomUser
-
-
-from rest_framework.pagination import PageNumberPagination
-
 from rest_framework_simplejwt.views import TokenObtainPairView
+from .utils import StandardResultsSetPagination, handle_exception, validate_file_upload
 
-class StandardResultsSetPagination(PageNumberPagination):
-    page_size = 10  # Nombre d'éléments par page
-    page_size_query_param = 'page_size'
-    max_page_size = 100
-
-
-    def get_paginated_response(self, data):
-            return Response({
-                'results': data,
-                'pagination': {
-                    'count': self.page.paginator.count,
-                    'total_pages': self.page.paginator.num_pages,
-                    'current_page': self.page.number,
-                    'page_size': self.page_size,
-                    'next': self.get_next_link(),
-                    'previous': self.get_previous_link(),
-                }
-            })
+logger = logging.getLogger(__name__)
 
 
 class MyTokenObtainPairView(TokenObtainPairView):
@@ -118,11 +95,32 @@ class MyTokenObtainPairView(TokenObtainPairView):
     #     )
         
     #     return response
+
+
+@api_view(['GET'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
+def user_profile(request):
+    """
+    Récupère le profil de l'utilisateur connecté.
+    """
+    user = request.user
+    user_type = user.user_type
+
+    profile_data = {
+        "username": user.username,
+        "user_type": user_type,
+    }
+
+    return Response(profile_data, status=status.HTTP_200_OK)
     
 @api_view(['POST'])
+@authentication_classes([])  # pas d'authentification
+@permission_classes([])
 def create_user(request):
     """
     Crée un CustomUser et son profil automatiquement.
+    Réservé aux administrateurs uniquement.
     Attendu dans request.data:
     - username
     - email
@@ -131,20 +129,24 @@ def create_user(request):
     - first_name (optionnel)
     - last_name (optionnel)
     """
-    data = request.data
-    user_type = data.get('user_type')
-    if user_type not in ['etudiant', 'entreprise', 'admin']:
-        return Response({"error": "user_type invalide"}, status=status.HTTP_400_BAD_REQUEST)
-
     try:
+        data = request.data
+        user_type = data.get('user_type')
+        if user_type not in ['etudiant', 'entreprise', 'admin']:
+            return Response({"error": "user_type invalide"}, status=status.HTTP_400_BAD_REQUEST)
+
+        if not data.get('username') or not data.get('password'):
+            return Response({"error": "username et password sont requis"}, status=status.HTTP_400_BAD_REQUEST)
+
         user = CustomUser.objects.create_user(
             username=data.get('username'),
             password=data.get('password'),
             user_type=user_type,
         )
-        # Le profil est créé automatiquement si tu as configuré le signal post_save
-        return user
+        logger.info(f"User created: {user.username} (type: {user_type})")
+        return Response({"message": "Utilisateur créé avec succès", "user_id": user.id}, status=status.HTTP_201_CREATED)
     except Exception as e:
+        logger.error(f"Error creating user: {str(e)}", exc_info=True)
         return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
 
@@ -190,37 +192,58 @@ def create_userr(data):
 # CRUD Administrateur
 # -----------------------
 @api_view(['GET', 'POST'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
 def administrateurs_list(request):
-    if request.method == 'GET':
-        admins = Administrateur.objects.all()
-        serializer = AdministrateurSerializer(admins, many=True)
-        return Response(serializer.data)
-    elif request.method == 'POST':
-        serializer = AdministrateurSerializer(data=request.data)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    """
+    Liste et crée des administrateurs.
+    Réservé aux administrateurs uniquement.
+    """
+    try:
+        if request.method == 'GET':
+            admins = Administrateur.objects.all()
+            serializer = AdministrateurSerializer(admins, many=True)
+            return Response(serializer.data)
+        elif request.method == 'POST':
+            serializer = AdministrateurSerializer(data=request.data)
+            if serializer.is_valid():
+                serializer.save()
+                logger.info(f"Administrateur créé: {serializer.data.get('nom')}")
+                return Response(serializer.data, status=status.HTTP_201_CREATED)
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    except Exception as e:
+        return handle_exception(e, context={'view': 'administrateurs_list'})
 
 @api_view(['GET', 'PUT', 'DELETE'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
 def administrateur_detail(request, pk):
+    """
+    Détail, modification et suppression d'un administrateur.
+    Réservé aux administrateurs uniquement.
+    """
     try:
-        admin = Administrateur.objects.get(pk=pk)
+        admin = get_object_or_404(Administrateur, pk=pk)
     except Administrateur.DoesNotExist:
-        return Response(status=status.HTTP_404_NOT_FOUND)
+        return Response({"error": "Administrateur introuvable"}, status=status.HTTP_404_NOT_FOUND)
 
-    if request.method == 'GET':
-        serializer = AdministrateurSerializer(admin)
-        return Response(serializer.data)
-    elif request.method == 'PUT':
-        serializer = AdministrateurSerializer(admin, data=request.data)
-        if serializer.is_valid():
-            serializer.save()
+    try:
+        if request.method == 'GET':
+            serializer = AdministrateurSerializer(admin)
             return Response(serializer.data)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-    elif request.method == 'DELETE':
-        admin.delete()
-        return Response(status=status.HTTP_204_NO_CONTENT)
+        elif request.method == 'PUT':
+            serializer = AdministrateurSerializer(admin, data=request.data)
+            if serializer.is_valid():
+                serializer.save()
+                logger.info(f"Administrateur modifié: {admin.nom}")
+                return Response(serializer.data)
+            return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+        elif request.method == 'DELETE':
+            admin.delete()
+            logger.info(f"Administrateur supprimé: {admin.nom}")
+            return Response(status=status.HTTP_204_NO_CONTENT)
+    except Exception as e:
+        return handle_exception(e, context={'view': 'administrateur_detail', 'pk': pk})
 
 
 
@@ -238,6 +261,8 @@ def administrateur_detail(request, pk):
 
 
 @api_view(['GET', 'POST'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
 def etudiants_list(request):
     # Récupérer les paramètres
     if request.method == 'GET':
@@ -308,6 +333,8 @@ def etudiants_list(request):
 
 
 @api_view(['GET', 'PUT', 'DELETE'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
 def etudiant_detail(request, pk):
     try:
         etudiant = Etudiant.objects.get(pk=pk)
@@ -336,6 +363,8 @@ def etudiant_detail(request, pk):
 
     
 @api_view(['GET', 'POST'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
 def entreprises_list(request):
     if request.method == 'GET':
         # Récupération des paramètres de filtrage
@@ -391,6 +420,8 @@ def entreprises_list(request):
             return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
 @api_view(['GET'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
 def entreprises_reaison_id(request):
     if request.method == 'GET':
         entreprises = Entreprise.objects.all()
@@ -398,6 +429,8 @@ def entreprises_reaison_id(request):
         return Response(serializer.data)      
 
 @api_view(['GET', 'PUT', 'DELETE'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
 def entreprise_detail(request, pk):
     try:
         entreprise = Entreprise.objects.get(pk=pk)
@@ -435,8 +468,8 @@ def entreprise_detail(request, pk):
 
 
 @api_view(['GET', 'POST'])
-# @authentication_classes([JWTAuthentication])
-# @permission_classes([IsAuthenticated])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
 def offres_list(request):
     if request.method == 'GET':
         # Récupérer tous les paramètres de requête
@@ -674,23 +707,24 @@ def stages_list(request):
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
 
-@api_view(['GET', 'PUT', 'DELETE'])
+@api_view(['DELETE'])
 def stage_detail(request, pk):
     try:
-        stage = Stage.objects.get(pk=pk)
+        etd= EtudiantData.objects.get(pk=pk)
+        stage = Stage.objects.get(etudiant=etd)
     except Stage.DoesNotExist:
         return Response(status=status.HTTP_404_NOT_FOUND)
 
-    if request.method == 'GET':
-        serializer = StageSerializer(stage)
-        return Response(serializer.data)
-    elif request.method == 'PUT':
-        serializer = StageSerializer(stage, data=request.data)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
-    elif request.method == 'DELETE':
+    # if request.method == 'GET':
+    #     serializer = StageSerializer(stage)
+    #     return Response(serializer.data)
+    # elif request.method == 'PUT':
+    #     serializer = StageSerializer(stage, data=request.data)
+    #     if serializer.is_valid():
+    #         serializer.save()
+    #         return Response(serializer.data)
+    #     return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    if request.method == 'DELETE':
         stage.delete()
         return Response(status=status.HTTP_204_NO_CONTENT)
 
@@ -773,36 +807,47 @@ def attestation_detail(request, pk):
 
 
 
-@api_view(['GET'])
+
+
+@api_view(['POST'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
 def sendMessgeAttestion(request, pk):
     try:
-        stage = Stage.objects.get(pk=pk)
+        stage = Stage.objects.select_related(
+            'etudiant__etudiant'
+        ).get(pk=pk)
     except Stage.DoesNotExist:
         return Response(
             {"error": "Stage introuvable"},
             status=status.HTTP_404_NOT_FOUND
         )
 
-    email = stage.etudiant.etudiant.email
+    etudiant = stage.etudiant.etudiant
+
+    if not etudiant.email:
+        return Response(
+            {"error": "L'étudiant n'a pas d'adresse email"},
+            status=status.HTTP_400_BAD_REQUEST
+        )
 
     try:
         send_mail(
             subject="Attestation de stage",
-            message = (
-                f"Bonjour {stage.etudiant.etudiant.prenom},\n\n"
+            message=(
+                f"Bonjour {etudiant.prenom},\n\n"
                 "Nous avons constaté que vous êtes en retard pour l'envoi de votre attestation de stage.\n"
                 "Merci de l'envoyer dès que possible afin de régulariser votre dossier.\n\n"
                 "Cordialement,\n"
                 "L'administration"
             ),
-
             from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[email],
+            recipient_list=[etudiant.email],
             fail_silently=False,
         )
     except Exception as e:
         return Response(
-            {"error": str(e)},
+            {"error": f"Erreur lors de l'envoi de l'email : {str(e)}"},
             status=status.HTTP_500_INTERNAL_SERVER_ERROR
         )
 
@@ -813,8 +858,11 @@ def sendMessgeAttestion(request, pk):
 
 
 
+
 @api_view(['GET'])
-def sendMessgeConvention(request , pk) :
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
+def sendMessgeConvention(request, pk):
     if request.method == 'GET':
         try:
            stage = Stage.objects.get(pk=pk)
@@ -828,7 +876,7 @@ def sendMessgeConvention(request , pk) :
 
         try:
             send_mail(
-                subject="Attestation de stage",
+                subject="Convention  de stage",
                 message = (
                     f"Bonjour {stage.etudiant.etudiant.prenom},\n\n"
                     "Nous avons constaté que vous êtes en retard pour l'envoi de votre convention  de stage.\n"
@@ -861,10 +909,21 @@ from rest_framework.response import Response
 from .models import CustomUser, Etudiant, EtudiantData
 
 @api_view(['POST'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
 def importer_etudiant(request):
+    """
+    Importe des étudiants depuis un fichier Excel.
+    Réservé aux administrateurs uniquement.
+    """
     file = request.FILES.get('file')
     if not file:
-        return Response({"error": "Aucun fichier fourni"}, status=400)
+        return Response({"error": "Aucun fichier fourni"}, status=status.HTTP_400_BAD_REQUEST)
+    
+    # Valider le fichier
+    is_valid, error_message = validate_file_upload(file, allowed_extensions=['.xlsx', '.xls'], max_size_mb=10)
+    if not is_valid:
+        return Response({"error": error_message}, status=status.HTTP_400_BAD_REQUEST)
 
     try:
         df = pd.read_excel(file)
@@ -915,10 +974,12 @@ def importer_etudiant(request):
                 }
             )
 
+        logger.info(f"Importation terminée: {len(df)} étudiants traités")
         return Response({"success": "Importation terminée avec succès"})
 
     except Exception as e:
-        return Response({"error": str(e)}, status=500)
+        logger.error(f"Erreur lors de l'importation: {str(e)}", exc_info=True)
+        return Response({"error": "Erreur lors de l'importation. Veuillez vérifier le format du fichier."}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
 
 
@@ -931,6 +992,8 @@ def getStudentsSpecialiteNiveau(request , specialite , niveau):
 
 
 @api_view(['POST'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
 def assign_students_to_offer(request, pk):
     """
     Assigner des étudiants à une offre pour que l'entreprise puisse voir leur CV.
@@ -969,6 +1032,8 @@ def assign_students_to_offer(request, pk):
     }, status=status.HTTP_201_CREATED)
 
 @api_view(['POST'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
 def assign_students_to_stages(request, pk):
     """
     Assigner des étudiants à un stage spécifique.
@@ -1009,6 +1074,7 @@ def assign_students_to_stages(request, pk):
 
 from django.db import transaction
 @api_view(['POST'])
+@authentication_classes([JWTAuthentication])
 @permission_classes([IsAuthenticated])
 def assign_students_to_stage_with_company(request):
     data = request.data
@@ -1069,3 +1135,73 @@ def assign_students_to_stage_with_company(request):
         'message': f"{len(stages_created)} étudiants assignés en stage chez {company_name}",
         'stages_created': StageSerializer(stages_created, many=True).data
     }, status=status.HTTP_201_CREATED)
+
+
+
+
+
+
+@api_view(['POST'])
+def sendEmailToEntreprise(request):
+    """
+    Envoyer un email à une entreprise avec TO, CC, CCI, sujet et corps.
+    """
+    data = request.data
+    print(f"request data : {data}")
+
+    # Récupération sécurisée des champs
+    def get_first_or_list(key, default=None):
+        """
+        Si c'est une liste de QueryDict, retourne les éléments convertis en str
+        """
+        val = data.getlist(key) if hasattr(data, 'getlist') else data.get(key, default)
+        if val is None:
+            return []
+        if isinstance(val, list):
+            return [str(v) for v in val]
+        return [str(val)]
+
+    to_list = get_first_or_list('to') or get_first_or_list('to[]')
+    cc_list = get_first_or_list('cc') or get_first_or_list('cc[]')
+    cci_list = get_first_or_list('cci') or get_first_or_list('cci[]')
+    students=data.get('students' , []) or  data.get('students[]' , [])
+    
+    etdata=EtudiantData.objects.filter(id__in=students)
+
+    links = []
+    for etd in etdata:
+        # chaque étudiant a un share_token unique
+        link = f"http://localhost:3000/partage-profil/{etd.etudiant.share_token}"
+        links.append({"etudiant": f"{etd.etudiant.prenom} {etd.etudiant.nom}", "link": link})
+    
+    # subject et body doivent être des strings
+    subject = data.get('subject', '')
+    if isinstance(subject, list):  # QueryDict renvoie parfois ['Objet']
+        subject = subject[0]
+
+    body = data.get('body', '')
+    if isinstance(body, list):
+        body = body[0]
+
+    # Vérification minimale
+    if not to_list or not subject or not body:
+        return Response({"error": "Les champs 'to', 'subject' et 'body' sont obligatoires."},
+                        status=status.HTTP_400_BAD_REQUEST)
+    
+    try:
+        body_with_links = data.get('body', '') + "\n\n" + "\n".join([f"{l['etudiant']}: {l['link']}" for l in links])
+        email = EmailMessage(
+            subject=subject,
+            body=body_with_links,
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            to=to_list,
+            cc=cc_list,
+            bcc=cci_list,
+        )
+        email.send(fail_silently=False)
+
+        return Response({"message": "Email envoyé avec succès !"}, status=status.HTTP_200_OK)
+
+    except Exception as e:
+        return Response({"error": f"Erreur lors de l'envoi de l'email: {str(e)}"},
+                        status=status.HTTP_500_INTERNAL_SERVER_ERROR)

@@ -9,29 +9,8 @@ from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework.permissions import IsAuthenticated
 
 from adminnistrateur.models import Etudiant, EtudiantData, EtudiantExperience, OffreEtudiant, OffreStage, Stage
+from adminnistrateur.utils import StandardResultsSetPagination
 from etudiant.serializers import AttestationSerializer, ConventionStageSerializer, EtudiantSerializer, EtudiantSerializerDetail, EtudiantSerializerPartage, OffreEtudiantSerializer, OffreStageserializer, StageSerializer
-
-
-from rest_framework.pagination import PageNumberPagination
-
-class StandardResultsSetPagination(PageNumberPagination):
-    page_size = 10  # Nombre d'éléments par page
-    page_size_query_param = 'page_size'
-    max_page_size = 100
-
-
-    def get_paginated_response(self, data):
-            return Response({
-                'results': data,
-                'pagination': {
-                    'count': self.page.paginator.count,
-                    'total_pages': self.page.paginator.num_pages,
-                    'current_page': self.page.number,
-                    'page_size': self.page_size,
-                    'next': self.get_next_link(),
-                    'previous': self.get_previous_link(),
-                }
-            })
     
 
 @api_view(['PUT' , 'GET'])
@@ -125,9 +104,9 @@ def profil(request):
 
 
 @api_view(['GET'])
-def profilPartage(request , pk):
+def profilPartage(request , etd):
     try:
-        etudiant = Etudiant.objects.get(pk=pk)
+        etudiant = Etudiant.objects.get(share_token=etd)
         print(request.data)
     except Etudiant.DoesNotExist:
         return Response(
@@ -142,9 +121,14 @@ def profilPartage(request , pk):
 
 
 
-@api_view(['POST'])  # Accepte GET et POST
+@api_view(['POST'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
 def uploadFileAttestationConvention(request):
-    
+    """
+    Upload d'attestation ou convention de stage.
+    L'étudiant ne peut uploader que pour ses propres stages.
+    """
     if request.method == 'POST':
         try:
             stage_id = request.data.get('stageId')
@@ -156,12 +140,31 @@ def uploadFileAttestationConvention(request):
                     'error': 'Données manquantes: stageId, documentType et file sont requis'
                 }, status=status.HTTP_400_BAD_REQUEST)
             
-            allowed_extensions = ['.pdf', '.doc', '.docx']
-            file_name = file.name.lower()
-            if not any(file_name.endswith(ext) for ext in allowed_extensions):
+            # Valider le fichier
+            is_valid, error_message = validate_file_upload(
+                file, 
+                allowed_extensions=['.pdf', '.doc', '.docx'], 
+                max_size_mb=10
+            )
+            if not is_valid:
                 return Response({
-                    'error': f'Type de fichier non autorisé. Types acceptés: {", ".join(allowed_extensions)}'
+                    'error': error_message
                 }, status=status.HTTP_400_BAD_REQUEST)
+            
+            # Vérifier que le stage appartient à l'étudiant connecté
+            try:
+                etudiant = Etudiant.objects.get(user=request.user)
+                stage = get_object_or_404(Stage, id=stage_id)
+                
+                # Vérifier que le stage appartient à cet étudiant
+                if stage.etudiant.etudiant != etudiant:
+                    return Response({
+                        'error': 'Vous n\'avez pas l\'autorisation d\'uploader pour ce stage'
+                    }, status=status.HTTP_403_FORBIDDEN)
+            except Etudiant.DoesNotExist:
+                return Response({
+                    'error': 'Profil étudiant introuvable'
+                }, status=status.HTTP_404_NOT_FOUND)
             
             stage = get_object_or_404(Stage, id=stage_id)
 

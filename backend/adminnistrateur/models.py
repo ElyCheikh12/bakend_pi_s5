@@ -2,6 +2,7 @@ from django.db import models
 
 from django.db import models
 
+import uuid
 
 from django.contrib.auth.models import AbstractUser
 from django.db import models
@@ -53,6 +54,8 @@ class Etudiant(models.Model):
         blank=True,
         null=True
     )
+    share_token = models.UUIDField(default=uuid.uuid4, unique=True, editable=False)  # <- ajouté
+
 
 
 class EtudiantExperience(models.Model):

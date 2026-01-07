@@ -75,6 +75,7 @@ class EtudiantSerializerDetail(serializers.ModelSerializer):
     photo = serializers.SerializerMethodField()
     has_stage = serializers.SerializerMethodField()
     idEtdData = serializers.SerializerMethodField()
+    cv= serializers.SerializerMethodField()
 
     class Meta:
         model = Etudiant
@@ -102,6 +103,14 @@ class EtudiantSerializerDetail(serializers.ModelSerializer):
                 return request.build_absolute_uri(obj.photo.url)
             # Si pas de request dans le contexte, retourne l'URL relative
             return f"http://localhost:8000{obj.photo.url}"
+    def get_cv(self, obj):
+        if obj.cv:  # Vérifie si le champ photo existe
+            request = self.context.get('request')  # Récupère la requête HTTP du serializer
+            if request:
+                # Retourne l'URL complète (ex: http://localhost:8000/media/photos_etudiants/photo.jpg)
+                return request.build_absolute_uri(obj.photo.url)
+            # Si pas de request dans le contexte, retourne l'URL relative
+            return f"http://localhost:8000{obj.cv.url}"
        
     def get_experiences(self, obj):
         experiences = EtudiantExperience.objects.filter(etudiant=obj)

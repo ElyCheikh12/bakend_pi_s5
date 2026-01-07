@@ -9,7 +9,7 @@ import {
   CheckCircle,
 } from 'lucide-react';
 import { Link, useNavigate } from 'react-router-dom';
-import axios from 'axios';
+import apiService from './services/api';
 
 interface FormData {
   username: string;
@@ -42,13 +42,8 @@ const Login: React.FC = () => {
     setFormMessage(null);
 
     try {
-      const response = await axios.post("http://127.0.0.1:8000/api/api/token/", formData);
-      const { access, refresh, user_type } = response.data;
-
-      // Stocker les tokens et informations utilisateur
-      localStorage.setItem("access_token", access);
-      localStorage.setItem("refresh_token", refresh);
-      localStorage.setItem("user_type", user_type);
+      const response = await apiService.login(formData);
+      const { user_type } = response;
 
       if (rememberMe) {
         localStorage.setItem("rememberedEmail", formData.username);
@@ -91,13 +86,7 @@ const Login: React.FC = () => {
       <div className="w-full max-w-md">
         {/* Header */}
         <div className="text-center mb-8">
-          <div className="flex justify-center mb-4">
-            <div className="relative">
-              <div className="w-16 h-16 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl flex items-center justify-center shadow-lg shadow-blue-100">
-                <div className="text-white font-bold text-xl">GS</div>
-              </div>
-            </div>
-          </div>
+         
           
           <h1 className="text-3xl font-bold text-gray-900 mb-2">
             Connexion
@@ -271,20 +260,7 @@ const Login: React.FC = () => {
           </div>
         </div>
 
-        {/* Demo Credentials */}
-        <div className="mt-8 bg-blue-50 border border-blue-200 rounded-xl p-4 text-center">
-          <p className="text-sm text-blue-800 font-medium mb-2">
-            🚀 Accès démo (pour test)
-          </p>
-          <div className="text-xs text-blue-600 space-y-1">
-            <p>
-              <span className="font-semibold">Email:</span> entreprise@demo.com
-            </p>
-            <p>
-              <span className="font-semibold">Mot de passe:</span> demo123
-            </p>
-          </div>
-        </div>
+        
       </div>
     </div>
   );
