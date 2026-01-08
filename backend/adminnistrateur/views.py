@@ -711,6 +711,7 @@ def stages_list(request):
 def stage_detail(request, pk):
     try:
         etd= EtudiantData.objects.get(pk=pk)
+        print(etd)
         stage = Stage.objects.get(etudiant=etd)
     except Stage.DoesNotExist:
         return Response(status=status.HTTP_404_NOT_FOUND)

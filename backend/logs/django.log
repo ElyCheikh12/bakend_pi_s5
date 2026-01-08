@@ -3203,3 +3203,442 @@ django.core.exceptions.ImproperlyConfigured: Field name `email` is not valid for
 ERROR 2026-01-07 00:14:50,706 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 500 160562
 INFO 2026-01-07 00:15:05,437 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
 INFO 2026-01-07 00:15:07,967 autoreload Watching for file changes with StatReloader
+INFO 2026-01-07 00:15:11,837 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-07 00:15:11,850 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-07 00:15:12,053 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 32
+INFO 2026-01-07 00:15:12,054 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 265
+INFO 2026-01-07 00:15:12,066 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 32
+INFO 2026-01-07 00:15:12,077 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 265
+INFO 2026-01-07 00:15:13,930 basehttp "OPTIONS /api/stages/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-07 00:15:13,932 basehttp "OPTIONS /api/stages/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-07 00:15:13,977 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2514
+INFO 2026-01-07 00:15:14,008 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2514
+INFO 2026-01-07 22:38:37,783 autoreload Watching for file changes with StatReloader
+INFO 2026-01-07 22:40:43,140 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\backend\settings.py changed, reloading.
+INFO 2026-01-07 22:42:36,936 autoreload Watching for file changes with StatReloader
+ERROR 2026-01-07 22:42:41,493 exception Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: '127.0.0.1:8000'. You may need to add '127.0.0.1' to ALLOWED_HOSTS.
+WARNING 2026-01-07 22:42:42,006 log Bad Request: /api/api/token/
+WARNING 2026-01-07 22:42:42,010 basehttp "POST /api/api/token/ HTTP/1.1" 400 78899
+INFO 2026-01-07 22:43:08,404 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\backend\settings.py changed, reloading.
+INFO 2026-01-07 22:43:09,806 autoreload Watching for file changes with StatReloader
+INFO 2026-01-07 22:43:22,959 basehttp "POST /api/api/token/ HTTP/1.1" 200 557
+INFO 2026-01-07 22:43:22,967 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-07 22:43:22,994 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-07 22:43:25,701 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-07 22:43:25,707 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-07 22:43:25,889 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-07 22:43:25,949 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-07 22:43:27,357 basehttp "OPTIONS /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 0
+INFO 2026-01-07 22:43:27,357 basehttp "OPTIONS /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 0
+INFO 2026-01-07 22:43:27,387 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-07 22:43:27,411 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-07 22:43:27,886 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-07 22:43:27,916 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-07 22:43:28,786 basehttp "OPTIONS /api/entreprises_reaison_id/ HTTP/1.1" 200 0
+INFO 2026-01-07 22:43:28,788 basehttp "OPTIONS /api/offres/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-07 22:43:28,796 basehttp "OPTIONS /api/entreprises_reaison_id/ HTTP/1.1" 200 0
+INFO 2026-01-07 22:43:28,796 basehttp "OPTIONS /api/offres/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-07 22:43:28,831 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 265
+INFO 2026-01-07 22:43:28,838 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 32
+INFO 2026-01-07 22:43:28,866 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 265
+INFO 2026-01-07 22:43:28,867 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 32
+INFO 2026-01-07 22:43:30,131 basehttp "OPTIONS /api/stages/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-07 22:43:30,132 basehttp "OPTIONS /api/stages/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-07 22:43:30,225 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2514
+INFO 2026-01-07 22:43:30,303 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2514
+INFO 2026-01-07 22:43:32,462 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-07 22:43:32,647 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-07 22:43:33,000 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-07 22:43:33,073 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-07 22:43:33,474 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-07 22:43:33,489 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-07 22:43:34,203 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-07 22:43:34,259 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-07 22:43:34,904 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-07 22:43:34,924 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-07 22:43:35,407 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-07 22:43:35,431 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-07 22:43:36,525 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 265
+INFO 2026-01-07 22:43:36,526 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 32
+INFO 2026-01-07 22:43:36,553 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 265
+INFO 2026-01-07 22:43:36,554 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 32
+INFO 2026-01-07 22:43:45,810 basehttp "POST /api/api/token/ HTTP/1.1" 200 568
+INFO 2026-01-07 22:43:45,832 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-07 22:43:45,904 basehttp "OPTIONS /api/etudiant/profil/ HTTP/1.1" 200 0
+INFO 2026-01-07 22:43:45,924 basehttp "OPTIONS /api/etudiant/profil/ HTTP/1.1" 200 0
+INFO 2026-01-07 22:43:45,981 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 1049
+INFO 2026-01-07 22:43:46,049 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 1049
+ERROR 2026-01-07 22:43:46,338 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+INFO 2026-01-07 22:43:46,449 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 1049
+WARNING 2026-01-07 22:43:46,496 log Bad Request: /media/photos_etudiants/Screenshot_2026-01-02_001433.png
+WARNING 2026-01-07 22:43:46,498 basehttp "GET /media/photos_etudiants/Screenshot_2026-01-02_001433.png HTTP/1.1" 400 79887
+INFO 2026-01-07 22:43:46,533 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 1049
+INFO 2026-01-07 22:43:48,697 basehttp "OPTIONS /api/etudiant/profilPartage/91dcbd37-ebb6-46b3-be6d-463aa6f1d26b/ HTTP/1.1" 200 0
+INFO 2026-01-07 22:43:48,705 basehttp "OPTIONS /api/etudiant/profilPartage/91dcbd37-ebb6-46b3-be6d-463aa6f1d26b/ HTTP/1.1" 200 0
+INFO 2026-01-07 22:43:48,731 basehttp "GET /api/etudiant/profilPartage/91dcbd37-ebb6-46b3-be6d-463aa6f1d26b/ HTTP/1.1" 200 901
+INFO 2026-01-07 22:43:48,766 basehttp "GET /api/etudiant/profilPartage/91dcbd37-ebb6-46b3-be6d-463aa6f1d26b/ HTTP/1.1" 200 901
+ERROR 2026-01-07 22:43:49,053 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+WARNING 2026-01-07 22:43:49,122 log Bad Request: /media/photos_etudiants/Screenshot_2026-01-02_001433.png
+WARNING 2026-01-07 22:43:49,125 basehttp "GET /media/photos_etudiants/Screenshot_2026-01-02_001433.png HTTP/1.1" 400 79726
+INFO 2026-01-07 22:43:50,865 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 1049
+ERROR 2026-01-07 22:43:50,881 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+WARNING 2026-01-07 22:43:50,981 log Bad Request: /media/photos_etudiants/Screenshot_2026-01-02_001433.png
+INFO 2026-01-07 22:43:50,988 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 1049
+WARNING 2026-01-07 22:43:50,988 basehttp "GET /media/photos_etudiants/Screenshot_2026-01-02_001433.png HTTP/1.1" 400 79726
+INFO 2026-01-07 22:44:00,405 basehttp "POST /api/api/token/ HTTP/1.1" 200 557
+INFO 2026-01-07 22:44:00,428 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-07 22:49:03,412 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-07 22:49:03,440 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 00:07:59,398 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 00:07:59,419 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 00:08:04,582 basehttp "POST /api/api/token/ HTTP/1.1" 200 557
+INFO 2026-01-08 00:08:04,603 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 00:08:06,776 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-08 00:08:06,830 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-08 00:08:27,061 basehttp "POST /api/api/token/ HTTP/1.1" 200 557
+INFO 2026-01-08 00:08:27,080 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 00:08:31,525 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-08 00:08:31,572 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-08 00:08:44,148 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-08 00:08:44,181 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-08 00:08:49,162 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-08 00:08:51,817 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-08 00:08:56,356 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-08 00:09:05,778 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-08 00:09:14,476 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-08 00:09:31,743 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-08 00:09:34,889 basehttp "OPTIONS /api/etudiants/?page=1&stage=false&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-08 00:09:34,980 basehttp "GET /api/etudiants/?page=1&stage=false&page_size=10 HTTP/1.1" 200 1501
+INFO 2026-01-08 00:09:39,593 basehttp "OPTIONS /api/etudiants/?page=1&stage=true&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-08 00:09:39,664 basehttp "GET /api/etudiants/?page=1&stage=true&page_size=10 HTTP/1.1" 200 1415
+INFO 2026-01-08 00:09:43,439 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-08 00:09:47,163 basehttp "OPTIONS /api/etudiants/?page=1&specialite=RSS&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-08 00:09:47,200 basehttp "GET /api/etudiants/?page=1&specialite=RSS&page_size=10 HTTP/1.1" 200 1435
+INFO 2026-01-08 00:09:53,024 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-08 00:09:59,862 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 00:09:59,882 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 00:09:59,886 basehttp "GET /api/etudiant/profilPartage/91dcbd37-ebb6-46b3-be6d-463aa6f1d26b/ HTTP/1.1" 200 901
+INFO 2026-01-08 00:09:59,901 basehttp "GET /api/etudiant/profilPartage/91dcbd37-ebb6-46b3-be6d-463aa6f1d26b/ HTTP/1.1" 200 901
+ERROR 2026-01-08 00:10:00,211 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+WARNING 2026-01-08 00:10:00,420 log Bad Request: /media/photos_etudiants/Screenshot_2026-01-02_001433.png
+WARNING 2026-01-08 00:10:00,421 basehttp "GET /media/photos_etudiants/Screenshot_2026-01-02_001433.png HTTP/1.1" 400 79726
+INFO 2026-01-08 00:10:43,483 basehttp "OPTIONS /api/stages/1/ HTTP/1.1" 200 0
+ERROR 2026-01-08 00:10:43,799 log Internal Server Error: /api/stages/1/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 714, in stage_detail
+    stage = Stage.objects.get(etudiant=etd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 652, in get
+    raise self.model.MultipleObjectsReturned(
+adminnistrateur.models.Stage.MultipleObjectsReturned: get() returned more than one Stage -- it returned 2!
+ERROR 2026-01-08 00:10:43,814 basehttp "DELETE /api/stages/1/ HTTP/1.1" 500 116102
+INFO 2026-01-08 00:11:02,256 basehttp "OPTIONS /api/etudiants/?page=2&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-08 00:11:02,299 basehttp "GET /api/etudiants/?page=2&page_size=10 HTTP/1.1" 200 1536
+INFO 2026-01-08 00:12:05,692 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 00:12:05,721 basehttp "GET /api/etudiant/profilPartage/91dcbd37-ebb6-46b3-be6d-463aa6f1d26b/ HTTP/1.1" 200 901
+INFO 2026-01-08 00:12:05,746 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 00:12:05,918 basehttp "GET /api/etudiant/profilPartage/91dcbd37-ebb6-46b3-be6d-463aa6f1d26b/ HTTP/1.1" 200 901
+ERROR 2026-01-08 00:12:06,059 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+WARNING 2026-01-08 00:12:06,141 log Bad Request: /media/photos_etudiants/Screenshot_2026-01-02_001433.png
+WARNING 2026-01-08 00:12:06,142 basehttp "GET /media/photos_etudiants/Screenshot_2026-01-02_001433.png HTTP/1.1" 400 79726
+INFO 2026-01-08 00:12:18,416 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 32
+INFO 2026-01-08 00:12:18,417 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 265
+INFO 2026-01-08 00:12:18,439 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 32
+INFO 2026-01-08 00:12:18,450 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 265
+INFO 2026-01-08 00:12:45,218 basehttp "OPTIONS /api/getStudentsSpecialiteNiveau/DSI/2/ HTTP/1.1" 200 0
+INFO 2026-01-08 00:12:45,223 basehttp "OPTIONS /api/getStudentsSpecialiteNiveau/DSI/2/ HTTP/1.1" 200 0
+INFO 2026-01-08 00:12:45,291 basehttp "GET /api/getStudentsSpecialiteNiveau/DSI/2/ HTTP/1.1" 200 1565
+INFO 2026-01-08 00:12:45,345 basehttp "GET /api/getStudentsSpecialiteNiveau/DSI/2/ HTTP/1.1" 200 1565
+INFO 2026-01-08 00:12:50,525 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 32
+INFO 2026-01-08 00:12:50,528 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 265
+INFO 2026-01-08 00:12:50,543 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 32
+INFO 2026-01-08 00:12:50,557 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 265
+INFO 2026-01-08 00:14:58,369 basehttp "GET /api/getStudentsSpecialiteNiveau/DSI/2/ HTTP/1.1" 200 1565
+INFO 2026-01-08 00:14:58,417 basehttp "GET /api/getStudentsSpecialiteNiveau/DSI/2/ HTTP/1.1" 200 1565
+INFO 2026-01-08 00:16:28,779 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-08 00:16:28,808 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-08 00:16:47,412 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2514
+INFO 2026-01-08 00:16:47,446 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2514
+INFO 2026-01-08 00:20:07,600 basehttp "POST /api/api/token/ HTTP/1.1" 200 568
+INFO 2026-01-08 00:20:07,611 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-08 00:20:07,730 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 1049
+INFO 2026-01-08 00:20:07,759 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 1049
+ERROR 2026-01-08 00:20:08,053 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+WARNING 2026-01-08 00:20:08,498 log Bad Request: /media/photos_etudiants/Screenshot_2026-01-02_001433.png
+WARNING 2026-01-08 00:20:08,504 basehttp "GET /media/photos_etudiants/Screenshot_2026-01-02_001433.png HTTP/1.1" 400 79726
+INFO 2026-01-08 00:20:08,511 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 1049
+ERROR 2026-01-08 00:20:08,523 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+WARNING 2026-01-08 00:20:08,576 log Bad Request: /media/photos_etudiants/Screenshot_2026-01-02_001433.png
+INFO 2026-01-08 00:20:08,577 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 1049
+WARNING 2026-01-08 00:20:08,578 basehttp "GET /media/photos_etudiants/Screenshot_2026-01-02_001433.png HTTP/1.1" 400 79726
+INFO 2026-01-08 00:20:23,620 basehttp "POST /api/api/token/ HTTP/1.1" 200 568
+INFO 2026-01-08 00:20:23,629 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-08 00:20:23,671 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 1049
+INFO 2026-01-08 00:20:23,709 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 1049
+ERROR 2026-01-08 00:20:24,000 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+WARNING 2026-01-08 00:20:24,051 log Bad Request: /media/photos_etudiants/Screenshot_2026-01-02_001433.png
+WARNING 2026-01-08 00:20:24,052 basehttp "GET /media/photos_etudiants/Screenshot_2026-01-02_001433.png HTTP/1.1" 400 79726
+INFO 2026-01-08 00:20:24,161 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 1049
+INFO 2026-01-08 00:20:24,193 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 1049
+ERROR 2026-01-08 00:20:24,249 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+WARNING 2026-01-08 00:20:24,289 log Bad Request: /media/photos_etudiants/Screenshot_2026-01-02_001433.png
+WARNING 2026-01-08 00:20:24,290 basehttp "GET /media/photos_etudiants/Screenshot_2026-01-02_001433.png HTTP/1.1" 400 79726
+INFO 2026-01-08 00:20:31,621 basehttp "POST /api/api/token/ HTTP/1.1" 200 557
+INFO 2026-01-08 00:20:31,629 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 00:28:17,799 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-08 00:28:17,822 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+ERROR 2026-01-08 00:28:22,268 log Internal Server Error: /api/stages/1/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 714, in stage_detail
+    stage = Stage.objects.get(etudiant=etd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 652, in get
+    raise self.model.MultipleObjectsReturned(
+adminnistrateur.models.Stage.MultipleObjectsReturned: get() returned more than one Stage -- it returned 2!
+ERROR 2026-01-08 00:28:22,273 basehttp "DELETE /api/stages/1/ HTTP/1.1" 500 116102
+INFO 2026-01-08 00:29:39,848 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 00:29:41,805 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 00:30:01,870 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\models.py changed, reloading.
+INFO 2026-01-08 00:30:02,617 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 00:30:03,953 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\models.py changed, reloading.
+INFO 2026-01-08 00:30:04,621 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 00:30:08,863 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\models.py changed, reloading.
+INFO 2026-01-08 00:30:09,435 autoreload Watching for file changes with StatReloader
+ERROR 2026-01-08 00:30:52,595 log Internal Server Error: /api/stages/1/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 715, in stage_detail
+    stage = Stage.objects.get(etudiant=etd)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 652, in get
+    raise self.model.MultipleObjectsReturned(
+adminnistrateur.models.Stage.MultipleObjectsReturned: get() returned more than one Stage -- it returned 2!
+ERROR 2026-01-08 00:30:52,604 basehttp "DELETE /api/stages/1/ HTTP/1.1" 500 116064
+INFO 2026-01-08 00:32:22,685 basehttp "DELETE /api/stages/1/ HTTP/1.1" 204 0
+INFO 2026-01-08 00:32:24,216 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1470
+INFO 2026-01-08 00:32:36,837 basehttp "OPTIONS /api/assign_students_to_stage_with_company/ HTTP/1.1" 200 0
+INFO 2026-01-08 00:32:36,868 basehttp "POST /api/assign_students_to_stage_with_company/ HTTP/1.1" 201 218
+INFO 2026-01-08 00:32:39,323 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-08 00:32:49,261 basehttp "DELETE /api/stages/1/ HTTP/1.1" 204 0
+INFO 2026-01-08 00:32:51,315 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1470
+INFO 2026-01-08 00:32:56,320 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
+INFO 2026-01-08 00:32:56,355 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
+INFO 2026-01-08 00:32:57,112 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 32
+INFO 2026-01-08 00:32:57,123 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 265
+INFO 2026-01-08 00:32:57,127 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 32
+INFO 2026-01-08 00:32:57,138 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 265
+INFO 2026-01-08 00:32:58,570 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
+INFO 2026-01-08 00:32:58,593 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227

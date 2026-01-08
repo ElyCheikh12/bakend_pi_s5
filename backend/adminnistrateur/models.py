@@ -147,7 +147,7 @@ class Stage(models.Model):
         ('Terminé', 'Terminé'),
         ('Archivé', 'Archivé')
     ]
-    etudiant = models.ForeignKey(EtudiantData, on_delete=models.CASCADE, related_name='stages')
+    etudiant = models.OneToOneField(EtudiantData, on_delete=models.CASCADE, related_name='stages')
     entreprise_nom = models.CharField(
         max_length=255,
         null=True,
