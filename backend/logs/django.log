@@ -3642,3 +3642,1697 @@ INFO 2026-01-08 00:32:57,127 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1
 INFO 2026-01-08 00:32:57,138 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 265
 INFO 2026-01-08 00:32:58,570 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
 INFO 2026-01-08 00:32:58,593 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
+INFO 2026-01-08 11:58:45,912 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:01:30,026 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-08 12:01:31,413 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:12:33,018 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-08 12:12:33,989 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:12:40,072 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-08 12:12:41,014 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:12:44,858 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-08 12:12:45,639 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:12:48,382 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-08 12:12:49,153 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:12:57,140 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-08 12:12:57,958 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:13:03,751 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-08 12:13:04,602 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:13:09,492 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-08 12:13:10,420 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:13:15,595 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-08 12:13:16,478 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:13:22,925 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-08 12:13:23,626 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:13:27,252 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-08 12:13:28,203 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:13:38,228 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:13:39,227 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:13:45,281 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:13:46,242 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:13:51,558 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:13:52,452 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:13:56,496 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:13:57,380 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:14:02,712 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:14:03,330 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:14:09,433 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:14:10,225 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:14:13,308 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:14:13,990 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:14:17,275 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:14:18,520 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:14:22,505 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:14:23,344 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:14:30,454 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:14:31,135 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:14:37,177 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:14:38,169 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:14:41,488 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:14:42,289 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:14:45,313 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:14:46,129 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:14:49,266 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:14:50,058 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:15:12,661 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:15:13,385 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:15:18,325 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:15:19,494 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:15:23,857 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:15:24,982 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:15:31,230 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:15:32,051 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:15:39,375 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:15:40,218 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:15:45,493 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:15:46,552 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:15:51,909 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:15:52,849 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:15:57,097 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:15:57,966 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:16:07,150 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:16:07,987 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:16:10,795 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:16:11,656 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:16:15,551 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:16:16,502 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:16:19,549 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:16:20,348 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:16:23,279 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:16:24,028 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:16:27,932 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:16:28,674 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:16:32,618 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:16:33,579 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:30:22,752 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:30:26,090 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:30:38,029 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:30:39,733 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:31:33,141 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:31:34,257 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:31:38,414 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:31:39,216 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:31:41,971 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:31:42,862 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:31:46,693 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:31:47,608 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:31:55,768 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:31:57,727 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:32:10,208 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:32:11,026 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:32:14,554 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:32:15,704 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:32:20,254 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:32:20,955 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:32:24,651 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:32:25,650 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:33:33,980 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-08 12:33:34,917 autoreload Watching for file changes with StatReloader
+WARNING 2026-01-08 12:33:59,972 log Not Found: /api/statistique_par_specialite/
+WARNING 2026-01-08 12:33:59,973 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 404 10929
+INFO 2026-01-08 12:34:15,825 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-08 12:34:16,777 autoreload Watching for file changes with StatReloader
+WARNING 2026-01-08 12:34:18,507 log Unauthorized: /api/statistique_par_specialite/
+WARNING 2026-01-08 12:34:18,509 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 401 58
+INFO 2026-01-08 12:34:33,427 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:34:34,548 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:34:57,600 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:34:58,519 autoreload Watching for file changes with StatReloader
+WARNING 2026-01-08 12:35:00,415 log Unauthorized: /api/statistique_par_specialite/
+WARNING 2026-01-08 12:35:00,417 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 401 58
+INFO 2026-01-08 12:36:23,051 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:36:23,836 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:36:55,042 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:36:56,186 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:37:03,054 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 3238
+INFO 2026-01-08 12:41:36,192 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:41:37,040 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:42:14,232 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:42:15,068 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:42:17,508 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 3270
+INFO 2026-01-08 12:42:28,856 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 3270
+INFO 2026-01-08 12:43:23,656 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:43:24,406 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:43:30,326 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:43:31,292 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:43:40,541 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 12:45:52,888 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:45:54,020 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:46:00,141 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 12:46:01,141 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 12:46:05,507 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+WARNING 2026-01-08 12:46:16,893 log Not Found: /api/statistique_par_specialite/semestre
+WARNING 2026-01-08 12:46:16,894 basehttp "GET /api/statistique_par_specialite/semestre?S4 HTTP/1.1" 404 10921
+INFO 2026-01-08 12:46:25,467 basehttp "GET /api/statistique_par_specialite/?semestre=S4 HTTP/1.1" 200 237
+INFO 2026-01-08 12:46:49,704 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 2251
+INFO 2026-01-08 12:58:39,133 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-08 12:58:39,139 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-08 12:58:40,817 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 12:58:40,844 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+ERROR 2026-01-08 12:58:43,501 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+WARNING 2026-01-08 12:58:43,924 log Bad Request: /api/statistique_par_specialite
+WARNING 2026-01-08 12:58:43,926 basehttp "GET /api/statistique_par_specialite HTTP/1.1" 400 78960
+ERROR 2026-01-08 12:58:43,928 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+WARNING 2026-01-08 12:58:43,958 log Bad Request: /api/statistique_par_specialite
+WARNING 2026-01-08 12:58:43,959 basehttp "GET /api/statistique_par_specialite HTTP/1.1" 400 78960
+INFO 2026-01-08 12:59:43,196 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 12:59:43,211 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+ERROR 2026-01-08 12:59:43,558 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+WARNING 2026-01-08 12:59:43,613 log Bad Request: /api/statistique_par_specialite/
+WARNING 2026-01-08 12:59:43,614 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 400 79097
+ERROR 2026-01-08 12:59:43,826 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+WARNING 2026-01-08 12:59:43,869 log Bad Request: /api/statistique_par_specialite/
+WARNING 2026-01-08 12:59:43,871 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 400 79097
+INFO 2026-01-08 12:59:46,882 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 12:59:46,893 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+ERROR 2026-01-08 12:59:46,935 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+WARNING 2026-01-08 12:59:46,977 log Bad Request: /api/statistique_par_specialite/
+WARNING 2026-01-08 12:59:46,978 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 400 79097
+ERROR 2026-01-08 12:59:47,293 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+WARNING 2026-01-08 12:59:47,332 log Bad Request: /api/statistique_par_specialite/
+WARNING 2026-01-08 12:59:47,333 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 400 79097
+INFO 2026-01-08 13:00:49,481 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:00:49,495 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+ERROR 2026-01-08 13:00:49,856 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+WARNING 2026-01-08 13:00:49,904 log Bad Request: /api/statistique_par_specialite/
+WARNING 2026-01-08 13:00:49,905 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 400 79137
+ERROR 2026-01-08 13:00:50,121 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+WARNING 2026-01-08 13:00:50,161 log Bad Request: /api/statistique_par_specialite/
+WARNING 2026-01-08 13:00:50,162 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 400 79137
+INFO 2026-01-08 13:01:57,780 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:01:57,798 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+ERROR 2026-01-08 13:01:58,172 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+WARNING 2026-01-08 13:01:58,220 log Bad Request: /api/statistique_par_specialite/
+WARNING 2026-01-08 13:01:58,221 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 400 79167
+ERROR 2026-01-08 13:01:58,421 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+WARNING 2026-01-08 13:01:58,469 log Bad Request: /api/statistique_par_specialite/
+WARNING 2026-01-08 13:01:58,470 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 400 79167
+INFO 2026-01-08 13:02:46,781 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:02:46,795 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+ERROR 2026-01-08 13:02:47,144 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+WARNING 2026-01-08 13:02:47,183 log Bad Request: /api/statistique_par_specialite/
+WARNING 2026-01-08 13:02:47,184 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 400 79167
+ERROR 2026-01-08 13:02:47,418 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+WARNING 2026-01-08 13:02:47,460 log Bad Request: /api/statistique_par_specialite/
+WARNING 2026-01-08 13:02:47,461 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 400 79167
+INFO 2026-01-08 13:03:15,634 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 13:04:02,176 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:04:02,195 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:04:02,299 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:04:02,324 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:04:19,204 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 2251
+INFO 2026-01-08 13:04:47,548 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-08 13:04:47,550 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-08 13:04:47,649 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1470
+INFO 2026-01-08 13:04:47,681 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1470
+INFO 2026-01-08 13:04:52,001 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1470
+INFO 2026-01-08 13:04:54,506 basehttp "OPTIONS /api/etudiants/?page=1&specialite=RSS&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-08 13:04:54,569 basehttp "GET /api/etudiants/?page=1&specialite=RSS&page_size=10 HTTP/1.1" 200 1435
+INFO 2026-01-08 13:04:58,705 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1470
+INFO 2026-01-08 13:05:01,550 basehttp "OPTIONS /api/etudiants/?page=1&stage=false&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-08 13:05:01,624 basehttp "GET /api/etudiants/?page=1&stage=false&page_size=10 HTTP/1.1" 200 1500
+INFO 2026-01-08 13:05:03,967 basehttp "OPTIONS /api/etudiants/?page=1&stage=true&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-08 13:05:04,005 basehttp "GET /api/etudiants/?page=1&stage=true&page_size=10 HTTP/1.1" 200 1284
+INFO 2026-01-08 13:05:10,718 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1470
+INFO 2026-01-08 13:05:13,838 basehttp "GET /api/etudiants/?page=1&specialite=RSS&page_size=10 HTTP/1.1" 200 1435
+INFO 2026-01-08 13:05:20,462 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1470
+INFO 2026-01-08 13:05:23,214 basehttp "GET /api/etudiants/?page=1&stage=false&page_size=10 HTTP/1.1" 200 1500
+INFO 2026-01-08 13:05:29,229 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1470
+INFO 2026-01-08 13:05:31,542 basehttp "GET /api/etudiants/?page=1&specialite=RSS&page_size=10 HTTP/1.1" 200 1435
+INFO 2026-01-08 13:05:37,354 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:05:37,368 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:05:45,888 basehttp "GET /api/statistique_par_specialite/?semester=S6 HTTP/1.1" 200 2
+INFO 2026-01-08 13:05:49,045 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 2251
+INFO 2026-01-08 13:12:40,916 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:12:40,933 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:12:40,995 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:12:41,021 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:12:58,812 basehttp "GET /api/statistique_par_specialite/?semester=S2 HTTP/1.1" 200 2
+INFO 2026-01-08 13:13:01,872 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:13:43,232 basehttp "GET /api/statistique_par_specialite/?semester=S2 HTTP/1.1" 200 2
+INFO 2026-01-08 13:13:47,841 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 2251
+INFO 2026-01-08 13:16:46,776 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:16:46,792 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:16:46,857 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:16:46,873 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:24:33,719 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 2251
+INFO 2026-01-08 13:25:09,819 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 2251
+INFO 2026-01-08 13:32:54,423 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:32:54,441 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:32:54,504 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:32:54,528 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:33:08,790 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:33:08,804 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:33:08,860 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:33:08,878 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:33:12,573 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 2251
+INFO 2026-01-08 13:35:53,120 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:35:53,140 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:35:53,219 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:35:53,253 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:35:58,453 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 2251
+INFO 2026-01-08 13:38:01,695 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:38:01,709 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:38:01,757 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:38:01,786 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:38:07,267 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 2251
+INFO 2026-01-08 13:39:36,593 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:41:29,029 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:41:29,038 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:41:29,100 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:41:29,122 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:41:34,644 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 2251
+INFO 2026-01-08 13:44:00,797 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:44:00,817 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:44:00,869 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:44:00,887 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:46:18,576 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:48:39,679 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:48:39,695 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 13:48:39,755 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:48:39,773 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 13:49:28,428 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 2251
+INFO 2026-01-08 13:49:50,326 basehttp "GET /api/statistique_par_specialite/?semester=S2 HTTP/1.1" 200 2
+INFO 2026-01-08 13:49:55,509 basehttp "GET /api/statistique_par_specialite/?semester=S6 HTTP/1.1" 200 2
+INFO 2026-01-08 13:49:58,041 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 2251
+INFO 2026-01-08 13:51:50,125 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 2251
+INFO 2026-01-08 14:02:48,083 basehttp "OPTIONS /api/statistique_par_specialite/ HTTP/1.1" 200 0
+INFO 2026-01-08 14:02:48,393 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 14:02:49,935 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 14:02:49,950 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 14:02:50,039 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 14:02:50,072 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 14:02:54,274 basehttp "OPTIONS /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 0
+INFO 2026-01-08 14:02:54,329 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 2251
+INFO 2026-01-08 14:05:57,661 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:05:59,249 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 14:06:03,478 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:06:04,176 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 14:06:07,772 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:06:08,537 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 14:06:21,531 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 14:06:21,544 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 14:06:21,630 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 14:06:21,658 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 237
+INFO 2026-01-08 14:06:27,381 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 1553
+INFO 2026-01-08 14:06:30,594 basehttp "OPTIONS /api/statistique_par_specialite/?semester=S4&specialite=DSI HTTP/1.1" 200 0
+INFO 2026-01-08 14:06:30,615 basehttp "GET /api/statistique_par_specialite/?semester=S4&specialite=DSI HTTP/1.1" 200 831
+INFO 2026-01-08 14:13:30,887 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 1553
+INFO 2026-01-08 14:14:11,518 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:14:12,698 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 14:14:15,958 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:14:16,658 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 14:14:32,911 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:14:33,534 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 14:14:38,142 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:14:39,033 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 14:14:43,826 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:14:44,560 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 14:14:48,249 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:14:49,003 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 14:14:51,701 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:14:52,378 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 14:15:07,336 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:15:08,035 autoreload Watching for file changes with StatReloader
+ERROR 2026-01-08 14:15:09,629 log Internal Server Error: /api/statistique_par_specialite/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1410, in statistique_par_specialite
+    result['annee']= last_year
+    ~~~~~~^^^^^^^^^
+TypeError: list indices must be integers or slices, not str
+ERROR 2026-01-08 14:15:09,634 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 500 107550
+INFO 2026-01-08 14:15:20,034 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:15:20,841 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 14:15:26,062 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:15:26,824 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 14:15:31,452 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:15:32,163 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 14:15:34,826 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:15:35,501 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 14:15:39,107 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:15:39,891 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 14:15:42,543 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:15:43,240 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 14:15:49,112 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:15:49,982 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 14:15:53,358 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 1553
+INFO 2026-01-08 14:17:04,427 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:17:05,531 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 14:17:08,530 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 1568
+INFO 2026-01-08 14:17:37,130 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 14:17:37,144 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 14:17:37,203 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 252
+INFO 2026-01-08 14:17:37,222 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 252
+INFO 2026-01-08 14:18:24,508 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 14:18:24,525 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 14:18:24,593 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 252
+INFO 2026-01-08 14:18:24,616 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 252
+INFO 2026-01-08 14:18:36,257 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 14:18:36,270 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 14:18:36,326 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 252
+INFO 2026-01-08 14:18:36,363 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 252
+INFO 2026-01-08 14:18:40,525 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 1568
+INFO 2026-01-08 14:19:41,673 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:19:42,958 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 14:19:47,441 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:19:48,315 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 14:19:52,254 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 14:19:52,904 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 14:20:19,972 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 1579
+INFO 2026-01-08 14:20:29,746 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 263
+INFO 2026-01-08 14:20:47,545 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 14:20:47,560 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 14:20:47,645 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 263
+INFO 2026-01-08 14:20:47,668 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 263
+INFO 2026-01-08 14:20:51,933 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 1579
+INFO 2026-01-08 14:21:59,101 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 14:21:59,111 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 14:21:59,171 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 263
+INFO 2026-01-08 14:21:59,207 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 263
+INFO 2026-01-08 14:22:16,512 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 1579
+INFO 2026-01-08 14:22:19,482 basehttp "OPTIONS /api/statistique_par_specialite/?semester=S2 HTTP/1.1" 200 0
+INFO 2026-01-08 14:22:19,500 basehttp "GET /api/statistique_par_specialite/?semester=S2 HTTP/1.1" 200 2
+INFO 2026-01-08 14:22:23,514 basehttp "OPTIONS /api/statistique_par_specialite/?semester=S2&specialite=DWM HTTP/1.1" 200 0
+INFO 2026-01-08 14:22:23,541 basehttp "GET /api/statistique_par_specialite/?semester=S2&specialite=DWM HTTP/1.1" 200 2
+INFO 2026-01-08 14:22:26,292 basehttp "OPTIONS /api/statistique_par_specialite/?semester=S2&specialite=RSS HTTP/1.1" 200 0
+INFO 2026-01-08 14:22:26,309 basehttp "GET /api/statistique_par_specialite/?semester=S2&specialite=RSS HTTP/1.1" 200 2
+INFO 2026-01-08 14:22:29,220 basehttp "OPTIONS /api/statistique_par_specialite/?semester=S2&specialite=DSI HTTP/1.1" 200 0
+INFO 2026-01-08 14:22:29,247 basehttp "GET /api/statistique_par_specialite/?semester=S2&specialite=DSI HTTP/1.1" 200 2
+INFO 2026-01-08 14:22:34,317 basehttp "GET /api/statistique_par_specialite/?semester=S4&specialite=DSI HTTP/1.1" 200 844
+INFO 2026-01-08 14:24:07,430 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1470
+INFO 2026-01-08 14:24:07,466 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1470
+INFO 2026-01-08 14:24:10,350 basehttp "OPTIONS /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 0
+INFO 2026-01-08 14:24:10,355 basehttp "OPTIONS /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 0
+INFO 2026-01-08 14:24:10,389 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-08 14:24:10,414 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-08 14:24:10,862 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-08 14:24:10,881 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-08 14:24:11,407 basehttp "OPTIONS /api/offres/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-08 14:24:11,408 basehttp "OPTIONS /api/entreprises_reaison_id/ HTTP/1.1" 200 0
+INFO 2026-01-08 14:24:11,417 basehttp "OPTIONS /api/entreprises_reaison_id/ HTTP/1.1" 200 0
+INFO 2026-01-08 14:24:11,417 basehttp "OPTIONS /api/offres/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-08 14:24:11,433 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 32
+INFO 2026-01-08 14:24:11,440 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 265
+INFO 2026-01-08 14:24:11,456 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 32
+INFO 2026-01-08 14:24:11,465 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 265
+INFO 2026-01-08 14:24:12,491 basehttp "OPTIONS /api/stages/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-08 14:24:12,492 basehttp "OPTIONS /api/stages/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-08 14:24:12,551 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
+INFO 2026-01-08 14:24:12,587 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
+INFO 2026-01-08 14:24:16,591 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 263
+INFO 2026-01-08 14:24:16,611 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 263
+INFO 2026-01-08 14:24:21,399 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 263
+INFO 2026-01-08 14:24:21,416 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 263
+INFO 2026-01-08 14:24:22,573 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
+INFO 2026-01-08 14:24:22,604 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
+INFO 2026-01-08 14:24:23,552 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 265
+INFO 2026-01-08 14:24:23,555 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 32
+INFO 2026-01-08 14:24:23,571 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 32
+INFO 2026-01-08 14:24:23,571 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 265
+INFO 2026-01-08 14:24:24,294 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-08 14:24:24,303 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-08 14:24:24,805 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-08 14:24:24,814 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-08 14:24:25,326 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1470
+INFO 2026-01-08 14:24:25,346 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1470
+INFO 2026-01-08 14:24:29,288 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 263
+INFO 2026-01-08 14:24:29,300 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 263
+INFO 2026-01-08 15:39:16,298 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-08 15:39:16,300 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-08 15:39:16,580 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 15:39:16,604 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 15:39:16,743 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 263
+INFO 2026-01-08 15:39:16,811 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 263
+INFO 2026-01-08 15:39:41,606 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-08 15:39:41,612 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-08 15:39:41,727 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1470
+INFO 2026-01-08 15:39:41,789 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1470
+INFO 2026-01-08 15:39:47,451 basehttp "OPTIONS /api/etudiant/profilPartage/91dcbd37-ebb6-46b3-be6d-463aa6f1d26b/ HTTP/1.1" 200 0
+INFO 2026-01-08 15:39:47,460 basehttp "OPTIONS /api/etudiant/profilPartage/91dcbd37-ebb6-46b3-be6d-463aa6f1d26b/ HTTP/1.1" 200 0
+INFO 2026-01-08 15:39:47,503 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 15:39:47,534 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 15:39:47,594 basehttp "GET /api/etudiant/profilPartage/91dcbd37-ebb6-46b3-be6d-463aa6f1d26b/ HTTP/1.1" 200 901
+INFO 2026-01-08 15:39:47,650 basehttp "GET /api/etudiant/profilPartage/91dcbd37-ebb6-46b3-be6d-463aa6f1d26b/ HTTP/1.1" 200 901
+ERROR 2026-01-08 15:39:47,926 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+WARNING 2026-01-08 15:39:48,253 log Bad Request: /media/photos_etudiants/Screenshot_2026-01-02_001433.png
+WARNING 2026-01-08 15:39:48,256 basehttp "GET /media/photos_etudiants/Screenshot_2026-01-02_001433.png HTTP/1.1" 400 79732
+INFO 2026-01-08 15:39:54,580 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-08 15:39:54,607 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-08 15:39:55,047 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-08 15:39:55,076 basehttp "GET /api/entreprises/?page=1&page_size=10&ordering=name HTTP/1.1" 200 231
+INFO 2026-01-08 15:39:56,492 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 32
+INFO 2026-01-08 15:39:56,524 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 32
+INFO 2026-01-08 15:39:56,527 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 265
+INFO 2026-01-08 15:39:56,572 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 265
+INFO 2026-01-08 15:39:59,107 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
+INFO 2026-01-08 15:39:59,166 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
+INFO 2026-01-08 15:40:58,064 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
+INFO 2026-01-08 15:40:59,031 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
+INFO 2026-01-08 15:41:15,047 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
+INFO 2026-01-08 15:41:42,022 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
+INFO 2026-01-08 15:41:44,043 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
+INFO 2026-01-08 15:41:51,054 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
+INFO 2026-01-08 15:41:53,029 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
+INFO 2026-01-08 15:42:01,052 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
+INFO 2026-01-08 15:42:07,034 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
+INFO 2026-01-08 15:42:13,043 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
+INFO 2026-01-08 15:42:21,032 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2227
+INFO 2026-01-08 15:45:29,534 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1470
+INFO 2026-01-08 15:45:29,605 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1470
+INFO 2026-01-08 15:45:39,185 basehttp "OPTIONS /api/assign_students_to_stage_with_company/ HTTP/1.1" 200 0
+INFO 2026-01-08 15:45:39,303 basehttp "POST /api/assign_students_to_stage_with_company/ HTTP/1.1" 201 218
+INFO 2026-01-08 15:45:41,500 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1469
+INFO 2026-01-08 15:46:47,612 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:46:47,667 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:46:50,206 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 15:46:50,218 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 15:46:50,597 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:46:50,665 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:49:31,534 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:49:38,122 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:49:40,099 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:49:47,092 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:49:47,950 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:49:52,062 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:49:59,162 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:50:06,707 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 15:50:06,725 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 15:52:29,195 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:52:49,054 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:53:02,089 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:54:01,210 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:54:20,088 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:54:23,151 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:54:36,038 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:54:37,067 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:55:34,696 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:55:34,754 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:56:01,875 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:56:36,354 basehttp "OPTIONS /api/envoyeMessage/convention/15/ HTTP/1.1" 200 0
+INFO 2026-01-08 15:56:38,640 basehttp "GET /api/envoyeMessage/convention/15/ HTTP/1.1" 200 56
+INFO 2026-01-08 15:56:47,202 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:56:47,525 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:57:46,003 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:57:46,852 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:57:49,317 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:57:50,146 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:57:51,404 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 15:57:52,269 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 16:01:07,897 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 16:01:10,010 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:05:26,888 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 16:05:29,030 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:05:32,670 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 16:05:33,704 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:05:38,791 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 16:05:39,870 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:06:31,960 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-08 16:06:32,854 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:06:36,640 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-08 16:06:37,449 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:06:44,143 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-08 16:06:45,024 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:06:52,737 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:06:52,762 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:06:55,430 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 16:06:55,487 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 16:07:19,815 basehttp "POST /api/envoyeMessage/convention/15/ HTTP/1.1" 200 54
+INFO 2026-01-08 16:10:27,215 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 16:10:29,816 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:10:29,835 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:10:30,176 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 16:10:30,240 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 16:11:09,851 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 16:11:16,101 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 16:11:30,686 basehttp "OPTIONS /api/stages/?page=1&page_size=20 HTTP/1.1" 200 0
+INFO 2026-01-08 16:11:30,765 basehttp "GET /api/stages/?page=1&page_size=20 HTTP/1.1" 200 2458
+INFO 2026-01-08 16:11:33,266 basehttp "OPTIONS /api/stages/?page=1&page_size=5 HTTP/1.1" 200 0
+INFO 2026-01-08 16:11:33,316 basehttp "GET /api/stages/?page=1&page_size=5 HTTP/1.1" 200 1346
+INFO 2026-01-08 16:11:43,900 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2458
+INFO 2026-01-08 16:12:38,707 basehttp "OPTIONS /api/envoyeMessage/attestation/15/ HTTP/1.1" 200 0
+INFO 2026-01-08 16:12:40,728 basehttp "POST /api/envoyeMessage/attestation/15/ HTTP/1.1" 200 56
+INFO 2026-01-08 16:13:33,370 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:13:34,718 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:13:42,418 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:13:43,481 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:13:58,908 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:14:00,912 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:14:05,464 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:14:06,712 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:14:10,174 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:14:11,127 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:14:15,259 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:14:16,271 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:14:18,229 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:14:18,999 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:14:30,397 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:14:31,322 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:14:33,353 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:14:34,150 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:14:37,186 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:14:38,113 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:14:44,256 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:14:45,043 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:14:56,242 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:14:56,958 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:15:05,997 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:15:06,837 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:15:09,945 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:15:10,940 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:15:14,192 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:15:15,068 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:15:21,624 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:15:22,488 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:15:26,502 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:15:27,434 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:15:33,502 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:15:34,413 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:15:40,557 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:15:41,306 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:15:45,206 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:15:46,084 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:15:53,096 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:15:53,813 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:16:09,223 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:16:10,080 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:16:24,178 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:16:25,110 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:16:47,642 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:16:48,492 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:16:59,610 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:17:00,552 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:17:07,785 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:17:08,521 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:17:47,811 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:17:48,632 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:17:56,769 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:17:57,919 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:18:03,222 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:18:04,095 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:18:11,111 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:18:11,970 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:18:15,039 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:18:15,882 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:18:23,099 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:18:23,864 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:18:26,826 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:18:27,681 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:18:30,532 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:18:31,461 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:18:34,417 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:18:35,229 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:18:39,335 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:18:40,110 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:18:46,053 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:18:46,826 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:18:49,536 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:18:50,392 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:18:54,614 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:18:54,630 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+ERROR 2026-01-08 16:18:55,210 log Internal Server Error: /api/stages/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 701, in stages_list
+    return paginator.get_paginated_response(serializer.data)
+                                            ^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 795, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 249, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 714, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 538, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py", line 161, in get_attestation_url
+    return f"http://127.0.0.1:8000{atts.fichier.url}"
+                                   ^^^^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'fichier'
+ERROR 2026-01-08 16:18:55,231 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 500 135427
+ERROR 2026-01-08 16:18:55,417 log Internal Server Error: /api/stages/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 701, in stages_list
+    return paginator.get_paginated_response(serializer.data)
+                                            ^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 795, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 249, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 714, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 538, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py", line 161, in get_attestation_url
+    return f"http://127.0.0.1:8000{atts.fichier.url}"
+                                   ^^^^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'fichier'
+ERROR 2026-01-08 16:18:55,427 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 500 135427
+INFO 2026-01-08 16:19:08,631 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:19:10,467 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:19:24,802 basehttp "OPTIONS /api/api/token/ HTTP/1.1" 200 0
+INFO 2026-01-08 16:19:26,398 basehttp "POST /api/api/token/ HTTP/1.1" 200 557
+INFO 2026-01-08 16:19:26,417 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+ERROR 2026-01-08 16:19:28,849 log Internal Server Error: /api/stages/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 701, in stages_list
+    return paginator.get_paginated_response(serializer.data)
+                                            ^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 795, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 249, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 714, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 538, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py", line 161, in get_attestation_url
+    return f"http://127.0.0.1:8000{atts.fichier.url}"
+                                   ^^^^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'fichier'
+ERROR 2026-01-08 16:19:28,870 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 500 135447
+ERROR 2026-01-08 16:19:29,051 log Internal Server Error: /api/stages/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 701, in stages_list
+    return paginator.get_paginated_response(serializer.data)
+                                            ^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 795, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 249, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 714, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 538, in to_representation
+    ret[field.field_name] = field.to_representation(attribute)
+                            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 1870, in to_representation
+    return method(value)
+           ^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py", line 161, in get_attestation_url
+    return f"http://127.0.0.1:8000{atts.fichier.url}"
+                                   ^^^^^^^^^^^^
+AttributeError: 'bool' object has no attribute 'fichier'
+ERROR 2026-01-08 16:19:29,060 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 500 135447
+INFO 2026-01-08 16:20:29,353 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:20:30,443 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:20:34,560 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:20:35,507 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:20:37,542 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:20:38,403 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:20:41,640 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-08 16:20:43,521 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:20:47,252 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:20:47,264 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:20:47,637 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2950
+INFO 2026-01-08 16:20:47,728 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2950
+INFO 2026-01-08 16:21:21,878 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2950
+INFO 2026-01-08 16:21:28,603 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2950
+INFO 2026-01-08 16:23:47,761 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2950
+INFO 2026-01-08 16:24:24,110 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:24:24,157 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:24:24,460 basehttp "OPTIONS /api/stages/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-08 16:24:24,467 basehttp "OPTIONS /api/stages/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-08 16:24:24,586 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2950
+INFO 2026-01-08 16:24:24,678 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2950
+INFO 2026-01-08 16:24:50,165 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2950
+INFO 2026-01-08 16:25:38,590 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2950
+INFO 2026-01-08 16:25:39,519 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:25:39,534 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:25:39,835 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2950
+INFO 2026-01-08 16:25:39,917 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2950
+WARNING 2026-01-08 16:25:55,531 log Not Found: /media/hgfkhg.pdf
+
+WARNING 2026-01-08 16:25:55,534 basehttp "GET /media/hgfkhg.pdf%0D%0A HTTP/1.1" 404 2864
+WARNING 2026-01-08 16:25:55,641 log Not Found: /favicon.ico
+WARNING 2026-01-08 16:25:55,643 basehttp "GET /favicon.ico HTTP/1.1" 404 2839
+INFO 2026-01-08 16:26:37,131 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-08 16:26:37,143 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-08 16:26:37,162 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:26:37,183 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:26:56,910 basehttp "OPTIONS /api/api/token/ HTTP/1.1" 200 0
+INFO 2026-01-08 16:26:58,346 basehttp "POST /api/api/token/ HTTP/1.1" 200 568
+INFO 2026-01-08 16:26:58,409 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-08 16:26:58,457 basehttp "OPTIONS /api/etudiant/profil/ HTTP/1.1" 200 0
+INFO 2026-01-08 16:26:58,478 basehttp "OPTIONS /api/etudiant/profil/ HTTP/1.1" 200 0
+INFO 2026-01-08 16:26:58,622 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 1049
+INFO 2026-01-08 16:26:58,672 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 1049
+ERROR 2026-01-08 16:26:58,984 exception Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\utils\deprecation.py", line 128, in __call__
+    response = self.process_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\middleware\common.py", line 48, in process_request
+    host = request.get_host()
+           ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\http\request.py", line 151, in get_host
+    raise DisallowedHost(msg)
+django.core.exceptions.DisallowedHost: Invalid HTTP_HOST header: 'localhost:8000'. You may need to add 'localhost' to ALLOWED_HOSTS.
+INFO 2026-01-08 16:26:58,996 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 1049
+INFO 2026-01-08 16:26:59,142 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 1049
+WARNING 2026-01-08 16:26:59,222 log Bad Request: /media/photos_etudiants/Screenshot_2026-01-02_001433.png
+WARNING 2026-01-08 16:26:59,224 basehttp "GET /media/photos_etudiants/Screenshot_2026-01-02_001433.png HTTP/1.1" 400 79219
+INFO 2026-01-08 16:27:11,555 basehttp "PUT /api/etudiant/profil/ HTTP/1.1" 200 1068
+INFO 2026-01-08 16:27:40,275 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:27:40,296 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:27:40,713 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2966
+INFO 2026-01-08 16:27:40,840 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2966
+INFO 2026-01-08 16:27:43,038 basehttp "GET /media/cvs/Prep_Crtf_oracle_GcVrmqe.pdf HTTP/1.1" 200 792989
+INFO 2026-01-08 16:34:28,176 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:34:28,211 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:34:28,635 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2966
+INFO 2026-01-08 16:34:28,731 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2966
+INFO 2026-01-08 16:34:30,724 basehttp "OPTIONS /api/statistique_par_specialite/ HTTP/1.1" 200 0
+INFO 2026-01-08 16:34:30,736 basehttp "OPTIONS /api/statistique_par_specialite/ HTTP/1.1" 200 0
+INFO 2026-01-08 16:34:30,827 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 16:34:30,865 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 16:39:05,971 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 16:39:08,178 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:39:13,235 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 16:39:14,454 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:39:26,114 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-08 16:39:27,031 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:39:38,333 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-08 16:39:39,416 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:39:42,400 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-08 16:39:43,282 autoreload Watching for file changes with StatReloader
+WARNING 2026-01-08 16:39:50,562 log Unauthorized: /api/export_unplaced_students_cv/
+WARNING 2026-01-08 16:39:50,563 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 401 58
+INFO 2026-01-08 16:40:04,594 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 16:40:05,610 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:40:25,472 autoreload Watching for file changes with StatReloader
+ERROR 2026-01-08 16:40:45,203 log Internal Server Error: /api/export_unplaced_students_cv/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1461, in export_unplaced_students_cv
+    etudiants_sans_stage = etudiants_last_year.exclude(etudiant__stages__annee=last_year)
+                           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1484, in exclude
+    return self._filter_or_exclude(True, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1494, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1499, in _filter_or_exclude_inplace
+    self._query.add_q(~Q(*args, **kwargs))
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1609, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1641, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1555, in build_filter
+    condition = self.build_lookup(lookups, col, value)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1372, in build_lookup
+    lhs = self.try_transform(lhs, name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1423, in try_transform
+    raise FieldError(
+django.core.exceptions.FieldError: Unsupported lookup 'stages' for ForeignKey or join on the field not permitted.
+ERROR 2026-01-08 16:40:45,213 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 500 153114
+INFO 2026-01-08 16:42:21,072 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 16:42:22,262 autoreload Watching for file changes with StatReloader
+WARNING 2026-01-08 16:42:26,815 log Unauthorized: /api/export_unplaced_students_cv/
+WARNING 2026-01-08 16:42:26,816 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 401 58
+INFO 2026-01-08 16:42:36,192 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 16:42:37,159 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 16:42:40,278 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 200 22
+INFO 2026-01-08 16:47:10,063 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:47:10,099 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:47:10,136 basehttp "OPTIONS /api/export_unplaced_students_cv/ HTTP/1.1" 200 0
+INFO 2026-01-08 16:47:10,147 basehttp "OPTIONS /api/export_unplaced_students_cv/ HTTP/1.1" 200 0
+INFO 2026-01-08 16:47:10,238 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 16:47:10,274 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 200 22
+INFO 2026-01-08 16:47:10,297 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 16:47:10,340 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 200 22
+INFO 2026-01-08 16:47:29,040 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:47:29,060 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:47:29,195 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 16:47:29,209 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 200 22
+INFO 2026-01-08 16:47:29,237 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 16:47:29,271 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 200 22
+INFO 2026-01-08 16:47:31,162 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2966
+INFO 2026-01-08 16:47:31,260 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2966
+INFO 2026-01-08 16:47:32,273 basehttp "OPTIONS /api/offres/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-08 16:47:32,279 basehttp "OPTIONS /api/entreprises_reaison_id/ HTTP/1.1" 200 0
+INFO 2026-01-08 16:47:32,280 basehttp "OPTIONS /api/entreprises_reaison_id/ HTTP/1.1" 200 0
+INFO 2026-01-08 16:47:32,284 basehttp "OPTIONS /api/offres/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-08 16:47:32,317 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 32
+INFO 2026-01-08 16:47:32,319 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 265
+INFO 2026-01-08 16:47:32,346 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 32
+INFO 2026-01-08 16:47:32,359 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 265
+INFO 2026-01-08 16:47:33,456 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 16:47:33,490 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 200 22
+INFO 2026-01-08 16:47:33,492 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 16:47:33,541 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 200 22
+INFO 2026-01-08 16:47:42,673 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:47:42,687 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:47:42,799 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 16:47:42,811 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 200 22
+INFO 2026-01-08 16:47:42,848 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 16:47:42,875 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 200 22
+INFO 2026-01-08 16:49:23,726 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:49:23,756 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:49:23,864 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 16:49:23,910 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 16:49:24,109 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 200 9517114
+INFO 2026-01-08 16:49:24,322 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 200 9517114
+INFO 2026-01-08 16:49:29,784 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:49:29,797 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 16:49:29,892 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 16:49:29,942 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 16:49:30,098 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 200 9517114
+INFO 2026-01-08 16:49:30,319 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 200 9517114
+INFO 2026-01-08 17:47:47,709 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-08 17:47:47,718 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-08 17:47:48,081 basehttp - Broken pipe from ('127.0.0.1', 51542)
+INFO 2026-01-08 17:47:48,675 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 17:47:48,700 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 17:47:48,837 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 17:47:48,895 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 17:47:49,128 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 200 9517114
+INFO 2026-01-08 17:47:49,364 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 200 9517114
+INFO 2026-01-08 17:48:35,744 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 17:48:35,767 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 17:48:35,897 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 17:48:35,963 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 17:48:36,160 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 200 9517114
+INFO 2026-01-08 17:48:36,396 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 200 9517114
+INFO 2026-01-08 17:48:46,415 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 17:48:46,434 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 17:48:46,523 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 17:48:46,574 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 17:48:46,742 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 200 9517114
+INFO 2026-01-08 17:48:46,978 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 200 9517114
+INFO 2026-01-08 17:56:52,674 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 17:56:57,151 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 17:57:04,219 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 17:57:05,441 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 17:57:54,589 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 17:57:58,310 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 17:57:58,331 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 17:57:58,419 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 17:57:58,450 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+ERROR 2026-01-08 17:58:00,404 log Internal Server Error: /api/export_unplaced_students_cv/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1456, in export_unplaced_students_cv
+    queryset = EtudiantData.objects.filter(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1476, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1494, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1501, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1609, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1641, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1555, in build_filter
+    condition = self.build_lookup(lookups, col, value)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1372, in build_lookup
+    lhs = self.try_transform(lhs, name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1423, in try_transform
+    raise FieldError(
+django.core.exceptions.FieldError: Unsupported lookup 'stages' for ForeignKey or join on the field not permitted.
+ERROR 2026-01-08 17:58:00,419 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 500 158758
+ERROR 2026-01-08 17:58:04,692 log Internal Server Error: /api/export_unplaced_students_cv/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1456, in export_unplaced_students_cv
+    queryset = EtudiantData.objects.filter(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1476, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1494, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1501, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1609, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1641, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1555, in build_filter
+    condition = self.build_lookup(lookups, col, value)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1372, in build_lookup
+    lhs = self.try_transform(lhs, name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1423, in try_transform
+    raise FieldError(
+django.core.exceptions.FieldError: Unsupported lookup 'stages' for ForeignKey or join on the field not permitted.
+ERROR 2026-01-08 17:58:04,699 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 500 158758
+ERROR 2026-01-08 17:58:06,111 log Internal Server Error: /api/export_unplaced_students_cv/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1456, in export_unplaced_students_cv
+    queryset = EtudiantData.objects.filter(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1476, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1494, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1501, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1609, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1641, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1555, in build_filter
+    condition = self.build_lookup(lookups, col, value)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1372, in build_lookup
+    lhs = self.try_transform(lhs, name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1423, in try_transform
+    raise FieldError(
+django.core.exceptions.FieldError: Unsupported lookup 'stages' for ForeignKey or join on the field not permitted.
+ERROR 2026-01-08 17:58:06,117 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 500 158758
+ERROR 2026-01-08 17:58:06,272 log Internal Server Error: /api/export_unplaced_students_cv/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1456, in export_unplaced_students_cv
+    queryset = EtudiantData.objects.filter(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1476, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1494, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1501, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1609, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1641, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1555, in build_filter
+    condition = self.build_lookup(lookups, col, value)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1372, in build_lookup
+    lhs = self.try_transform(lhs, name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1423, in try_transform
+    raise FieldError(
+django.core.exceptions.FieldError: Unsupported lookup 'stages' for ForeignKey or join on the field not permitted.
+ERROR 2026-01-08 17:58:06,282 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 500 158758
+ERROR 2026-01-08 17:58:06,490 log Internal Server Error: /api/export_unplaced_students_cv/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1456, in export_unplaced_students_cv
+    queryset = EtudiantData.objects.filter(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\manager.py", line 87, in manager_method
+    return getattr(self.get_queryset(), name)(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1476, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1494, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1501, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1609, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1641, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1555, in build_filter
+    condition = self.build_lookup(lookups, col, value)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1372, in build_lookup
+    lhs = self.try_transform(lhs, name)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1423, in try_transform
+    raise FieldError(
+django.core.exceptions.FieldError: Unsupported lookup 'stages' for ForeignKey or join on the field not permitted.
+ERROR 2026-01-08 17:58:06,496 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 500 158758
+INFO 2026-01-08 17:59:46,758 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 17:59:48,215 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 17:59:52,653 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 17:59:52,674 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-08 17:59:52,785 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 17:59:52,827 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 265
+INFO 2026-01-08 17:59:55,388 basehttp "GET /api/export_unplaced_students_cv/ HTTP/1.1" 200 8755882
+INFO 2026-01-08 18:00:21,450 basehttp "OPTIONS /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 0
+INFO 2026-01-08 18:00:21,509 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 1580
+INFO 2026-01-08 18:00:31,217 basehttp "OPTIONS /api/statistique_par_specialite/?semester=S4&specialite=DSI HTTP/1.1" 200 0
+INFO 2026-01-08 18:00:31,263 basehttp "GET /api/statistique_par_specialite/?semester=S4&specialite=DSI HTTP/1.1" 200 845
+INFO 2026-01-08 18:00:33,427 basehttp "OPTIONS /api/export_unplaced_students_cv/?semester=S4&specialite=DSI HTTP/1.1" 200 0
+ERROR 2026-01-08 18:00:33,599 log Internal Server Error: /api/export_unplaced_students_cv/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1463, in export_unplaced_students_cv
+    queryset = queryset.filter(semestre=semester)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1476, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1494, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1501, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1609, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1641, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1491, in build_filter
+    lookups, parts, reffed_expression = self.solve_lookup_type(arg, summarize)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1303, in solve_lookup_type
+    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1768, in names_to_path
+    raise FieldError(
+django.core.exceptions.FieldError: Cannot resolve keyword 'semestre' into field. Choices are: annee, etudiant, etudiant_id, id, idProgramme, moyenne, niveau, offres_etudiant, stages
+ERROR 2026-01-08 18:00:33,613 basehttp "GET /api/export_unplaced_students_cv/?semester=S4&specialite=DSI HTTP/1.1" 500 151762
+ERROR 2026-01-08 18:00:36,919 log Internal Server Error: /api/export_unplaced_students_cv/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1463, in export_unplaced_students_cv
+    queryset = queryset.filter(semestre=semester)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1476, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1494, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1501, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1609, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1641, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1491, in build_filter
+    lookups, parts, reffed_expression = self.solve_lookup_type(arg, summarize)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1303, in solve_lookup_type
+    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1768, in names_to_path
+    raise FieldError(
+django.core.exceptions.FieldError: Cannot resolve keyword 'semestre' into field. Choices are: annee, etudiant, etudiant_id, id, idProgramme, moyenne, niveau, offres_etudiant, stages
+ERROR 2026-01-08 18:00:36,926 basehttp "GET /api/export_unplaced_students_cv/?semester=S4&specialite=DSI HTTP/1.1" 500 151762
+ERROR 2026-01-08 18:00:39,964 log Internal Server Error: /api/export_unplaced_students_cv/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1463, in export_unplaced_students_cv
+    queryset = queryset.filter(semestre=semester)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1476, in filter
+    return self._filter_or_exclude(False, args, kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1494, in _filter_or_exclude
+    clone._filter_or_exclude_inplace(negate, args, kwargs)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\query.py", line 1501, in _filter_or_exclude_inplace
+    self._query.add_q(Q(*args, **kwargs))
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1609, in add_q
+    clause, _ = self._add_q(q_object, self.used_aliases)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1641, in _add_q
+    child_clause, needed_inner = self.build_filter(
+                                 ^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1491, in build_filter
+    lookups, parts, reffed_expression = self.solve_lookup_type(arg, summarize)
+                                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1303, in solve_lookup_type
+    _, field, _, lookup_parts = self.names_to_path(lookup_splitted, self.get_meta())
+                                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\db\models\sql\query.py", line 1768, in names_to_path
+    raise FieldError(
+django.core.exceptions.FieldError: Cannot resolve keyword 'semestre' into field. Choices are: annee, etudiant, etudiant_id, id, idProgramme, moyenne, niveau, offres_etudiant, stages
+ERROR 2026-01-08 18:00:39,970 basehttp "GET /api/export_unplaced_students_cv/?semester=S4&specialite=DSI HTTP/1.1" 500 151762
+INFO 2026-01-08 18:01:24,746 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 18:01:25,819 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 18:01:49,813 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 18:01:50,665 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 18:01:53,595 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 18:01:54,554 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 18:01:57,575 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 18:01:58,456 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 18:02:07,111 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 18:02:07,958 autoreload Watching for file changes with StatReloader
+INFO 2026-01-08 18:02:22,401 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-08 18:02:23,205 autoreload Watching for file changes with StatReloader

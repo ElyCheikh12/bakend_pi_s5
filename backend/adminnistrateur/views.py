@@ -3,10 +3,11 @@ from django.core.mail import EmailMessage
 import logging
 from django.conf import settings
 from django.shortcuts import render
-
+from django.db.models import Max
 from rest_framework.decorators import api_view, authentication_classes, permission_classes
 from rest_framework.response import Response
 from rest_framework import status
+from rest_framework.permissions import AllowAny  # pour tester sans auth
 
 from adminnistrateur.authentication import CookieJWTAuthentication
 from .serializers import EtudiantSerializerDetail
@@ -810,97 +811,76 @@ def attestation_detail(request, pk):
 
 
 
+from rest_framework.parsers import JSONParser
+
 @api_view(['POST'])
 @authentication_classes([JWTAuthentication])
 @permission_classes([IsAuthenticated])
-def sendMessgeAttestion(request, pk):
+def sendMessageAttestation(request, pk):
     try:
-        stage = Stage.objects.select_related(
-            'etudiant__etudiant'
-        ).get(pk=pk)
+        stage = Stage.objects.select_related('etudiant__etudiant').get(pk=pk)
     except Stage.DoesNotExist:
-        return Response(
-            {"error": "Stage introuvable"},
-            status=status.HTTP_404_NOT_FOUND
-        )
+        return Response({"error": "Stage introuvable"}, status=status.HTTP_404_NOT_FOUND)
 
     etudiant = stage.etudiant.etudiant
 
     if not etudiant.email:
-        return Response(
-            {"error": "L'étudiant n'a pas d'adresse email"},
-            status=status.HTTP_400_BAD_REQUEST
-        )
+        return Response({"error": "L'étudiant n'a pas d'adresse email"}, status=status.HTTP_400_BAD_REQUEST)
+
+    # 🔹 Récupérer le body envoyé par le frontend
+    body_text = request.data.get('body', '').strip()
+    if not body_text:
+        return Response({"error": "Le message est vide"}, status=status.HTTP_400_BAD_REQUEST)
 
     try:
         send_mail(
             subject="Attestation de stage",
-            message=(
-                f"Bonjour {etudiant.prenom},\n\n"
-                "Nous avons constaté que vous êtes en retard pour l'envoi de votre attestation de stage.\n"
-                "Merci de l'envoyer dès que possible afin de régulariser votre dossier.\n\n"
-                "Cordialement,\n"
-                "L'administration"
-            ),
+            message=f"Bonjour {etudiant.prenom},\n\n{body_text}\n\nCordialement,\nL'administration",
             from_email=settings.DEFAULT_FROM_EMAIL,
             recipient_list=[etudiant.email],
             fail_silently=False,
         )
     except Exception as e:
-        return Response(
-            {"error": f"Erreur lors de l'envoi de l'email : {str(e)}"},
-            status=status.HTTP_500_INTERNAL_SERVER_ERROR
-        )
+        return Response({"error": f"Erreur lors de l'envoi de l'email : {str(e)}"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
 
-    return Response(
-        {"message": "Email d’attestation envoyé avec succès"},
-        status=status.HTTP_200_OK
-    )
+    return Response({"message": "Email d’attestation envoyé avec succès"}, status=status.HTTP_200_OK)
 
 
 
 
-@api_view(['GET'])
+@api_view(['POST'])
 @authentication_classes([JWTAuthentication])
 @permission_classes([IsAuthenticated])
-def sendMessgeConvention(request, pk):
-    if request.method == 'GET':
-        try:
-           stage = Stage.objects.get(pk=pk)
-        except Stage.DoesNotExist:
-            return Response(
-                {"error": "Stage introuvable"},
-                status=status.HTTP_404_NOT_FOUND
-            )
+def sendMessageConvention(request, pk):
+    try:
+        stage = Stage.objects.select_related('etudiant__etudiant').get(pk=pk)
+    except Stage.DoesNotExist:
+        return Response({"error": "Stage introuvable"}, status=status.HTTP_404_NOT_FOUND)
 
-        email = stage.etudiant.etudiant.email
+    etudiant = stage.etudiant.etudiant
+    if not etudiant.email:
+        return Response({"error": "L'étudiant n'a pas d'adresse email"}, status=status.HTTP_400_BAD_REQUEST)
 
-        try:
-            send_mail(
-                subject="Convention  de stage",
-                message = (
-                    f"Bonjour {stage.etudiant.etudiant.prenom},\n\n"
-                    "Nous avons constaté que vous êtes en retard pour l'envoi de votre convention  de stage.\n"
-                    "Merci de l'envoyer dès que possible afin de régulariser votre dossier.\n\n"
-                    "Cordialement,\n"   
-                    "L'administration"
-                ),
+    # 🔹 Récupérer le body envoyé par le frontend
+    body_text = request.data.get('body', '').strip()
+    if not body_text:
+        return Response({"error": "Le message est vide"}, status=status.HTTP_400_BAD_REQUEST)
 
-                from_email=settings.DEFAULT_FROM_EMAIL,
-                recipient_list=[email],
-                fail_silently=False,
-            )
-        except Exception as e:
-            return Response(
-                {"error": str(e)},
-                status=status.HTTP_500_INTERNAL_SERVER_ERROR
-            )
-
-        return Response(
-            {"message": "Email d’attestation envoyé avec succès"},
-            status=status.HTTP_200_OK
+    try:
+        send_mail(
+            subject="Convention de stage",
+            message=f"Bonjour {etudiant.prenom},\n\n{body_text}\n\nCordialement,\nL'administration",
+            from_email=settings.DEFAULT_FROM_EMAIL,
+            recipient_list=[etudiant.email],
+            fail_silently=False,
         )
-    
+    except Exception as e:
+        return Response({"error": f"Erreur lors de l'envoi de l'email : {str(e)}"}, status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+    return Response({"message": "Email de convention envoyé avec succès"}, status=status.HTTP_200_OK)
+
+
+
 
 
 import pandas as pd
@@ -1206,3 +1186,327 @@ def sendEmailToEntreprise(request):
     except Exception as e:
         return Response({"error": f"Erreur lors de l'envoi de l'email: {str(e)}"},
                         status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
+
+
+# @api_view(['GET'])
+# def statistque(request):
+#     if request.method =='GET':
+#         last_year = EtudiantData.objects.aggregate(Max('annee'))['annee__max']
+
+#         semester= request.data.get('semester')
+#         if semester =='S4':
+#             std=EtudiantData.objects.filter(niveau=2) # dernie anne ajouter pour etduiant data
+#         if semester =='S6':
+#             std=EtudiantData.objects.filter(niveau=3) # dernie anne ajouter pour etduiant data
+#         if semester =='S2':
+#             std=EtudiantData.objects.filter(niveau=1) # dernie anne ajouter pour etduiant data
+        
+
+
+# from django.db.models import Count
+
+# @api_view(['GET'])
+# @permission_classes([AllowAny])
+# def statistique_par_specialite(request):
+#     semester = request.query_params.get('semester')
+
+#     if semester == 'S2':
+#         niveau = 1
+#     elif semester == 'S4':
+#         niveau = 2
+#     elif semester == 'S6':
+#         niveau = 3
+#     else:
+#         return Response(
+#             {"error": "Semester invalide (S2, S4, S6)"},
+#             status=400
+#         )
+#     last_year = EtudiantData.objects.aggregate(Max('annee'))['annee__max']
+    
+#     etudiants = EtudiantData.objects.filter(annee=last_year , niveau=niveau).select_related('etudiant').prefetch_related('stages')
+
+#     stats = etudiants.values('idProgramme').annotate(
+#         total=Count('id'),
+#         avec_stage=Count('id', filter=Q(stages__isnull=False)),
+#         sans_stage=Count('id', filter=Q(stages__isnull=True)),
+#     )
+
+#     result = []
+
+#     for s in stats:
+#         programme = s['idProgramme']
+#         total = s['total']
+#         avec_stage = s['avec_stage']
+
+#         pourcentage = round((avec_stage / total) * 100, 2) if total > 0 else 0
+
+#         # Détails étudiants par spécialité
+#         etudiants_details = []
+#         etudiants_prog = etudiants.filter(idProgramme=programme)
+
+#         for e in etudiants_prog:
+#             stage = getattr(e, 'stages', None)
+
+#             etudiants_details.append({
+#                 "id": e.id,
+#                 "nom": e.etudiant.nom,
+#                 "prenom": e.etudiant.prenom,
+#                 "annee": e.annee,
+#                 "moyenne": e.moyenne,
+#                 "stage": {
+#                     "existe": stage is not None,
+#                     "statut": stage.statut if stage else "Pas de stage",
+#                     "entreprise": stage.entreprise_nom if stage else None
+#                 }
+#             })
+
+#         result.append({
+#             "specialite": programme,
+#             "total_etudiants": total,
+#             "avec_stage": s['avec_stage'],
+#             "sans_stage": s['sans_stage'],
+#             "pourcentage_avec_stage": pourcentage,
+#             "etudiants": etudiants_details
+#         })
+
+#     return Response(result)
+
+
+
+# from django.db.models import Count, Q, Max
+
+# @api_view(['GET'])
+# @permission_classes([AllowAny])
+# def statistique_par_specialite(request):
+#     semester = request.query_params.get('semester')  # S2, S4, S6 ou None
+
+#     # 1️⃣ récupérer la dernière année disponible
+#     last_year = EtudiantData.objects.aggregate(Max('annee'))['annee__max']
+#     if not last_year:
+#         return Response({"error": "Aucune donnée d'étudiant trouvée."}, status=404)
+
+#     # 2️⃣ filtrer par année
+#     etudiants = EtudiantData.objects.filter(
+#         annee=last_year
+#     ).select_related('etudiant').prefetch_related('stages')
+
+#     # 3️⃣ filtrer par semestre si fourni
+#     niveau_map = {'S2': 1, 'S4': 2, 'S6': 3}
+#     if semester:
+#         niveau = niveau_map.get(semester)
+#         if not niveau:
+#             return Response({"error": "Semestre invalide (S2, S4, S6)"}, status=400)
+#         etudiants = etudiants.filter(niveau=niveau)
+
+#     # 4️⃣ définir les semestres à traiter
+#     semestres = [1, 2, 3] if not semester else [niveau]
+
+#     result = []
+
+#     for niv in semestres:
+#         etudiants_sem = etudiants.filter(niveau=niv)
+
+#         stats = etudiants_sem.values('idProgramme').annotate(
+#             total=Count('id'),
+#             avec_stage=Count('id', filter=Q(stages__isnull=False)),
+#             sans_stage=Count('id', filter=Q(stages__isnull=True)),
+#         )
+
+#         for s in stats:
+#             programme = s['idProgramme']
+#             total = s['total']
+#             avec_stage = s['avec_stage']
+#             pourcentage = round((avec_stage / total) * 100, 2) if total > 0 else 0
+
+#             data = {
+#                 "semestre": f"S{niv*2}",  # S2, S4, S6
+#                 "specialite": programme,
+#                 "total_etudiants": total,
+#                 "avec_stage": avec_stage,
+#                 "sans_stage": s['sans_stage'],
+#                 "pourcentage_avec_stage": pourcentage
+#             }
+
+#             # 🔹 Ajouter les détails uniquement si un semestre est choisi
+#             if semester:
+#                 etudiants_details = []
+#                 etudiants_prog = etudiants_sem.filter(idProgramme=programme)
+#                 for e in etudiants_prog:
+#                     stage = getattr(e, 'stages', None)
+#                     etudiants_details.append({
+#                         "matricule": e.etudiant.matricule if hasattr(e.etudiant, 'matricule') else None,
+#                         "nom": e.etudiant.nom,
+#                         "prenom": e.etudiant.prenom,
+#                         "specialite": e.idProgramme,
+#                         "has_stage": stage is not None
+#                     })
+#                 data["etudiants"] = etudiants_details
+
+#             result.append(data)
+
+#     return Response(result)
+
+
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
+from django.db.models import Count, Q, Max
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def statistique_par_specialite(request):
+    semester = request.query_params.get('semester')  # S2, S4, S6 ou None
+    specialite_filter = request.query_params.get('specialite')  # DSI, RSS, TWIN, AUTRE ou None
+
+    # 1️⃣ récupérer la dernière année disponible
+    last_year = EtudiantData.objects.aggregate(Max('annee'))['annee__max']
+    if not last_year:
+        return Response({"error": "Aucune donnée d'étudiant trouvée."}, status=404)
+
+    # 2️⃣ filtrer par année
+    etudiants = EtudiantData.objects.filter(
+        annee=last_year
+    ).select_related('etudiant').prefetch_related('stages')
+
+    # 3️⃣ filtrer par semestre si fourni
+    niveau_map = {'S2': 1, 'S4': 2, 'S6': 3}
+    if semester:
+        niveau = niveau_map.get(semester)
+        if not niveau:
+            return Response({"error": "Semestre invalide (S2, S4, S6)"}, status=400)
+        etudiants = etudiants.filter(niveau=niveau)
+
+    # 4️⃣ filtrer par spécialité si fourni
+    if specialite_filter:
+        etudiants = etudiants.filter(idProgramme=specialite_filter)
+
+    # 5️⃣ définir les semestres à traiter
+    semestres = [1, 2, 3] if not semester else [niveau]
+
+    result = []
+    # t = {"annee": last_year}
+    # result.append(t)
+
+    for niv in semestres:
+        etudiants_sem = etudiants.filter(niveau=niv)
+
+        stats = etudiants_sem.values('idProgramme').annotate(
+            total=Count('id'),
+            avec_stage=Count('id', filter=Q(stages__isnull=False)),
+            sans_stage=Count('id', filter=Q(stages__isnull=True)),
+        )
+
+        for s in stats:
+            programme = s['idProgramme']
+            total = s['total']
+            avec_stage = s['avec_stage']
+            pourcentage = round((avec_stage / total) * 100, 2) if total > 0 else 0
+
+            data = {
+                "semestre": f"S{niv*2}",  # S2, S4, S6
+                "specialite": programme,
+                "total_etudiants": total,
+                "avec_stage": avec_stage,
+                "sans_stage": s['sans_stage'],
+                "pourcentage_avec_stage": pourcentage,
+                "annee":last_year
+            }
+
+            # 🔹 Ajouter les détails uniquement si un semestre est choisi
+            if semester:
+                etudiants_details = []
+                etudiants_prog = etudiants_sem.filter(idProgramme=programme)
+                for e in etudiants_prog:
+                    stage = getattr(e, 'stages', None)
+                    etudiants_details.append({
+                        "matricule": e.etudiant.matricule if hasattr(e.etudiant, 'matricule') else None,
+                        "specialite": e.idProgramme,
+                        "has_stage": stage is not None
+                    })
+                data["etudiants"] = etudiants_details
+
+            result.append(data)
+
+    return Response(result)
+
+
+
+
+import os
+import zipfile
+from io import BytesIO
+from django.http import HttpResponse
+from django.utils.timezone import now
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import AllowAny
+from .models import EtudiantData
+
+
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def export_unplaced_students_cv(request):
+    last_year = now().year - 1
+
+    semester = request.GET.get('semester')
+    specialite = request.GET.get('specialite')
+
+    # 🔹 Étudiants de l'année précédente SANS stage
+    queryset = EtudiantData.objects.filter(
+        annee=last_year,
+        stages__isnull=True
+    )
+
+    # 🔹 Filtres dynamiques
+    niveau_map = {'S2': 1, 'S4': 2, 'S6': 3}
+    if semester:
+        niveau = niveau_map.get(semester)
+        if not niveau:
+            return Response({"error": "Semestre invalide (S2, S4, S6)"}, status=400)
+        queryset = queryset.filter(niveau=niveau)
+
+    if specialite:
+        queryset = queryset.filter(idProgramme=specialite)
+
+    zip_buffer = BytesIO()
+
+    with zipfile.ZipFile(zip_buffer, 'w', zipfile.ZIP_DEFLATED) as zip_file:
+        for etud_data in queryset.select_related('etudiant'):
+            etud = etud_data.etudiant
+            if etud.cv:
+                ext = os.path.splitext(etud.cv.name)[1]
+                filename = f"{etud.matricule}_{etud_data.idProgramme}{ext}"
+                zip_file.writestr(filename, etud.cv.read())
+
+    zip_buffer.seek(0)
+
+    response = HttpResponse(zip_buffer, content_type='application/zip')
+    response['Content-Disposition'] = (
+        f'attachment; filename=etudiants_sans_stage_{last_year}.zip'
+    )
+    return response
+
+
+
+# @api_view(['GET'])
+# @permission_classes([AllowAny])
+# def export_unplaced_students_cv(request):
+#     last_year = now().year - 1
+
+#     etudiants_last_year = EtudiantData.objects.filter(annee=last_year)
+#     etudiants_sans_stage = etudiants_last_year.filter(stages__isnull=True)
+
+#     zip_buffer = BytesIO()
+#     with zipfile.ZipFile(zip_buffer, 'w') as zip_file:
+#         for etud_data in etudiants_sans_stage:
+#             etud = etud_data.etudiant
+#             if etud.cv:
+#                 ext = os.path.splitext(etud.cv.name)[1]
+#                 filename = f"{etud.matricule}_{etud_data.idProgramme}{ext}"
+#                 zip_file.writestr(filename, etud.cv.read())
+
+#     zip_buffer.seek(0)
+#     response = HttpResponse(zip_buffer, content_type='application/zip')
+#     response['Content-Disposition'] = f'attachment; filename=etudiants_sans_stage_{last_year}.zip'
+#     return response

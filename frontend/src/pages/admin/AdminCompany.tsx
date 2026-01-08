@@ -137,6 +137,10 @@ export default function AdminCompany() {
     setShowModal(true);
   };
 
+
+
+  
+
   const handleSaveCompany = async () => {
     try {
       if (!newCompany.raisonSociale || !newCompany.email) {

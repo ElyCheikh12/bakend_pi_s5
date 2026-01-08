@@ -729,19 +729,25 @@ async getInternships(params?: {
   }
 
   
+ async statistique_par_specialite(params = {}) {
+  // params est un objet { semester: 'S4', specialite: 'DSI' }
+  const res = await this.api.get('/statistique_par_specialite/', { params });
+  return res.data;
+}
 
 
-  async sendReminder(idStage:number , type:string) {
+
+  async sendReminderWithBody(idStage:number , type:string , body:string) {
 
          if (type =='attestation') {
-              const  data  = await this.api.get(`/envoyeMessage/attestation/${idStage}/`, {
+              const  data  = await this.api.post(`/envoyeMessage/attestation/${idStage}/`, {body}, {
                 headers: { 'Content-Type': 'multipart/form-data' },
               });
               console.log(data);
               return data;
         }else if (type=='convention') {
 
-               const { data } = await this.api.get(`/envoyeMessage/convention/${idStage}/`, {
+               const { data } = await this.api.post(`/envoyeMessage/convention/${idStage}/`, {body} ,{
                 headers: { 'Content-Type': 'multipart/form-data' },
               });
               return data;
@@ -750,6 +756,16 @@ async getInternships(params?: {
     
 
   }
+
+    getZip(params = {}) {
+      return this.api.get(
+        '/export_unplaced_students_cv/',
+        {
+          params,
+          responseType: 'blob',
+        }
+      );
+    }
 
 
 

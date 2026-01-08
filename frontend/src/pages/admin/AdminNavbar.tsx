@@ -50,6 +50,13 @@ export default function AdminNavbar() {
       path: '/admin/stagiaires',
       icon: FileText,
     },
+     {
+      name: 'StatistiqueStage',
+      path: '/admin/StatistiqueStage',
+      icon: FileText,
+    },
+
+    
   ];
 
 const handleLogout = () => {

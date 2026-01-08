@@ -59,6 +59,8 @@ export  type Stage= {
     noteFinale?:number;
     has_convention:boolean;
     has_attestation:boolean;
+    convention_url:string;
+    attestation_url:string;
 }
 
 export  type Internship= {

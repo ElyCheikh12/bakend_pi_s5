@@ -30,6 +30,7 @@ import EtudiantLayout from './pages/Etudiant/EtudiantLayout';
 import EtudiantOffres from './pages/Etudiant/EtudiantOffres';
 import Etudiantstages from './pages/Etudiant/Etudiantstages';
 import EtudiantProfil from './pages/Etudiant/EtudiantProfil';
+import StatistiqueStage from './pages/admin/StatistiqueStage';
 // Importez vos autres composants admin depuis les anciens dossiers
 
 // Pages Entreprise
@@ -129,6 +130,8 @@ const AppRoutes: React.FC = () => {
         }
       >
         <Route index element={<Navigate to="dashboard" replace />} />
+         
+          <Route path="StatistiqueStage" element={<StatistiqueStage />} />
         <Route path="dashboard" element={<AdminDashboard />} />
         <Route path="students" element={<AdminStudents />} />
         <Route path="companies" element={<AdminCompany />} />

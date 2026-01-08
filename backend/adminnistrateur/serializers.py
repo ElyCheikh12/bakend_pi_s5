@@ -139,13 +139,14 @@ class StageSerializerDetails(serializers.ModelSerializer):
     entreprise=serializers.CharField(source='entreprise_nom', read_only=True)
     idProgramme=serializers.CharField(source='etudiant.idProgramme', read_only=True)
     niveau=serializers.CharField(source='etudiant.niveau', read_only=True)
-
+    attestation_url=serializers.SerializerMethodField()
+    convention_url=serializers.SerializerMethodField()
     class Meta:
         model = Stage
         fields = ['id', 'matricule', 'entreprise', 'idProgramme',  'niveau',
             'etudiant',  'statut',
             'noteEntreprise', 'noteJury', 'noteFinale',
-            'has_convention', 'has_attestation'
+            'has_convention', 'has_attestation' ,  'attestation_url' , 'convention_url'
         ]
     def get_etudiant(self , obj) :
          
@@ -154,6 +155,19 @@ class StageSerializerDetails(serializers.ModelSerializer):
     def get_has_convention(self, obj):
         # True si la convention existe et est signée
         return hasattr(obj, 'convention') and obj.convention.id
+    
+    def get_attestation_url(self, obj):
+            atts = AttestationStage.objects.filter(stage=obj.id).first()
+            if atts:
+                return f"http://127.0.0.1:8000{atts.fichier.url}"
+            return None
+
+    def get_convention_url(self, obj):
+        conv = ConventionStage.objects.filter(stage=obj.id).first()
+        if conv:
+            return f"http://127.0.0.1:8000{conv.fichier.url}"
+        return None
+
 
     def get_has_attestation(self, obj):
         # True si l'attestation existe

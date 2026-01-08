@@ -11,8 +11,8 @@ urlpatterns = [
     path('user_profil/' , views.user_profile),
     path('api/token/refresh/', TokenRefreshView.as_view(), name='token_refresh'),
     path('create_user/', views.create_user),
-    path('envoyeMessage/attestation/<int:pk>/' , views.sendMessgeAttestion),
-    path('envoyeMessage/convention/<int:pk>/' , views.sendMessgeConvention),
+    path('envoyeMessage/attestation/<int:pk>/' , views.sendMessageAttestation),
+    path('envoyeMessage/convention/<int:pk>/' , views.sendMessageConvention),
     
     # path('me/' , views.me),
 
@@ -40,6 +40,7 @@ urlpatterns = [
     
     path('offres/<int:pk>/', views.offre_detail),
 
+
     # Stages
     path('stages/', views.stages_list),
     path('stages/<int:pk>/', views.stage_detail),
@@ -58,6 +59,8 @@ urlpatterns = [
     path('stage/<int:pk>/assign_students/' , views.assign_students_to_stages),
     path('assign_students_to_stage_with_company/' , views.assign_students_to_stage_with_company),
 
-    path('sendEmailToEntreprise/' , views.sendEmailToEntreprise)
+    path('sendEmailToEntreprise/' , views.sendEmailToEntreprise),
+    path('statistique_par_specialite/', views.statistique_par_specialite) ,
+    path('export_unplaced_students_cv/' , views.export_unplaced_students_cv),
 
 ]
