@@ -728,6 +728,17 @@ async getInternships(params?: {
     return data;
   }
 
+ async  importEntreprises (file: File)  {
+        const formData = new FormData();
+       formData.append('file', file);
+
+      const { data } = await this.api.post('/importer_Entreprise/', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    });
+    return data;
+
+  }
+
   
  async statistique_par_specialite(params = {}) {
   // params est un objet { semester: 'S4', specialite: 'DSI' }

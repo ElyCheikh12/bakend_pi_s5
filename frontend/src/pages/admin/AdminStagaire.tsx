@@ -185,6 +185,25 @@ const [messageBody, setMessageBody] = useState('');
       filterable: true,
     },
     {
+      field: 'contact_entrprise',
+      headerName: 'contact entrprise',
+      flex: 1,
+      filterable: true,
+    },
+
+    {
+      field: 'sujet_stage',
+      headerName: 'Sujet',
+      flex: 1,
+      filterable: true,
+    },
+     {
+      field: 'enseignant',
+      headerName: 'enseignant',
+      flex: 1,
+      filterable: true,
+    },
+    {
       field: 'idProgramme',
       headerName: 'Spécialité',
       flex: 1,
@@ -220,12 +239,25 @@ const [messageBody, setMessageBody] = useState('');
         {params.value ? 'Existante' : 'Manquante'}
       </span>
       {params.value && params.row.convention_url ? (
+        <>
         <button
           onClick={() => window.open(params.row.convention_url, "_blank")}
           className="text-xs text-blue-600 hover:underline"
         >
           Voir
         </button>
+
+         <button
+          onClick={() => {
+            setSelectedStage(params.row);
+            setModalDocumentType('convention');
+            setShowModal(true);
+          }}
+          className="text-xs text-blue-600 hover:underline"
+        >
+          Envoyer rappel
+        </button>
+        </>
       ) : (
         <button
           onClick={() => {
@@ -252,12 +284,26 @@ const [messageBody, setMessageBody] = useState('');
         {params.value ? 'Existante' : 'Manquante'}
       </span>
       {params.value && params.row.attestation_url ? (
+        <>
         <button
           onClick={() => window.open(params.row.attestation_url, "_blank")}
           className="text-xs text-blue-600 hover:underline"
         >
           Voir
         </button>
+
+        
+        <button
+          onClick={() => {
+            setSelectedStage(params.row);
+            setModalDocumentType('attestation');
+            setShowModal(true);
+          }}
+          className="text-xs text-blue-600 hover:underline"
+        >
+          Envoyer rappel
+        </button>
+        </>
       ) : (
         <button
           onClick={() => {
@@ -278,32 +324,6 @@ const [messageBody, setMessageBody] = useState('');
 
 ,
 
-
-    {
-      field: 'documents',
-      headerName: 'Documents',
-      flex: 1.2,
-      sortable: false,
-      filterable: true,
-      type: 'singleSelect',
-      valueOptions: [
-        { value: 'complete', label: 'Complets' },
-        { value: 'convention', label: 'Conv. manquante' },
-        { value: 'attestation', label: 'Att. manquante' }
-      ],
-      renderCell: p => (
-        <div className="space-y-1">
-          <div className="flex items-center gap-1">
-            {p.row.has_convention ? <CheckCircle className="text-green-600 w-4" /> : <XCircle className="text-red-600 w-4" />}
-            <span className="text-xs">Convention</span>
-          </div>
-          <div className="flex items-center gap-1">
-            {p.row.has_attestation ? <CheckCircle className="text-green-600 w-4" /> : <XCircle className="text-red-600 w-4" />}
-            <span className="text-xs">Attestation</span>
-          </div>
-        </div>
-      )
-    },
     {
       field: 'actions',
       headerName: 'Actions',

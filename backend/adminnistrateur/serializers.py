@@ -73,12 +73,12 @@ class EtudiantSerializerDetail(serializers.ModelSerializer):
 class EntrepriseSerializer(serializers.ModelSerializer):
     class Meta:
         model = Entreprise
-        fields = '__all__'
+        exclude = ['user']
 
 class EntrepriseSerializerDetail(serializers.ModelSerializer):
     class Meta:
         model = Entreprise
-        fields = ['id' , 'raisonSociale']
+        fields = ['id' , 'Entreprise_d_accueil']
 
 class AdministrateurSerializer(serializers.ModelSerializer):
     class Meta:
@@ -94,7 +94,7 @@ class OffreStageSerializer(serializers.ModelSerializer):
         fields = '__all__'
 
 class OffreStageSerializerDetail(serializers.ModelSerializer):
-    entreprise=serializers.CharField(source='entreprise.raisonSociale')
+    entreprise=serializers.CharField(source='entreprise.Entreprise_d_accueil')
     class Meta:
         model = OffreStage
         fields = ['id','sujet_Stage' , 'remunerer', 'domaine','duree','status','technologie','niveauDemande','entreprise']
@@ -129,6 +129,28 @@ class StageSerializer(serializers.ModelSerializer):
     class Meta:
         model = Stage
         fields = '__all__'
+    
+    def validate(self, data):
+        """
+        Validation logique :
+        - Si offre == null → entreprise_nom est obligatoire
+        - Si offre != null → entreprise_nom est facultatif (peut être déduit de l'offre)
+        """
+        offre = data.get('offre')
+        entreprise_nom = data.get('entreprise_nom')
+        
+        # Si l'instance existe déjà, utiliser les valeurs existantes si non fournies
+        if self.instance:
+            offre = offre if 'offre' in data else self.instance.offre
+            entreprise_nom = entreprise_nom if 'entreprise_nom' in data else self.instance.entreprise_nom
+        
+        # Si pas d'offre, entreprise_nom est obligatoire
+        if not offre and not entreprise_nom:
+            raise serializers.ValidationError({
+                'entreprise_nom': 'Le nom de l\'entreprise est obligatoire lorsque aucune offre n\'est associée.'
+            })
+        
+        return data
 
 
 class StageSerializerDetails(serializers.ModelSerializer):
@@ -141,13 +163,16 @@ class StageSerializerDetails(serializers.ModelSerializer):
     niveau=serializers.CharField(source='etudiant.niveau', read_only=True)
     attestation_url=serializers.SerializerMethodField()
     convention_url=serializers.SerializerMethodField()
+    enseignant=serializers.CharField(source='enseignant.nom', read_only=True)
+    
     class Meta:
         model = Stage
         fields = ['id', 'matricule', 'entreprise', 'idProgramme',  'niveau',
             'etudiant',  'statut',
-            'noteEntreprise', 'noteJury', 'noteFinale',
-            'has_convention', 'has_attestation' ,  'attestation_url' , 'convention_url'
+            'noteEntreprise', 'noteJury', 'noteFinale', 'remunerer',
+            'has_convention', 'has_attestation' ,  'attestation_url' , 'convention_url' ,'sujet_stage','enseignant','contact_entrprise','nom_responsable_entrprise'
         ]
+
     def get_etudiant(self , obj) :
          
          return f"{obj.etudiant.etudiant.nom}  {obj.etudiant.etudiant.prenom}"

@@ -19,10 +19,23 @@ const API_URL = import.meta.env.VITE_HOST;
  * Gère toutes les requêtes vers le backend Django
  */
 class ApiService {
-  async addStudentsToSatge(payload: { etudiantId: number; entreprise: string; }) {
-     const { data } = await this.api.post(
-    '/etudiant/addStudentToStage/' ,payload
-  );
+  async addStudentsToSatge(payload: { 
+    etudiantId: number; 
+    entreprise: string;
+    responsable_nom?: string;
+    contact?: string;
+    sujet_stage?: string;
+    remunere?: boolean;
+    commentaire?: string;
+  }) {
+    const { data } = await this.api.post(
+      '/etudiant/addStudentToStage/',
+      payload,
+      {
+        headers: { 'Content-Type': 'application/json' }
+      }
+    );
+    return data;
   }
  
   private api: AxiosInstance;
@@ -150,8 +163,7 @@ async getOffers(page: number = 1) {
 
 
 
-async getStages(
-) {
+async getStages(){
   const token = localStorage.getItem('access_token');
 
   const { data } = await this.api.get<PaginatedResponse<Stage>>(
@@ -317,6 +329,67 @@ async handlePostuler(id: string) {
     return response.ok;
   }
 
+
+
+//   async updateDocument(formData: FormData ,stageId:string ): Promise<any> {
+//     const response = await this.api.put(`/etudiant/stages/${stageId}/update-document/`, {
+//       formData,
+//     });
+//     return  response.data;
+//   }
+
+//    async deleteDocument(stageId: string, documentType: 'attestation' | 'convention'): Promise<any> {
+//     const response = await this.api.delete(`/etudiant/stages/${stageId}/delete-document/`);
+//     return  response.data;
+//   }
+
+//    async updatePlagePaiement(stageId: number, plagePaiement: string) {
+//   const response = await this.api.put(
+//     `/etudiant/stages/${stageId}/update-plage-paiement/`,
+//     { plagePaiement }
+//   );
+//   return response.data;
+// }
+
+
+ async updateDocument(stageId: string, documentType: 'attestation' | 'convention', file: File): Promise<any> {
+    const formData = new FormData();
+    formData.append('file', file);
+    formData.append('document_type', documentType);
+    // Note: stage_id est dans l'URL, pas besoin de l'ajouter au FormData
+    
+    const response = await this.api.put(
+      `/etudiant/stages/${stageId}/update-document/`,
+      formData,
+      {
+        headers: {
+          'Content-Type': 'multipart/form-data',
+        },
+      }
+    );
+    return response.data;
+  }
+
+  // Supprimer un document
+  async deleteDocument(stageId: string, documentType: 'attestation' | 'convention'): Promise<any> {
+    const response = await this.api.delete(
+      `/etudiant/stages/${stageId}/delete-document/`,
+      {
+        params: { type: documentType }
+      }
+    );
+    return response.data;
+  }
+
+  // Mettre à jour la plage de paiement
+  async updatePlagePaiement(stageId: string, plagePaiement: string): Promise<any> {
+    const response = await this.api.put(
+      `/etudiant/stages/${stageId}/update-plage-paiement/`,
+      { plage_paiement: plagePaiement }  // Note: plage_paiement au lieu de plagePaiement
+    );
+    console.log(response);
+    return response.data;
+  }
 
 }
 export const apiService = new ApiService();

@@ -1463,13 +1463,13 @@ export default function AdminOffre() {
                 
                 <div>
                   <h2 className="text-2xl font-bold text-gray-900">Liste des Offres</h2>
-                  <p className="text-sm text-gray-600 mt-1">
+                  {/* <p className="text-sm text-gray-600 mt-1">
                     Cliquez sur l'icône ☰ pour filtrer chaque colonne
-                  </p>
+                  </p> */}
                 </div>
-              <div className="text-3xl font-bold text-gray-900">
+              {/* <div className="text-3xl font-bold text-gray-900">
                 {offers.length}
-              </div>
+              </div> */}
             </div>
           </div>
           

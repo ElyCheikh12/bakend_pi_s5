@@ -62,5 +62,6 @@ urlpatterns = [
     path('sendEmailToEntreprise/' , views.sendEmailToEntreprise),
     path('statistique_par_specialite/', views.statistique_par_specialite) ,
     path('export_unplaced_students_cv/' , views.export_unplaced_students_cv),
+    path('importer_Entreprise/' , views.importer_Entreprise)
 
 ]

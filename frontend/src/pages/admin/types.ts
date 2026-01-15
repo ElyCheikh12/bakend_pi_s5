@@ -1,9 +1,12 @@
 export  type Company ={
     id?:string;
-  raisonSociale:string;
-email:string;
-contact:string;
-domaineActivite:string;
+Entreprise_d_accueil:string,
+Nom_premiere_personne_responsable:string,
+tel:string,
+email:string,
+fonction:string,
+commentaire:string,
+accord_Convention:string,
 }
 
 export  type CompanyForm ={
@@ -61,6 +64,11 @@ export  type Stage= {
     has_attestation:boolean;
     convention_url:string;
     attestation_url:string;
+    remunerer:boolean;
+    sujet_stage:string;
+    enseignant:string;
+    contact_entrprise:string;
+    nom_responsable_entrprise:string;
 }
 
 export  type Internship= {

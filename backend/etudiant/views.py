@@ -8,8 +8,8 @@ from rest_framework.decorators import api_view, authentication_classes, permissi
 from rest_framework_simplejwt.authentication import JWTAuthentication
 from rest_framework.permissions import IsAuthenticated
 
-from adminnistrateur.models import Etudiant, EtudiantData, EtudiantExperience, OffreEtudiant, OffreStage, Stage
-from adminnistrateur.utils import StandardResultsSetPagination
+from adminnistrateur.models import AttestationStage, ConventionStage, Etudiant, EtudiantData, EtudiantExperience, OffreEtudiant, OffreStage, Stage
+from adminnistrateur.utils import StandardResultsSetPagination, validate_file_upload
 from etudiant.serializers import AttestationSerializer, ConventionStageSerializer, EtudiantSerializer, EtudiantSerializerDetail, EtudiantSerializerPartage, OffreEtudiantSerializer, OffreStageserializer, StageSerializer
     
 
@@ -37,14 +37,12 @@ def getOffers(request):
 def getStage(request):
     if request.method == 'GET':
         et=Etudiant.objects.get(user=request.user)
-        queryset = Stage.objects.filter(etudiant=et).prefetch_related(
+        dernier_etdata = EtudiantData.objects.filter(etudiant=et).order_by('-annee').first()
+
+        queryset = Stage.objects.filter(etudiant=dernier_etdata).prefetch_related(
             'convention', 'attestation'
               )
         
-        
-
-    
-
 
         paginator = StandardResultsSetPagination()
         result_page = paginator.paginate_queryset(queryset, request)
@@ -344,14 +342,21 @@ def addStudentToStage(request):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        # 4. Création du stage
-        Stage.objects.create(
+        # 4. Création du stage avec tous les champs disponibles
+        stage = Stage.objects.create(
             etudiant=etd_data,
-            entreprise_nom=request.data.get('entreprise')
+            entreprise_nom=request.data.get('entreprise', ''),
+            nom_responsable_entrprise=request.data.get('nom_responsable_entrprise', ''),
+            sujet_stage=request.data.get('sujet_stage', 'Stage non spécifié'),
+            contact_entrprise=request.data.get('contact', ''),
+            commentaire=request.data.get('commentaire', '')
         )
 
         return Response(
-            {"message": "Stage déclaré avec succès. L'administration sera informée."},
+            {
+                "message": "Stage déclaré avec succès. L'administration sera informée.",
+                "stage_id": stage.id
+            },
             status=status.HTTP_201_CREATED
         )
 
@@ -360,3 +365,121 @@ def addStudentToStage(request):
             {"error": "Profil étudiant introuvable"},
             status=status.HTTP_404_NOT_FOUND
         )
+
+
+
+
+
+
+
+@api_view(['PUT'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
+def update_document_stage(request , stage_id):
+    """
+    Met à jour ou crée une convention ou une attestation de stage
+    """
+    # stage_id = request.data.get('stage_id')
+    document_type = request.data.get('document_type')  # 'convention' | 'attestation'
+    file = request.FILES.get('file')
+
+    if not stage_id or not document_type or not file:
+        return Response(
+            {'error': 'stage_id, document_type et file sont requis'},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    try:
+        stage = Stage.objects.get(id=stage_id)
+    except Stage.DoesNotExist:
+        return Response({'error': 'Stage introuvable'}, status=status.HTTP_404_NOT_FOUND)
+
+    if document_type == 'convention':
+        convention, created = ConventionStage.objects.update_or_create(
+            stage=stage,
+            defaults={'fichier': file}
+        )
+        return Response({
+            'success': True,
+            'message': 'Convention de stage mise à jour'
+        })
+
+    elif document_type == 'attestation':
+        attestation, created = AttestationStage.objects.update_or_create(
+            stage=stage,
+            defaults={'fichier': file}
+        )
+        return Response({
+            'success': True,
+            'message': 'Attestation de stage mise à jour'
+        })
+
+    return Response(
+        {'error': 'Type de document invalide'},
+        status=status.HTTP_400_BAD_REQUEST
+    )
+
+
+
+@api_view(['DELETE'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
+def delete_document_stage(request, stage_id):
+    document_type = request.GET.get('type')  # 'attestation' | 'convention'
+
+    if document_type not in ['attestation', 'convention']:
+        return Response(
+            {'error': 'Type de document invalide'},
+            status=status.HTTP_400_BAD_REQUEST
+        )
+
+    try:
+        stage = Stage.objects.get(id=stage_id)
+    except Stage.DoesNotExist:
+        return Response({'error': 'Stage introuvable'}, status=status.HTTP_404_NOT_FOUND)
+
+    if document_type == 'convention':
+        ConventionStage.objects.filter(stage=stage).delete()
+        message = 'Convention supprimée'
+
+    else:
+        AttestationStage.objects.filter(stage=stage).delete()
+        message = 'Attestation supprimée'
+
+    return Response({
+        'success': True,
+        'message': message
+    })
+
+
+
+@api_view(['PUT'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
+def update_plage_paiement(request, stage_id):
+    """
+    Met à jour si le stage est rémunéré ou non
+    """
+    plage_paiement = request.data.get('plage_paiement')  # 'oui' | 'non'
+
+    # if plage_paiement not in ['oui', 'non']:
+    #     return Response(
+    #         {'error': 'plagePaiement doit être "oui" ou "non"'},
+    #         status=status.HTTP_400_BAD_REQUEST
+    #     )
+
+    try:
+        stage = Stage.objects.get(id=stage_id)
+    except Stage.DoesNotExist:
+        return Response({'error': 'Stage introuvable'}, status=status.HTTP_404_NOT_FOUND)
+
+    if stage.remunerer:
+        stage.plage_paiement=plage_paiement
+    
+    stage.save()
+
+    return Response({
+        'success': True,
+        'remunerer': stage.remunerer
+    })
+

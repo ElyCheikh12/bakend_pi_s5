@@ -1,30 +1,12 @@
-import React, { useEffect } from 'react';
-import { Outlet, useNavigate } from 'react-router-dom';
+import React from 'react';
+import { Outlet } from 'react-router-dom';
 import EtudiantNavbar from './EtudiantNavbar';
-// import EntrepriseNavbar from './EntrepriseNavbar';
 
 const EtudiantLayout: React.FC = () => {
-  const navigate = useNavigate();
-
-//   useEffect(() => {
-//     // Vérifier si l'utilisateur est connecté
-//     const user = localStorage.getItem('user');
-//     if (!user) {
-//       navigate('/login');
-//       return;
-//     }
-    
-//     // Vérifier que l'utilisateur est bien une entreprise
-//     const userData = JSON.parse(user);
-//     if (userData.user_type !== 'entreprise') {
-//       navigate('/unauthorized');
-//     }
-//   }, [navigate]);
-
   return (
-    <div className="min-h-screen bg-gray-50">
+    <div className="min-h-screen bg-gradient-to-br from-slate-50 via-blue-50/30 to-indigo-50/20">
       <EtudiantNavbar />
-      <main className="container mx-auto px-4 py-8">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <Outlet />
       </main>
     </div>

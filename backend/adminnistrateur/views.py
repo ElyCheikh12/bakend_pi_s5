@@ -4,6 +4,7 @@ import logging
 from django.conf import settings
 from django.shortcuts import render
 from django.db.models import Max
+
 from rest_framework.decorators import api_view, authentication_classes, permission_classes
 from rest_framework.response import Response
 from rest_framework import status
@@ -362,32 +363,50 @@ def etudiant_detail(request, pk):
 
     
 
-    
 @api_view(['GET', 'POST'])
 @authentication_classes([JWTAuthentication])
 @permission_classes([IsAuthenticated])
 def entreprises_list(request):
     if request.method == 'GET':
-        # Récupération des paramètres de filtrage
-        search = request.GET.get('search', '')
-        
         entreprises = Entreprise.objects.all()
-        
-        # Filtre par recherche
-        if search:
-            entreprises = entreprises.filter(
-                Q(raisonSociale__icontains=search) |
-                Q(email__icontains=search) |
-                Q(domaineActivite__icontains=search)
-            )
-        
-                
+
+        # Parcourir tous les paramètres reçus
+        filterable_fields = [
+            'Entreprise_d_accueil',
+            'Nom_premiere_personne_responsable',
+            'tel',
+            'email',
+            'fonction',
+            'commentaire',
+            'accord_Convention'
+        ]
+
+        filters = {}
+        for field in filterable_fields:
+            value = request.GET.get(field)
+            if value:
+                # Utiliser icontains pour filtre partiel
+                filters[f"{field}__icontains"] = value
+
+        if filters:
+            entreprises = entreprises.filter(**filters)
+
+        # Recherche globale sur raisonSociale, email, domaineActivite
+        # search = request.GET.get('search', '')
+        # if search:
+        #     entreprises = entreprises.filter(
+        #         Q(raisonSociale__icontains=search) |
+        #         Q(email__icontains=search) |
+        #         Q(domaineActivite__icontains=search)
+        #     )
+
         # Pagination
         paginator = StandardResultsSetPagination()
         result_page = paginator.paginate_queryset(entreprises, request)
         serializer = EntrepriseSerializer(result_page, many=True)
         
         return paginator.get_paginated_response(serializer.data)
+
     elif request.method == 'POST':
         try:
         # 1️⃣ Créer le CustomUser
@@ -396,10 +415,13 @@ def entreprises_list(request):
             # 2️⃣ Créer le profil Entreprise lié à ce CustomUser
             print(request.data)
             data ={
-                   "raisonSociale": request.data['raisonSociale'],
+                   "Entreprise_d_accueil": request.data.get('Entreprise_d_accueil', request.data.get('raisonSociale', '')),
                     "email": request.data['email'],
-                    "contact": request.data['contact'],
-                    "domaineActivite": request.data['domaineActivite'],
+                    "tel": request.data.get('tel', request.data.get('contact', '')),
+                    "Nom_premiere_personne_responsable": request.data.get('Nom_premiere_personne_responsable', ''),
+                    "fonction": request.data.get('fonction', ''),
+                    "commentaire": request.data.get('commentaire', ''),
+                    "accord_Convention": request.data.get('accord_Convention', ''),
                     "user":user.id
             
             }
@@ -503,7 +525,6 @@ def offres_list(request):
             offres = offres.filter(
                 Q(titre__icontains=search_filter) |
                 Q(description__icontains=search_filter) |
-                Q(entreprise__raisonSociale__icontains=search_filter) |
                 Q(competencesRequises__icontains=search_filter)
             )
         
@@ -627,86 +648,51 @@ def offre_detail(request, pk):
 # -----------------------
 # CRUD Stage
 # -----------------------
+from django.db.models import Max, Subquery, OuterRef , F
+
+
+
 @api_view(['GET'])
 def stages_list(request):
-    if request.method =='GET':
-        queryset = Stage.objects.select_related(
-            'etudiant'
-        ).prefetch_related(
-            'convention', 'attestation'
-        )
-        
-        # 🔹 Récupération des paramètres GET
-        matricule = request.GET.get('matricule')
-        statut = request.GET.get('status')
-        # has_attestation = request.GET.get('has_attestation')
-        documentType = request.GET.get('documentType')
-        # has_convention = request.GET.get('has_convention')
-        # without_convention = request.GET.get('without_convention')
-        niveau = request.GET.get('niveau')
-        specialty = request.GET.get('specialty')
-        if documentType:
-            if documentType == 'has_convention':
-                queryset = queryset.filter(convention__isnull=False)
-            elif documentType == 'without_convention':
-                queryset = queryset.filter(convention__isnull=True)
-            elif documentType == 'without_attestation':
-                queryset = queryset.filter(
-                    attestation__isnull=True
-                )
-            elif documentType == 'has_attestation':
-                queryset =queryset.filter(
-                    attestation__isnull=False
-                )
-            
-        # 🔹 Filtre par matricule étudiant
-        if matricule:
-            queryset = queryset.filter(
-                etudiant__etudiant__matricule=matricule
-            )
-        # 🔹 Filtre par spécialité
-        if specialty:
-            queryset = queryset.filter(
-                etudiant__idProgramme=specialty
-            )
-        # 🔹 Filtre par niveau
-        if niveau:
-            queryset = queryset.filter(
-                etudiant__niveau=niveau
-            )
+    # 🔹 Dernière année globale
+    last_year = EtudiantData.objects.aggregate(max_year=Max('annee'))['max_year']
 
-        # 🔹 Filtre par statut de stage
-        if statut:
-            queryset = queryset.filter(statut=statut)
+    queryset = Stage.objects.select_related('etudiant').prefetch_related('etudiant')
 
-        # 🔹 Seulement avec attestation
-        # if has_attestation == 'true':
-        #     queryset = queryset.filter(attestation__isnull=False)
+    # 🔹 Filtrer uniquement les stages de la dernière année
+    if last_year:
+        queryset = queryset.filter(etudiant__annee=last_year)
 
-        # # 🔹 Seulement sans attestation
-        # elif has_attestation == 'false':
-        #     queryset = queryset.filter(attestation__isnull=True)
+    # 🔹 Filtres GET
+    matricule = request.GET.get('matricule')
+    statut = request.GET.get('status')
+    documentType = request.GET.get('documentType')
+    specialty = request.GET.get('specialty')
 
-        # # 🔹 Seulement avec convention
-        # if has_convention == 'true':
-        #     queryset = queryset.filter(convention__isnull=False)
+    if documentType:
+        if documentType == 'has_convention':
+            queryset = queryset.filter(etudiant__stages__convention__isnull=False)
+        elif documentType == 'without_convention':
+            queryset = queryset.filter(etudiant__stages__convention__isnull=True)
+        elif documentType == 'has_attestation':
+            queryset = queryset.filter(etudiant__stages__attestation__isnull=False)
+        elif documentType == 'without_attestation':
+            queryset = queryset.filter(etudiant__stages__attestation__isnull=True)
 
-        paginator = StandardResultsSetPagination()
-        result_page = paginator.paginate_queryset(queryset, request)
-        
-        # Sérialiser les données
-        serializer = StageSerializerDetails(result_page, many=True)
-        
-        # Retourner la réponse paginée
-        return paginator.get_paginated_response(serializer.data)
-        
+    if matricule:
+        queryset = queryset.filter(etudiant__etudiant__matricule=matricule)
+    if specialty:
+        queryset = queryset.filter(etudiant__idProgramme=specialty)
+    if statut:
+        queryset = queryset.filter(statut=statut)
 
-    elif request.method == 'POST':
-        serializer = StageSerializer(data=request.data)
-        if serializer.is_valid():
-            serializer.save()
-            return Response(serializer.data, status=status.HTTP_201_CREATED)
-        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+    # 🔹 Pagination
+    paginator = StandardResultsSetPagination()
+    result_page = paginator.paginate_queryset(queryset, request)
+
+    serializer = StageSerializerDetails(result_page, many=True)
+    return paginator.get_paginated_response(serializer.data)
+
 
 @api_view(['DELETE'])
 def stage_detail(request, pk):
@@ -1041,7 +1027,7 @@ def assign_students_to_stages(request, pk):
         # Créer l'enregistrement si n'existe pas déjà
         obj, created_flag = Stage.objects.get_or_create(
             etudiant=etudiant,
-            entreprise_nom=offrestage.entreprise.raisonSociale,
+            entreprise_nom=offrestage.entreprise.Entreprise_d_accueil,
         )
         if created_flag:
             created.append(obj.id)
@@ -1081,9 +1067,10 @@ def assign_students_to_stage_with_company(request):
             try:
                 # Vérifier si un stage existe déjà
                 if Stage.objects.filter(etudiant=etudiant).exists():
+                    etudiant_name = f"{etudiant.etudiant.nom} {etudiant.etudiant.prenom}"
                     failed_students.append({
                         'student_id': etudiant.id,
-                        'name': f"{etudiant.nom} {etudiant.prenom}",
+                        'name': etudiant_name,
                         'error': 'Un stage existe déjà pour cet étudiant'
                     })
                     continue
@@ -1098,7 +1085,7 @@ def assign_students_to_stage_with_company(request):
             except Exception as e:
                 failed_students.append({
                     'student_id': etudiant.id,
-                    'name': f"{etudiant.nom} {etudiant.prenom}",
+                    'name': f"{etudiant.etudiant.nom} {etudiant.etudiant.prenom}",
                     'error': str(e)
                 })
 
@@ -1510,3 +1497,90 @@ def export_unplaced_students_cv(request):
 #     response = HttpResponse(zip_buffer, content_type='application/zip')
 #     response['Content-Disposition'] = f'attachment; filename=etudiants_sans_stage_{last_year}.zip'
 #     return response
+
+
+@api_view(['POST'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
+def importer_Entreprise(request):
+    """
+    Importe des entreprises depuis un fichier Excel.
+    Réservé aux administrateurs uniquement.
+    """
+    file = request.FILES.get('file')
+    if not file:
+        return Response({"error": "Aucun fichier fourni"}, status=status.HTTP_400_BAD_REQUEST)
+    
+    # Valider le fichier
+    is_valid, error_message = validate_file_upload(file, allowed_extensions=['.xlsx', '.xls'], max_size_mb=10)
+    if not is_valid:
+        return Response({"error": error_message}, status=status.HTTP_400_BAD_REQUEST)
+
+    try:
+        df = pd.read_excel(file)
+
+        # Normalisation des colonnes
+        df.columns = df.columns.str.strip()                    # supprime espaces début/fin
+        df.columns = df.columns.str.replace("’", "'")         # apostrophe spéciale → simple '
+        df.columns = df.columns.str.replace("\u200b", "")     # supprime caractères invisibles
+
+        # Colonnes attendues
+        required_columns = [
+            "Entreprise d'accueil",
+            "Nom de la première personne responsable",
+            "Tel",
+            "Email",
+            "Fonction",
+            "Commentaire",
+            "Accord Convention"
+        ]
+
+        for col in required_columns:
+            if col not in df.columns:
+                return Response({"error": f"Colonne manquante: {col}"}, status=status.HTTP_400_BAD_REQUEST)
+
+        for _, row in df.iterrows():
+            Entreprise_d_accueil = str(row.get("Entreprise d'accueil", "")).strip()
+            Nom_premiere_personne_responsable = str(row.get('Nom de la première personne responsable', '')).strip()
+            tel = str(row.get('Tel', '')).strip()
+            email = str(row.get('Email', '')).strip()
+            fonction = str(row.get('Fonction', '')).strip()
+            commentaire = str(row.get('Commentaire', '')).strip()
+            accord_Convention = str(row.get('Accord Convention', '')).strip()
+
+            if not email:
+                continue  # on ignore les lignes sans email
+
+            # Créer ou récupérer l'utilisateur
+            user, created_user = CustomUser.objects.get_or_create(
+                username=email,
+                defaults={
+                    'email': email,
+                    'password': make_password(email),
+                    'user_type': 'entreprise',
+                    'first_name': Nom_premiere_personne_responsable,
+                }
+            )
+
+            # Créer ou récupérer l'entreprise
+            entreprise, created_entreprise = Entreprise.objects.get_or_create(
+                email=email,
+                defaults={
+                    'Entreprise_d_accueil': Entreprise_d_accueil,
+                    'Nom_premiere_personne_responsable': Nom_premiere_personne_responsable,
+                    'email': email,
+                    'tel': tel,
+                    'fonction': fonction,
+                    'commentaire': commentaire,
+                    'accord_Convention': accord_Convention,
+                    'user': user,
+                }
+            )
+
+        logger.info(f"Importation terminée: {len(df)} entreprises traitées")
+        return Response({"success": "Importation terminée avec succès"})
+
+    except Exception as e:
+        logger.error(f"Erreur lors de l'importation: {str(e)}", exc_info=True)
+        return Response({"error": "Erreur lors de l'importation. Veuillez vérifier le format du fichier."},
+                        status=status.HTTP_500_INTERNAL_SERVER_ERROR)

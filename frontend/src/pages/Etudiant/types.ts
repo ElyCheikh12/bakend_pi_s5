@@ -89,7 +89,7 @@ share_token:string;
 
 export  type Stage= {
     id:string;
-    entrepriseName:string;
+    entreprise_nom:string;
     titreOffre:string;
     statut:string;
     periode:string;
@@ -98,6 +98,15 @@ export  type Stage= {
     noteFinale?:number;
     has_convention:boolean;
     has_attestation:boolean;
+    enseignant?:string,
+    commentaire:string;
+    remunerer:boolean;
+    plage_paiement:string;
+    sujet_stage:string;
+    nom_responsable_entrprise:string;
+    contact_entrprise:string;
+    attestation_url:string;
+    convention_url:string;
 }
 
 

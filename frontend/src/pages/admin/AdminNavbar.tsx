@@ -115,17 +115,17 @@ const isActive = (path: string) => location.pathname === path;
             {/* Actions - Desktop */}
             <div className="hidden md:flex md:items-center md:space-x-4">
               {/* Notifications */}
-              <Link
+              {/* <Link
                 to="/admin/notifications"
                 className="relative p-2 text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-full transition-colors"
-              >
-                <Bell className="w-5 h-5" />
+              > */}
+                {/* <Bell className="w-5 h-5" /> */}
                 {/* {unreadCount > 0 && (
                   <span className="absolute top-0 right-0 inline-flex items-center justify-center w-5 h-5 text-xs font-bold text-white bg-red-500 rounded-full">
                     {unreadCount > 9 ? '9+' : unreadCount}
                 //   </span> */}
                 {/* )} */}
-              </Link>
+              {/* </Link> */}
 
               {/* Profile Dropdown */}
               <div className="relative">

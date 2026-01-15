@@ -2,20 +2,20 @@
 import React from 'react';
 
 export const Button: React.FC<{
-  onClick?: () => void;
+  onClick?: (e?: React.MouseEvent<HTMLButtonElement>) => void;
   children: React.ReactNode;
   variant?: 'primary' | 'secondary' | 'danger' | 'ghost' | 'outline';
   className?: string;
   type?: "button" | "submit" | "reset";
   disabled?: boolean;
 }> = ({ onClick, children, variant = 'primary', className = '', type = "button", disabled }) => {
-  const baseStyles = "px-4 py-2 rounded-lg font-medium transition-all focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2";
+  const baseStyles = "px-5 py-2.5 rounded-xl font-semibold transition-all duration-200 focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-sm";
   const variants = {
-    primary: "bg-indigo-600 text-white hover:bg-indigo-700 focus:ring-indigo-500",
-    secondary: "bg-emerald-600 text-white hover:bg-emerald-700 focus:ring-emerald-500",
-    danger: "bg-red-600 text-white hover:bg-red-700 focus:ring-red-500",
-    ghost: "text-slate-600 hover:bg-slate-100 focus:ring-slate-300",
-    outline: "border border-slate-300 text-slate-700 hover:bg-slate-50 focus:ring-slate-400"
+    primary: "bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-700 hover:to-purple-700 focus:ring-indigo-500 shadow-lg shadow-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/40",
+    secondary: "bg-blue-to-r from-emerald-500 to-teal-600 text-white hover:from-emerald-600 hover:to-teal-700 focus:ring-emerald-500 shadow-lg shadow-emerald-500/30",
+    danger: "bg-gradient-to-r from-red-500 to-rose-600 text-white hover:from-red-600 hover:to-rose-700 focus:ring-red-500 shadow-lg shadow-red-500/30",
+    ghost: "text-slate-700 hover:bg-slate-100 hover:text-indigo-600 focus:ring-slate-300",
+    outline: "border-2 border-slate-300 text-slate-700 hover:bg-gradient-to-r hover:from-slate-50 hover:to-indigo-50 hover:border-indigo-300 hover:text-indigo-600 focus:ring-indigo-400"
   };
 
   return (
@@ -27,25 +27,26 @@ export const Button: React.FC<{
 
 export const Badge: React.FC<{ children: React.ReactNode; color?: string }> = ({ children, color = 'blue' }) => {
   const colors: Record<string, string> = {
-    blue: "bg-blue-100 text-blue-700",
-    green: "bg-green-100 text-green-700",
-    yellow: "bg-yellow-100 text-yellow-700",
-    red: "bg-red-100 text-red-700",
-    slate: "bg-slate-100 text-slate-700",
-    purple: "bg-purple-100 text-purple-700",
+    blue: "bg-gradient-to-r from-blue-100 to-indigo-100 text-blue-700 border border-blue-200/50",
+    green: "bg-gradient-to-r from-emerald-100 to-teal-100 text-emerald-700 border border-emerald-200/50",
+    yellow: "bg-gradient-to-r from-amber-100 to-yellow-100 text-amber-700 border border-amber-200/50",
+    red: "bg-gradient-to-r from-red-100 to-rose-100 text-red-700 border border-red-200/50",
+    slate: "bg-gradient-to-r from-slate-100 to-slate-200 text-slate-700 border border-slate-200/50",
+    purple: "bg-gradient-to-r from-purple-100 to-pink-100 text-purple-700 border border-purple-200/50",
+    indigo: "bg-gradient-to-r from-indigo-100 to-purple-100 text-indigo-700 border border-indigo-200/50",
   };
   return (
-    <span className={`px-2.5 py-0.5 rounded-full text-xs font-semibold ${colors[color] || colors.slate}`}>
+    <span className={`px-3 py-1 rounded-full text-xs font-bold shadow-sm ${colors[color] || colors.slate}`}>
       {children}
     </span>
   );
 };
 
 export const Card: React.FC<{ children: React.ReactNode; className?: string; title?: string }> = ({ children, className = '', title }) => (
-  <div className={`bg-white border border-slate-200 rounded-xl shadow-sm overflow-hidden ${className}`}>
+  <div className={`bg-white/80 backdrop-blur-sm border border-slate-200/50 rounded-2xl shadow-slate-200/50 overflow-hidden transition-all duration-300 hover:`}>
     {title && (
-      <div className="px-6 py-4 border-b border-slate-100">
-        <h3 className="font-semibold text-slate-800">{title}</h3>
+      <div className="px-6 py-4 border-b border-slate-100/50 bg-gradient-to-r from-slate-50 to-white">
+        <h3 className="font-bold text-slate-800 text-lg">{title}</h3>
       </div>
     )}
     <div className="p-6">
@@ -73,9 +74,10 @@ export const Input: React.FC<{
         onChange={onChange}
         placeholder={placeholder}
         disabled={disabled}
-        className="px-3 py-2 border border-slate-300 rounded-lg
-                   focus:outline-none focus:ring-2 focus:ring-indigo-500
-                   disabled:bg-slate-50 disabled:text-slate-500"
+        className="px-4 py-3 border-2 border-slate-200 rounded-xl
+                   focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500
+                   disabled:bg-slate-50 disabled:text-slate-500 transition-all duration-200
+                   placeholder:text-slate-400"
       />
     ) : (
       <input
@@ -84,9 +86,10 @@ export const Input: React.FC<{
         onChange={onChange}
         placeholder={placeholder}
         disabled={disabled}
-        className="px-3 py-2 border border-slate-300 rounded-lg
-                   focus:outline-none focus:ring-2 focus:ring-indigo-500
-                   disabled:bg-slate-50 disabled:text-slate-500"
+        className="px-4 py-3 border-2 border-slate-200 rounded-xl
+                   focus:outline-none focus:ring-2 focus:ring-indigo-500/50 focus:border-indigo-500
+                   disabled:bg-slate-50 disabled:text-slate-500 transition-all duration-200
+                   placeholder:text-slate-400"
       />
     )}
   </div>

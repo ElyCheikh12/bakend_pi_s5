@@ -67,7 +67,7 @@ class EtudiantExperience(models.Model):
     current = models.BooleanField(default=False)       
 
     def __str__(self):
-        return f"{self.titre} @ {self.entreprise}"
+        return self.titre
 
 class EtudiantData(models.Model):
     etudiant = models.ForeignKey(
@@ -88,15 +88,18 @@ class EtudiantData(models.Model):
 # Entreprise
 # -----------------------------------
 class Entreprise(models.Model):
-    raisonSociale = models.CharField(max_length=200)
+    Entreprise_d_accueil=models.CharField(max_length=200)
+    Nom_premiere_personne_responsable=models.CharField(max_length=200)
+    tel=models.CharField(max_length=200)
     email = models.EmailField(unique=True)
-    contact = models.CharField(max_length=50)
-    domaineActivite = models.CharField(max_length=100)
+    fonction = models.CharField(max_length=50)
+    commentaire = models.CharField(max_length=100)
+    accord_Convention=models.CharField(max_length=100)
     user = models.OneToOneField(CustomUser, on_delete=models.CASCADE, related_name='entreprise')
 
 
     def __str__(self):
-        return self.raisonSociale
+        return self.Entreprise_d_accueil
 
 # -----------------------------------
 # Administrateur
@@ -137,6 +140,10 @@ class OffreEtudiant(models.Model):
     etudiant = models.ForeignKey(EtudiantData, on_delete=models.CASCADE, related_name='offres_etudiant')
     offre = models.ForeignKey(OffreStage, on_delete=models.CASCADE, related_name='offres_etudiant')
 
+
+class Enseignant (models.Model):
+    nom = models.CharField(max_length=200)
+
 # -----------------------------------
 # Stage
 # -----------------------------------
@@ -153,7 +160,16 @@ class Stage(models.Model):
         null=True,
         blank=True
     )
+    offre= models.ForeignKey(OffreStage, null=True, on_delete=models.CASCADE, related_name='offre')
     statut = models.CharField(max_length=20, choices=STATUT_CHOICES, default='En attente')
+    sujet_stage=models.CharField(max_length=150)
+    enseignant=models.ForeignKey(Enseignant , null=True,
+        blank=True ,on_delete=models.CASCADE, related_name='enseignant')
+    remunerer=models.BooleanField(default=False)
+    contact_entrprise=models.CharField(max_length=150)
+    commentaire=models.CharField(max_length=150)
+    nom_responsable_entrprise=models.CharField(max_length=150)
+    plage_paiement=models.CharField(max_length=150 , default='pas Encors connait')
     noteEntreprise = models.FloatField(null=True, blank=True)
     noteJury = models.FloatField(null=True, blank=True)
     noteFinale = models.FloatField(null=True, blank=True)
@@ -169,7 +185,12 @@ class Stage(models.Model):
         self.save()
 
     def __str__(self):
-        return f"{self.etudiant} - {self.offre.titre}"
+        if self.offre:
+            return f"{self.etudiant} - {self.offre.sujet_Stage}"
+        elif self.entreprise_nom:
+            return f"{self.etudiant} - {self.entreprise_nom}"
+        else:
+            return f"{self.etudiant} - Stage"
 
 # -----------------------------------
 # Convention de stage
