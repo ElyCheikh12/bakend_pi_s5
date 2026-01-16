@@ -11,8 +11,8 @@ from rest_framework import status
 from rest_framework.permissions import AllowAny  # pour tester sans auth
 
 from adminnistrateur.authentication import CookieJWTAuthentication
-from .serializers import EtudiantSerializerDetail
-from .models import Etudiant, Entreprise, Administrateur, OffreEtudiant, OffreStage, Stage, ConventionStage, AttestationStage, EtudiantData
+from .serializers import EtudiantSerializerDetail, TeacherSerializer
+from .models import Enseignant, Etudiant, Entreprise, Administrateur, OffreEtudiant, OffreStage, Stage, ConventionStage, AttestationStage, EtudiantData
 from .serializers import (
     EntrepriseSerializerDetail, EtudiantDataSerializer, EtudiantSerializer, EntrepriseSerializer, AdministrateurSerializer, MyTokenObtainPairSerializer, OffreStageEtudiantSerialize, OffreStageEtudiantSerializer,
     OffreStageSerializer, OffreStageSerializerDetail, StageSerializer, ConventionStageSerializer, AttestationStageSerializer, StageSerializerDetails
@@ -1584,3 +1584,111 @@ def importer_Entreprise(request):
         logger.error(f"Erreur lors de l'importation: {str(e)}", exc_info=True)
         return Response({"error": "Erreur lors de l'importation. Veuillez vérifier le format du fichier."},
                         status=status.HTTP_500_INTERNAL_SERVER_ERROR)
+
+
+
+
+
+
+
+
+@api_view(['POST'])
+def importer_Teacher(request):
+    """
+    Importer les enseignants depuis un fichier Excel contenant uniquement la colonne 'nom'.
+    """
+    # Vérifier qu’un fichier est présent
+    excel_file = request.FILES.get('file')
+    if not excel_file:
+        return Response({'error': 'Fichier requis'}, status=400)
+
+    try:
+        # Lire le fichier Excel
+        df = pd.read_excel(excel_file)
+
+        # Vérifier que la colonne 'nom' existe
+        if 'nom' not in df.columns:
+            return Response({'error': "La colonne 'nom' est requise"}, status=400)
+
+        # Ajouter chaque enseignant dans la base si il n'existe pas déjà
+        created = 0
+        for nom in df['nom']:
+            nom = str(nom).strip()  # Nettoyer les espaces
+            if nom and not Enseignant.objects.filter(nom__iexact=nom).exists():
+                Enseignant.objects.create(nom=nom)
+                created += 1
+
+        # Retourner tous les enseignants
+        enseignants = list(Enseignant.objects.values('id', 'nom'))
+
+        return Response({
+            'message': f'{created} enseignants ajoutés',
+            'results': enseignants,
+            'pagination': {'count': len(enseignants)}
+        })
+
+    except Exception as e:
+        return Response({'error': str(e)}, status=500)
+
+
+
+
+
+@api_view(['GET', 'POST'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
+def get_teachers(request):
+    # Récupérer les paramètres
+    if request.method == 'GET':
+        # level = request.GET.get('level', '').strip()
+        # stage_filter = request.GET.get('stage', '').strip().lower()  # true / false
+        # search = request.GET.get('search', '').strip()
+        # specialite = request.GET.get('specialite', '').strip()
+        page_size = request.GET.get('page_size', '10').strip()
+
+        # Dernière année pour chaque étudiant
+        # latest_annee = EtudiantData.objects.filter(
+        #     etudiant=OuterRef('etudiant')
+        # ).order_by('-annee').values('annee')[:1]
+
+        # queryset = EtudiantData.objects.filter(
+        #     annee=Subquery(latest_annee)
+        # ).select_related('etudiant')
+
+        # Filtrer par spécialité
+        # if specialite:
+        #     queryset = queryset.filter(idProgramme=specialite)
+
+        # Filtrer par niveau
+        # if level:
+        #     queryset = queryset.filter(niveau=level)
+
+        # Filtrer par stage en cours
+        # if stage_filter in ['true', 'false']:
+        #     stage_en_cours = Stage.objects.filter(
+        #         etudiant=OuterRef('pk')
+        #     )
+        #     queryset = queryset.annotate(has_stage=Exists(stage_en_cours))
+        #     if stage_filter == 'true':
+        #         queryset = queryset.filter(has_stage=True)
+        #     elif stage_filter == 'false':
+        #         queryset = queryset.filter(has_stage=False)
+
+        # Filtre recherche
+        # if search:
+        #     queryset = queryset.filter(
+        #         Q(etudiant__nom__icontains=search) |
+        #         Q(etudiant__prenom__icontains=search) |
+        #         Q(etudiant__email__icontains=search) |
+        #         Q(etudiant__matricule__icontains=search)
+        #     )
+        teachers= Enseignant.objects.all()
+        # Pagination
+        paginator = StandardResultsSetPagination()
+        paginator.page_size = int(page_size) if page_size.isdigit() else 10
+        result_page = paginator.paginate_queryset(teachers, request)
+
+        # Sérialisation
+        serializer = TeacherSerializer(result_page, many=True, context={'request': request})
+
+        return paginator.get_paginated_response(serializer.data)

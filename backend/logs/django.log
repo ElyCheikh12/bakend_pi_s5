@@ -9805,3 +9805,1269 @@ INFO 2026-01-15 18:59:30,259 autoreload C:\Users\HP\Documents\PI S5\backend\pis5
 INFO 2026-01-15 18:59:31,165 autoreload Watching for file changes with StatReloader
 INFO 2026-01-15 18:59:46,649 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
 INFO 2026-01-15 18:59:47,720 autoreload Watching for file changes with StatReloader
+INFO 2026-01-15 19:01:31,464 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 595
+INFO 2026-01-15 19:01:32,572 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-15 19:01:32,632 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-15 19:01:33,056 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 595
+INFO 2026-01-15 19:01:33,075 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 595
+INFO 2026-01-15 19:02:03,248 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 595
+INFO 2026-01-15 19:08:33,738 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-15 19:08:33,740 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-15 19:08:33,936 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-15 19:08:33,954 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-15 19:08:34,467 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-15 19:08:34,467 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-15 19:08:34,646 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1478
+INFO 2026-01-15 19:08:34,700 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1478
+INFO 2026-01-15 19:11:47,957 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-15 19:11:47,974 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-15 19:11:48,881 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1478
+INFO 2026-01-15 19:11:48,919 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1478
+INFO 2026-01-15 19:11:55,721 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-15 19:11:55,740 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-15 19:11:56,363 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 595
+INFO 2026-01-15 19:11:56,411 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 595
+INFO 2026-01-15 22:52:37,044 autoreload Watching for file changes with StatReloader
+INFO 2026-01-15 22:53:14,039 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-15 22:53:14,040 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-15 22:53:14,368 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-15 22:53:14,388 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+WARNING 2026-01-15 22:53:46,090 log Not Found: /favicon.ico
+WARNING 2026-01-15 22:53:46,091 basehttp "GET /favicon.ico HTTP/1.1" 404 2839
+WARNING 2026-01-15 22:53:46,106 log Not Found: /favicon.ico
+WARNING 2026-01-15 22:53:46,108 basehttp "GET /favicon.ico HTTP/1.1" 404 2839
+INFO 2026-01-15 22:53:51,857 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-15 22:53:51,899 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-15 22:53:53,790 basehttp "OPTIONS /api/stages/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-15 22:53:53,802 basehttp "OPTIONS /api/stages/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-15 22:53:53,936 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 595
+INFO 2026-01-15 22:53:53,996 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 595
+INFO 2026-01-15 22:53:58,397 basehttp "OPTIONS /api/entreprises_reaison_id/ HTTP/1.1" 200 0
+INFO 2026-01-15 22:53:58,400 basehttp "OPTIONS /api/offres/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-15 22:53:58,415 basehttp "OPTIONS /api/entreprises_reaison_id/ HTTP/1.1" 200 0
+INFO 2026-01-15 22:53:58,418 basehttp "OPTIONS /api/offres/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-15 22:53:58,436 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 115
+INFO 2026-01-15 22:53:58,443 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 1107
+INFO 2026-01-15 22:53:58,468 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 1107
+INFO 2026-01-15 22:53:58,471 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 115
+INFO 2026-01-15 22:54:34,802 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-15 22:54:34,819 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-15 22:54:35,059 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 115
+INFO 2026-01-15 22:54:35,071 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 1107
+INFO 2026-01-15 22:54:35,098 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 115
+INFO 2026-01-15 22:54:35,100 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 1107
+INFO 2026-01-15 22:54:38,862 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-15 22:54:38,875 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-15 22:54:39,019 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1478
+INFO 2026-01-15 22:54:39,083 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1478
+INFO 2026-01-15 22:54:41,945 basehttp "OPTIONS /api/entreprises/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-15 22:54:41,945 basehttp "OPTIONS /api/entreprises/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-15 22:54:41,956 basehttp "OPTIONS /api/entreprises/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-15 22:54:41,957 basehttp "OPTIONS /api/entreprises/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-15 22:54:42,008 basehttp "GET /api/entreprises/?page=1&page_size=10 HTTP/1.1" 200 2471
+INFO 2026-01-15 22:54:42,046 basehttp "GET /api/entreprises/?page=1&page_size=10 HTTP/1.1" 200 2471
+INFO 2026-01-15 22:54:42,074 basehttp "GET /api/entreprises/?page=1&page_size=10 HTTP/1.1" 200 2471
+INFO 2026-01-15 22:54:42,105 basehttp "GET /api/entreprises/?page=1&page_size=10 HTTP/1.1" 200 2471
+INFO 2026-01-15 22:54:44,885 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 115
+INFO 2026-01-15 22:54:44,898 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 1107
+INFO 2026-01-15 22:54:44,912 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 115
+INFO 2026-01-15 22:54:44,921 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 1107
+INFO 2026-01-15 22:54:47,115 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 595
+INFO 2026-01-15 22:54:47,169 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 595
+INFO 2026-01-15 22:54:50,145 basehttp "OPTIONS /api/statistique_par_specialite/ HTTP/1.1" 200 0
+INFO 2026-01-15 22:54:50,147 basehttp "OPTIONS /api/statistique_par_specialite/ HTTP/1.1" 200 0
+INFO 2026-01-15 22:54:50,301 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 133
+INFO 2026-01-15 22:54:50,376 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 133
+INFO 2026-01-15 22:55:03,656 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-15 22:55:03,657 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-15 22:55:03,682 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-15 22:55:03,712 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-15 22:55:04,085 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-15 22:55:04,086 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-15 22:55:04,164 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1478
+INFO 2026-01-15 22:55:04,237 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1478
+INFO 2026-01-15 22:55:24,569 basehttp "OPTIONS /api/api/token/ HTTP/1.1" 200 0
+WARNING 2026-01-15 22:55:26,532 log Unauthorized: /api/api/token/
+WARNING 2026-01-15 22:55:26,534 basehttp "POST /api/api/token/ HTTP/1.1" 401 63
+INFO 2026-01-15 22:55:31,425 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1478
+INFO 2026-01-15 22:55:31,527 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1478
+INFO 2026-01-15 22:55:42,533 basehttp "POST /api/api/token/ HTTP/1.1" 200 568
+INFO 2026-01-15 22:55:42,563 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-15 22:55:42,641 basehttp "OPTIONS /api/etudiant/profil/ HTTP/1.1" 200 0
+INFO 2026-01-15 22:55:42,653 basehttp "OPTIONS /api/etudiant/profil/ HTTP/1.1" 200 0
+INFO 2026-01-15 22:55:42,741 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 282
+INFO 2026-01-15 22:55:42,786 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 282
+INFO 2026-01-15 22:55:43,149 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 282
+INFO 2026-01-15 22:55:43,208 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 282
+INFO 2026-01-15 22:56:58,093 basehttp "OPTIONS /api/etudiant/addStudentToStage/ HTTP/1.1" 200 0
+INFO 2026-01-15 22:56:58,343 basehttp "POST /api/etudiant/addStudentToStage/ HTTP/1.1" 201 89
+INFO 2026-01-15 22:57:01,005 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 281
+INFO 2026-01-15 22:57:04,513 basehttp "OPTIONS /api/etudiant/stages/ HTTP/1.1" 200 0
+INFO 2026-01-15 22:57:04,522 basehttp "OPTIONS /api/etudiant/stages/ HTTP/1.1" 200 0
+INFO 2026-01-15 22:57:04,603 basehttp "GET /api/etudiant/stages/ HTTP/1.1" 200 613
+INFO 2026-01-15 22:57:04,653 basehttp "GET /api/etudiant/stages/ HTTP/1.1" 200 613
+INFO 2026-01-15 22:57:22,511 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 281
+INFO 2026-01-15 22:57:22,562 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 281
+INFO 2026-01-15 22:57:28,201 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-15 22:57:28,223 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-15 22:57:28,618 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1477
+INFO 2026-01-15 22:57:28,678 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1477
+INFO 2026-01-15 22:57:38,589 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1003
+INFO 2026-01-15 22:57:38,643 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1003
+INFO 2026-01-15 22:58:57,484 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 115
+INFO 2026-01-15 22:58:57,484 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 1107
+INFO 2026-01-15 22:58:57,509 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 115
+INFO 2026-01-15 22:58:57,513 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 1107
+INFO 2026-01-15 22:59:46,206 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1003
+INFO 2026-01-15 22:59:46,263 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1003
+INFO 2026-01-15 22:59:47,136 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 115
+INFO 2026-01-15 22:59:47,156 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 1107
+INFO 2026-01-15 22:59:47,175 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 115
+INFO 2026-01-15 22:59:47,180 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 1107
+INFO 2026-01-16 00:10:20,154 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 00:10:20,194 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 00:22:08,792 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-16 00:22:08,818 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-16 00:22:08,976 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 281
+INFO 2026-01-16 00:22:09,020 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 281
+INFO 2026-01-16 00:55:52,463 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-16 00:55:52,467 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-16 00:55:52,934 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-16 00:55:52,974 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-16 00:55:53,143 basehttp "OPTIONS /api/etudiant/profil/ HTTP/1.1" 200 0
+INFO 2026-01-16 00:55:53,150 basehttp "OPTIONS /api/etudiant/profil/ HTTP/1.1" 200 0
+INFO 2026-01-16 00:55:53,248 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 281
+INFO 2026-01-16 00:55:53,301 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 281
+INFO 2026-01-16 00:56:59,035 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-16 00:56:59,058 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-16 00:56:59,200 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 281
+INFO 2026-01-16 00:56:59,246 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 281
+INFO 2026-01-16 01:22:03,181 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-16 01:22:03,212 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-16 01:22:03,525 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 281
+INFO 2026-01-16 01:22:03,648 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 281
+INFO 2026-01-16 01:24:21,678 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-16 01:24:21,692 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-16 01:24:21,763 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 281
+INFO 2026-01-16 01:24:21,780 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 281
+INFO 2026-01-16 01:25:05,055 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-16 01:25:05,061 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-16 01:25:05,247 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:25:05,267 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:25:05,483 basehttp "OPTIONS /api/offres/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-16 01:25:05,506 basehttp "OPTIONS /api/offres/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-16 01:25:05,508 basehttp "OPTIONS /api/entreprises_reaison_id/ HTTP/1.1" 200 0
+INFO 2026-01-16 01:25:05,514 basehttp "OPTIONS /api/entreprises_reaison_id/ HTTP/1.1" 200 0
+INFO 2026-01-16 01:25:05,568 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 115
+INFO 2026-01-16 01:25:05,579 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 1107
+INFO 2026-01-16 01:25:05,594 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 115
+INFO 2026-01-16 01:25:05,598 basehttp "GET /api/entreprises_reaison_id/ HTTP/1.1" 200 1107
+INFO 2026-01-16 01:25:09,884 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:25:09,893 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:25:52,102 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:25:52,115 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:26:16,413 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:26:16,433 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:26:18,354 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:26:18,387 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:26:26,366 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:26:26,382 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:26:31,428 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:26:31,453 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:26:33,326 basehttp "OPTIONS /api/teachers/ HTTP/1.1" 200 0
+INFO 2026-01-16 01:26:33,326 basehttp "OPTIONS /api/teachers/ HTTP/1.1" 200 0
+WARNING 2026-01-16 01:26:33,665 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:26:33,665 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:26:33,665 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:26:33,666 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:26:34,808 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:26:34,810 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+INFO 2026-01-16 01:26:43,332 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:26:43,352 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+WARNING 2026-01-16 01:26:43,785 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:26:43,797 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:26:43,798 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:26:43,798 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:26:59,460 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:26:59,461 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:27:07,529 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:27:07,531 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:27:13,405 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:27:13,406 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:27:20,451 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:27:20,453 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:27:23,484 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:27:23,484 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:27:24,465 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:27:24,466 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+INFO 2026-01-16 01:27:33,630 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:27:33,650 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:27:37,386 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:27:37,402 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:27:39,388 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:27:39,400 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:27:59,408 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:27:59,422 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+WARNING 2026-01-16 01:28:00,332 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:28:00,340 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:28:00,341 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:28:00,342 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:28:04,459 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:28:04,460 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:28:18,431 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:28:18,433 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:28:38,479 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:28:38,480 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:28:43,435 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:28:43,436 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:28:44,445 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:28:44,446 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:28:46,439 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:28:46,441 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:28:49,459 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:28:49,460 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:28:52,439 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:28:52,440 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:28:53,498 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:28:53,500 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:29:00,460 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:29:00,462 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:29:01,455 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:29:01,456 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+INFO 2026-01-16 01:31:56,892 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:31:56,957 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:32:02,401 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:32:02,421 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:32:07,407 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:32:07,426 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:32:10,405 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:32:10,417 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:32:14,381 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:32:14,394 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:32:17,381 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:32:17,390 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:34:24,701 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:34:24,721 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+WARNING 2026-01-16 01:34:25,243 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:34:25,259 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:34:25,259 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:34:25,271 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:34:25,272 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:34:25,272 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+INFO 2026-01-16 01:34:33,723 basehttp "OPTIONS /api/importer_etudiants/ HTTP/1.1" 200 0
+ERROR 2026-01-16 01:34:35,593 views Erreur lors de l'importation: 'matricule'
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\indexes\base.py", line 3805, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas\\_libs\\hashtable_class_helper.pxi", line 7081, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas\\_libs\\hashtable_class_helper.pxi", line 7089, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'matricule'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 899, in importer_etudiant
+    matricule = str(row['matricule']).strip()
+                    ~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\series.py", line 1121, in __getitem__
+    return self._get_value(key)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\series.py", line 1237, in _get_value
+    loc = self.index.get_loc(label)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\indexes\base.py", line 3812, in get_loc
+    raise KeyError(key) from err
+KeyError: 'matricule'
+ERROR 2026-01-16 01:34:35,743 log Internal Server Error: /api/importer_etudiants/
+ERROR 2026-01-16 01:34:35,744 basehttp "POST /api/importer_etudiants/ HTTP/1.1" 500 82
+WARNING 2026-01-16 01:35:19,461 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:35:19,462 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:35:22,492 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:35:22,493 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+WARNING 2026-01-16 01:35:30,452 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:35:30,452 basehttp "POST /api/teachers/ HTTP/1.1" 404 11363
+INFO 2026-01-16 01:35:57,016 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-16 01:35:59,475 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:36:11,658 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:36:13,135 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:37:24,107 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:37:25,499 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:37:29,770 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:37:30,660 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:37:38,364 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:37:39,627 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:37:44,040 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:37:45,108 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:37:49,358 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:37:50,467 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:37:59,104 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:38:00,892 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:38:06,856 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:38:07,737 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:38:16,067 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:38:16,907 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:38:24,176 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:38:24,996 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:38:27,935 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:38:28,985 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:38:36,684 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:38:37,482 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:38:42,533 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:38:43,458 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:39:32,415 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:39:33,552 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:39:39,990 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:39:40,847 autoreload Watching for file changes with StatReloader
+ERROR 2026-01-16 01:41:29,479 views Erreur lors de l'importation: 'matricule'
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\indexes\base.py", line 3805, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas\\_libs\\hashtable_class_helper.pxi", line 7081, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas\\_libs\\hashtable_class_helper.pxi", line 7089, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'matricule'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 899, in importer_etudiant
+    matricule = str(row['matricule']).strip()
+                    ~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\series.py", line 1121, in __getitem__
+    return self._get_value(key)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\series.py", line 1237, in _get_value
+    loc = self.index.get_loc(label)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\indexes\base.py", line 3812, in get_loc
+    raise KeyError(key) from err
+KeyError: 'matricule'
+ERROR 2026-01-16 01:41:29,502 log Internal Server Error: /api/importer_etudiants/
+ERROR 2026-01-16 01:41:29,505 basehttp "POST /api/importer_etudiants/ HTTP/1.1" 500 82
+INFO 2026-01-16 01:42:11,139 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:42:55,213 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:42:55,235 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+WARNING 2026-01-16 01:42:55,413 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:42:55,417 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:42:55,418 basehttp "POST /api/teachers/ HTTP/1.1" 404 11617
+WARNING 2026-01-16 01:42:55,418 basehttp "POST /api/teachers/ HTTP/1.1" 404 11617
+ERROR 2026-01-16 01:43:00,108 views Erreur lors de l'importation: 'matricule'
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\indexes\base.py", line 3805, in get_loc
+    return self._engine.get_loc(casted_key)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "index.pyx", line 167, in pandas._libs.index.IndexEngine.get_loc
+  File "index.pyx", line 196, in pandas._libs.index.IndexEngine.get_loc
+  File "pandas\\_libs\\hashtable_class_helper.pxi", line 7081, in pandas._libs.hashtable.PyObjectHashTable.get_item
+  File "pandas\\_libs\\hashtable_class_helper.pxi", line 7089, in pandas._libs.hashtable.PyObjectHashTable.get_item
+KeyError: 'matricule'
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 899, in importer_etudiant
+    matricule = str(row['matricule']).strip()
+                    ~~~^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\series.py", line 1121, in __getitem__
+    return self._get_value(key)
+           ^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\series.py", line 1237, in _get_value
+    loc = self.index.get_loc(label)
+          ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\pandas\core\indexes\base.py", line 3812, in get_loc
+    raise KeyError(key) from err
+KeyError: 'matricule'
+ERROR 2026-01-16 01:43:00,119 log Internal Server Error: /api/importer_etudiants/
+ERROR 2026-01-16 01:43:00,121 basehttp "POST /api/importer_etudiants/ HTTP/1.1" 500 82
+WARNING 2026-01-16 01:43:24,156 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:43:24,156 basehttp "POST /api/teachers/ HTTP/1.1" 404 11617
+INFO 2026-01-16 01:43:35,681 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:43:35,699 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+WARNING 2026-01-16 01:43:35,854 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:43:35,863 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:43:35,864 basehttp "POST /api/teachers/ HTTP/1.1" 404 11617
+WARNING 2026-01-16 01:43:35,864 basehttp "POST /api/teachers/ HTTP/1.1" 404 11617
+INFO 2026-01-16 01:43:40,148 basehttp "OPTIONS /api/importer_Teacher/ HTTP/1.1" 200 0
+INFO 2026-01-16 01:43:40,558 basehttp "POST /api/importer_Teacher/ HTTP/1.1" 200 355
+WARNING 2026-01-16 01:43:40,574 log Not Found: /api/teachers/
+WARNING 2026-01-16 01:43:40,574 basehttp "POST /api/teachers/ HTTP/1.1" 404 11617
+INFO 2026-01-16 01:44:42,891 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-16 01:44:44,392 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:44:48,212 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-16 01:44:49,151 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:44:52,221 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-16 01:44:53,067 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:44:57,279 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-16 01:44:58,080 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:45:35,151 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:45:36,067 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:46:12,251 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:46:12,968 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:46:15,804 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:46:16,540 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:46:24,469 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:46:25,392 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:46:30,755 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:46:31,593 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:46:36,585 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:46:37,315 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:46:47,426 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:46:48,232 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:46:51,138 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:46:52,114 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:46:57,339 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:46:58,345 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:47:04,347 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:47:05,036 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:47:12,155 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:47:12,919 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:47:21,026 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:47:21,891 autoreload Watching for file changes with StatReloader
+ERROR 2026-01-16 01:50:06,695 log Internal Server Error: /api/teachers/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 437, in get_attribute
+    return get_attribute(instance, self.source_attrs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 104, in get_attribute
+    instance = getattr(instance, attr)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Enseignant' object has no attribute 'etudiant'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1694, in get_teachers
+    return paginator.get_paginated_response(serializer.data)
+                                            ^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 795, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 249, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 714, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 525, in to_representation
+    attribute = field.get_attribute(instance)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 470, in get_attribute
+    raise type(exc)(msg)
+AttributeError: Got AttributeError when attempting to get a value for field `matricule` on serializer `EtudiantDataSerializer`.
+The serializer field might be named incorrectly and not match any attribute or key on the `Enseignant` instance.
+Original exception text was: 'Enseignant' object has no attribute 'etudiant'.
+ERROR 2026-01-16 01:50:06,741 basehttp "GET /api/teachers/ HTTP/1.1" 500 145427
+ERROR 2026-01-16 01:50:06,902 log Internal Server Error: /api/teachers/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 437, in get_attribute
+    return get_attribute(instance, self.source_attrs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 104, in get_attribute
+    instance = getattr(instance, attr)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Enseignant' object has no attribute 'etudiant'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1694, in get_teachers
+    return paginator.get_paginated_response(serializer.data)
+                                            ^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 795, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 249, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 714, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 525, in to_representation
+    attribute = field.get_attribute(instance)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 470, in get_attribute
+    raise type(exc)(msg)
+AttributeError: Got AttributeError when attempting to get a value for field `matricule` on serializer `EtudiantDataSerializer`.
+The serializer field might be named incorrectly and not match any attribute or key on the `Enseignant` instance.
+Original exception text was: 'Enseignant' object has no attribute 'etudiant'.
+ERROR 2026-01-16 01:50:06,916 basehttp "GET /api/teachers/ HTTP/1.1" 500 145427
+ERROR 2026-01-16 01:50:07,037 log Internal Server Error: /api/teachers/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 437, in get_attribute
+    return get_attribute(instance, self.source_attrs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 104, in get_attribute
+    instance = getattr(instance, attr)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Enseignant' object has no attribute 'etudiant'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1694, in get_teachers
+    return paginator.get_paginated_response(serializer.data)
+                                            ^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 795, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 249, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 714, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 525, in to_representation
+    attribute = field.get_attribute(instance)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 470, in get_attribute
+    raise type(exc)(msg)
+AttributeError: Got AttributeError when attempting to get a value for field `matricule` on serializer `EtudiantDataSerializer`.
+The serializer field might be named incorrectly and not match any attribute or key on the `Enseignant` instance.
+Original exception text was: 'Enseignant' object has no attribute 'etudiant'.
+ERROR 2026-01-16 01:50:07,045 basehttp "GET /api/teachers/ HTTP/1.1" 500 145427
+ERROR 2026-01-16 01:50:07,159 log Internal Server Error: /api/teachers/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 437, in get_attribute
+    return get_attribute(instance, self.source_attrs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 104, in get_attribute
+    instance = getattr(instance, attr)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Enseignant' object has no attribute 'etudiant'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1694, in get_teachers
+    return paginator.get_paginated_response(serializer.data)
+                                            ^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 795, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 249, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 714, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 525, in to_representation
+    attribute = field.get_attribute(instance)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 470, in get_attribute
+    raise type(exc)(msg)
+AttributeError: Got AttributeError when attempting to get a value for field `matricule` on serializer `EtudiantDataSerializer`.
+The serializer field might be named incorrectly and not match any attribute or key on the `Enseignant` instance.
+Original exception text was: 'Enseignant' object has no attribute 'etudiant'.
+ERROR 2026-01-16 01:50:07,170 basehttp "GET /api/teachers/ HTTP/1.1" 500 145427
+ERROR 2026-01-16 01:50:07,270 log Internal Server Error: /api/teachers/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 437, in get_attribute
+    return get_attribute(instance, self.source_attrs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 104, in get_attribute
+    instance = getattr(instance, attr)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Enseignant' object has no attribute 'etudiant'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1694, in get_teachers
+    return paginator.get_paginated_response(serializer.data)
+                                            ^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 795, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 249, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 714, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 525, in to_representation
+    attribute = field.get_attribute(instance)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 470, in get_attribute
+    raise type(exc)(msg)
+AttributeError: Got AttributeError when attempting to get a value for field `matricule` on serializer `EtudiantDataSerializer`.
+The serializer field might be named incorrectly and not match any attribute or key on the `Enseignant` instance.
+Original exception text was: 'Enseignant' object has no attribute 'etudiant'.
+ERROR 2026-01-16 01:50:07,278 basehttp "GET /api/teachers/ HTTP/1.1" 500 145427
+ERROR 2026-01-16 01:50:07,383 log Internal Server Error: /api/teachers/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 437, in get_attribute
+    return get_attribute(instance, self.source_attrs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 104, in get_attribute
+    instance = getattr(instance, attr)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Enseignant' object has no attribute 'etudiant'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1694, in get_teachers
+    return paginator.get_paginated_response(serializer.data)
+                                            ^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 795, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 249, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 714, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 525, in to_representation
+    attribute = field.get_attribute(instance)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 470, in get_attribute
+    raise type(exc)(msg)
+AttributeError: Got AttributeError when attempting to get a value for field `matricule` on serializer `EtudiantDataSerializer`.
+The serializer field might be named incorrectly and not match any attribute or key on the `Enseignant` instance.
+Original exception text was: 'Enseignant' object has no attribute 'etudiant'.
+ERROR 2026-01-16 01:50:07,392 basehttp "GET /api/teachers/ HTTP/1.1" 500 145427
+ERROR 2026-01-16 01:50:07,492 log Internal Server Error: /api/teachers/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 437, in get_attribute
+    return get_attribute(instance, self.source_attrs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 104, in get_attribute
+    instance = getattr(instance, attr)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Enseignant' object has no attribute 'etudiant'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1694, in get_teachers
+    return paginator.get_paginated_response(serializer.data)
+                                            ^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 795, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 249, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 714, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 525, in to_representation
+    attribute = field.get_attribute(instance)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 470, in get_attribute
+    raise type(exc)(msg)
+AttributeError: Got AttributeError when attempting to get a value for field `matricule` on serializer `EtudiantDataSerializer`.
+The serializer field might be named incorrectly and not match any attribute or key on the `Enseignant` instance.
+Original exception text was: 'Enseignant' object has no attribute 'etudiant'.
+ERROR 2026-01-16 01:50:07,500 basehttp "GET /api/teachers/ HTTP/1.1" 500 145427
+ERROR 2026-01-16 01:50:07,601 log Internal Server Error: /api/teachers/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 437, in get_attribute
+    return get_attribute(instance, self.source_attrs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 104, in get_attribute
+    instance = getattr(instance, attr)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Enseignant' object has no attribute 'etudiant'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1694, in get_teachers
+    return paginator.get_paginated_response(serializer.data)
+                                            ^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 795, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 249, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 714, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 525, in to_representation
+    attribute = field.get_attribute(instance)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 470, in get_attribute
+    raise type(exc)(msg)
+AttributeError: Got AttributeError when attempting to get a value for field `matricule` on serializer `EtudiantDataSerializer`.
+The serializer field might be named incorrectly and not match any attribute or key on the `Enseignant` instance.
+Original exception text was: 'Enseignant' object has no attribute 'etudiant'.
+ERROR 2026-01-16 01:50:07,610 basehttp "GET /api/teachers/ HTTP/1.1" 500 145427
+ERROR 2026-01-16 01:50:07,723 log Internal Server Error: /api/teachers/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 437, in get_attribute
+    return get_attribute(instance, self.source_attrs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 104, in get_attribute
+    instance = getattr(instance, attr)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Enseignant' object has no attribute 'etudiant'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1694, in get_teachers
+    return paginator.get_paginated_response(serializer.data)
+                                            ^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 795, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 249, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 714, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 525, in to_representation
+    attribute = field.get_attribute(instance)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 470, in get_attribute
+    raise type(exc)(msg)
+AttributeError: Got AttributeError when attempting to get a value for field `matricule` on serializer `EtudiantDataSerializer`.
+The serializer field might be named incorrectly and not match any attribute or key on the `Enseignant` instance.
+Original exception text was: 'Enseignant' object has no attribute 'etudiant'.
+ERROR 2026-01-16 01:50:07,733 basehttp "GET /api/teachers/ HTTP/1.1" 500 145427
+ERROR 2026-01-16 01:50:07,868 log Internal Server Error: /api/teachers/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 437, in get_attribute
+    return get_attribute(instance, self.source_attrs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 104, in get_attribute
+    instance = getattr(instance, attr)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Enseignant' object has no attribute 'etudiant'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1694, in get_teachers
+    return paginator.get_paginated_response(serializer.data)
+                                            ^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 795, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 249, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 714, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 525, in to_representation
+    attribute = field.get_attribute(instance)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 470, in get_attribute
+    raise type(exc)(msg)
+AttributeError: Got AttributeError when attempting to get a value for field `matricule` on serializer `EtudiantDataSerializer`.
+The serializer field might be named incorrectly and not match any attribute or key on the `Enseignant` instance.
+Original exception text was: 'Enseignant' object has no attribute 'etudiant'.
+ERROR 2026-01-16 01:50:07,879 basehttp "GET /api/teachers/ HTTP/1.1" 500 145427
+ERROR 2026-01-16 01:50:07,974 log Internal Server Error: /api/teachers/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 437, in get_attribute
+    return get_attribute(instance, self.source_attrs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 104, in get_attribute
+    instance = getattr(instance, attr)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Enseignant' object has no attribute 'etudiant'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1694, in get_teachers
+    return paginator.get_paginated_response(serializer.data)
+                                            ^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 795, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 249, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 714, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 525, in to_representation
+    attribute = field.get_attribute(instance)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 470, in get_attribute
+    raise type(exc)(msg)
+AttributeError: Got AttributeError when attempting to get a value for field `matricule` on serializer `EtudiantDataSerializer`.
+The serializer field might be named incorrectly and not match any attribute or key on the `Enseignant` instance.
+Original exception text was: 'Enseignant' object has no attribute 'etudiant'.
+ERROR 2026-01-16 01:50:07,986 basehttp "GET /api/teachers/ HTTP/1.1" 500 145427
+ERROR 2026-01-16 01:50:08,088 log Internal Server Error: /api/teachers/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 437, in get_attribute
+    return get_attribute(instance, self.source_attrs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 104, in get_attribute
+    instance = getattr(instance, attr)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Enseignant' object has no attribute 'etudiant'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1694, in get_teachers
+    return paginator.get_paginated_response(serializer.data)
+                                            ^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 795, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 249, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 714, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 525, in to_representation
+    attribute = field.get_attribute(instance)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 470, in get_attribute
+    raise type(exc)(msg)
+AttributeError: Got AttributeError when attempting to get a value for field `matricule` on serializer `EtudiantDataSerializer`.
+The serializer field might be named incorrectly and not match any attribute or key on the `Enseignant` instance.
+Original exception text was: 'Enseignant' object has no attribute 'etudiant'.
+ERROR 2026-01-16 01:50:08,095 basehttp "GET /api/teachers/ HTTP/1.1" 500 145427
+INFO 2026-01-16 01:50:09,265 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-16 01:50:09,286 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+ERROR 2026-01-16 01:50:09,830 log Internal Server Error: /api/teachers/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 437, in get_attribute
+    return get_attribute(instance, self.source_attrs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 104, in get_attribute
+    instance = getattr(instance, attr)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Enseignant' object has no attribute 'etudiant'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1694, in get_teachers
+    return paginator.get_paginated_response(serializer.data)
+                                            ^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 795, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 249, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 714, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 525, in to_representation
+    attribute = field.get_attribute(instance)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 470, in get_attribute
+    raise type(exc)(msg)
+AttributeError: Got AttributeError when attempting to get a value for field `matricule` on serializer `EtudiantDataSerializer`.
+The serializer field might be named incorrectly and not match any attribute or key on the `Enseignant` instance.
+Original exception text was: 'Enseignant' object has no attribute 'etudiant'.
+ERROR 2026-01-16 01:50:09,848 basehttp "GET /api/teachers/ HTTP/1.1" 500 145427
+ERROR 2026-01-16 01:50:10,021 log Internal Server Error: /api/teachers/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 437, in get_attribute
+    return get_attribute(instance, self.source_attrs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 104, in get_attribute
+    instance = getattr(instance, attr)
+               ^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: 'Enseignant' object has no attribute 'etudiant'
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1694, in get_teachers
+    return paginator.get_paginated_response(serializer.data)
+                                            ^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 795, in data
+    ret = super().data
+          ^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 249, in data
+    self._data = self.to_representation(self.instance)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 714, in to_representation
+    self.child.to_representation(item) for item in iterable
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\serializers.py", line 525, in to_representation
+    attribute = field.get_attribute(instance)
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\fields.py", line 470, in get_attribute
+    raise type(exc)(msg)
+AttributeError: Got AttributeError when attempting to get a value for field `matricule` on serializer `EtudiantDataSerializer`.
+The serializer field might be named incorrectly and not match any attribute or key on the `Enseignant` instance.
+Original exception text was: 'Enseignant' object has no attribute 'etudiant'.
+ERROR 2026-01-16 01:50:10,033 basehttp "GET /api/teachers/ HTTP/1.1" 500 145427
+INFO 2026-01-16 01:50:26,211 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-16 01:50:29,094 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:50:39,160 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-16 01:50:39,961 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:50:45,024 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-16 01:50:45,831 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:50:49,200 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-16 01:50:50,270 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:50:53,330 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-16 01:50:54,039 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:50:56,948 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-16 01:50:57,682 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:51:12,296 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
+INFO 2026-01-16 01:51:13,000 autoreload Watching for file changes with StatReloader
+INFO 2026-01-16 01:51:31,941 autoreload Watching for file changes with StatReloader

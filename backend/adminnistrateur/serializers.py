@@ -1,5 +1,5 @@
 from rest_framework import serializers
-from .models import Etudiant, Entreprise, Administrateur, EtudiantData, OffreStage, Stage, ConventionStage, AttestationStage , OffreEtudiant
+from .models import Enseignant, Etudiant, Entreprise, Administrateur, EtudiantData, OffreStage, Stage, ConventionStage, AttestationStage , OffreEtudiant
 
 
 
@@ -219,3 +219,10 @@ class EtudiantDataSerializer(serializers.ModelSerializer):
     def get_has_stage(self, obj):
         # Vérifie si un stage existe pour cet étudiant
         return Stage.objects.filter(etudiant=obj.id).exists()
+
+
+
+class TeacherSerializer(serializers.ModelSerializer):
+    class Meta:
+        model = Enseignant
+        fields = '__all__'
