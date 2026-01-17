@@ -9,6 +9,8 @@ import type {
   CompanyForm,
   PaginatedResponse,
   SendReminderData,
+  Teacher,
+  StudentWithStage,
 //   InternshipOffer,
 //   Internship,
 //   Application,
@@ -29,6 +31,11 @@ const API_URL = import.meta.env.VITE_HOST;
  * Gère toutes les requêtes vers le backend Django
  */
 class ApiService {
+ 
+  getTeachers() {
+    throw new Error('Method not implemented.');
+  }
+   
  
 
  
@@ -66,6 +73,30 @@ class ApiService {
 
 
  
+
+async assignTeacherToStudent(arg1: StudentWithStage[], id: number) {
+  const payload = {
+    students: arg1,
+    teacher: id,
+  };
+
+  console.log("SEND JSON:", payload);
+
+  const response = await this.api.post(
+    `/assignerTeacherToStudents/`,
+    payload,
+    {
+      headers: {
+        'Content-Type': 'application/json', // ✅ essentiel
+      },
+    }
+  );
+
+  return response.data;
+}
+
+
+
 
   
 // Dans apiserver.ts
@@ -578,6 +609,16 @@ async getInternships(params?: {
     return data;
   }
 
+
+   async cancelTeacherStage(teacherId: number) {
+          const { data } = await this.api.post(`//`);
+    return data;
+    }
+   async getEnseignants() {
+         const { data } = await this.api.get<Teacher[]>(`/teachers/`);
+    return data;
+    }
+
   // ========================================
   // CANDIDATURES
   // ========================================
@@ -728,6 +769,15 @@ async getInternships(params?: {
     return data;
   }
 
+   async uploadFileXlTeacher(file: File) {
+    const formData = new FormData();
+    formData.append('file', file);
+  const { data } = await this.api.post('/importer_Teacher/', formData, {
+      headers: { 'Content-Type': 'multipart/form-data' },
+    });
+    return data;
+  }
+
  async  importEntreprises (file: File)  {
         const formData = new FormData();
        formData.append('file', file);
@@ -778,6 +828,15 @@ async getInternships(params?: {
       );
     }
 
+
+
+    async importTeacher() {
+        const res = await this.api.post('/teachers/', {
+
+        });
+  return res.data;
+    }
+   
 
 
       

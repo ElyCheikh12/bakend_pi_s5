@@ -1686,9 +1686,78 @@ def get_teachers(request):
         # Pagination
         paginator = StandardResultsSetPagination()
         paginator.page_size = int(page_size) if page_size.isdigit() else 10
-        result_page = paginator.paginate_queryset(teachers, request)
+        # result_page = paginator.paginate_queryset(teachers, request)
 
         # Sérialisation
-        serializer = TeacherSerializer(result_page, many=True, context={'request': request})
+        serializer = TeacherSerializer(teachers, many=True, context={'request': request})
 
-        return paginator.get_paginated_response(serializer.data)
+        # return paginator.get_paginated_response(serializer.data)
+        return Response(serializer.data)
+    
+
+
+
+
+
+
+
+@api_view(['POST'])
+def assignerTeacherToStudents(request):
+    try:
+        print(request.data)  # pour debug
+
+        # PAS de 'payload', on récupère directement
+        students = request.data.get('students', [])
+        teacher_id = request.data.get('teacher')
+
+        if not students or not teacher_id:
+            return Response(
+                {"error": "students et teacher sont requis"},
+                status=status.HTTP_400_BAD_REQUEST
+            )
+
+        # Vérifier que l'enseignant existe
+        try:
+            enseignant = Enseignant.objects.get(id=teacher_id)
+        except Enseignant.DoesNotExist:
+            return Response(
+                {"error": "Enseignant introuvable"},
+                status=status.HTTP_404_NOT_FOUND
+            )
+
+        updated_stages = []
+        errors = []
+
+        for item in students:
+            stage_id = item.get('idStage')
+
+            if not stage_id:
+                errors.append({"error": "idStage manquant"})
+                continue
+
+            try:
+                stage = Stage.objects.get(id=stage_id)
+                stage.enseignant = enseignant
+                stage.save()
+                updated_stages.append(stage_id)
+            except Stage.DoesNotExist:
+                errors.append({
+                    "stage_id": stage_id,
+                    "error": "Stage introuvable"
+                })
+
+        return Response(
+            {
+                "message": "Affectation terminée",
+                "enseignant": enseignant.nom,
+                "stages_mis_a_jour": list(set(updated_stages)),  # éviter doublons
+                "erreurs": errors
+            },
+            status=status.HTTP_200_OK
+        )
+
+    except Exception as e:
+        return Response(
+            {"error": str(e)},
+            status=status.HTTP_500_INTERNAL_SERVER_ERROR
+        )

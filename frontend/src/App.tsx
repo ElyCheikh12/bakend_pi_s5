@@ -31,6 +31,7 @@ import EtudiantOffres from './pages/Etudiant/EtudiantOffres';
 import Etudiantstages from './pages/Etudiant/Etudiantstages';
 import EtudiantProfil from './pages/Etudiant/EtudiantProfil';
 import StatistiqueStage from './pages/admin/StatistiqueStage';
+import AdminEnseignant from './pages/admin/AdminEnseignant';
 // Importez vos autres composants admin depuis les anciens dossiers
 
 // Pages Entreprise
@@ -138,6 +139,8 @@ const AppRoutes: React.FC = () => {
         <Route path="offers" element={<AdminOffre />} />
         <Route path="stagiaires" element={<AdminStagaire />} />
         <Route path="students-specialite" element={<AdminStudentsSpecialite />} />
+         <Route path="admin-enseignant" element={<AdminEnseignant />} />
+        
       </Route>
 
       {/* ENTREPRISE */}

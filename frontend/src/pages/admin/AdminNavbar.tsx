@@ -51,6 +51,12 @@ export default function AdminNavbar() {
       icon: FileText,
     },
      {
+      name: 'Enseignat',
+      path: '/admin/admin-enseignant',
+      icon: FileText,
+    },
+    
+     {
       name: 'StatistiqueStage',
       path: '/admin/StatistiqueStage',
       icon: FileText,

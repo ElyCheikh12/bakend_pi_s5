@@ -65,6 +65,7 @@ urlpatterns = [
     path('importer_Entreprise/' , views.importer_Entreprise) ,
     path('importer_Teacher/' , views.importer_Teacher) ,
     path('teachers/' , views.get_teachers) ,
+     path('assignerTeacherToStudents/' , views.assignerTeacherToStudents) ,
 
     
 

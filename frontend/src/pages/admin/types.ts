@@ -24,6 +24,7 @@ export interface Offer {
   sujet_Stage: string;
   entreprise: string;
   duree: string;
+ 
   email:string;
   niveauDemande: string;
   remunerer: boolean;
@@ -69,6 +70,12 @@ export  type Stage= {
     enseignant:string;
     contact_entrprise:string;
     nom_responsable_entrprise:string;
+     idEtdData:number;
+}
+
+export  type StudentWithStage = {
+  idStage: number;
+  idStudent: number;
 }
 
 export  type Internship= {
@@ -90,6 +97,11 @@ export  type Student ={
          matricule:string;
          has_stage?:boolean;
          share_token:string;
+}
+
+export  type Teacher ={
+         id:number;
+         nom:string;
 }
 
 
