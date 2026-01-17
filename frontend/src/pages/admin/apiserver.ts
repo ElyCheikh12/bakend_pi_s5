@@ -233,6 +233,10 @@ async getStudents(params?: {
   stage?: string;
   search?: string;
   page_size?: number;
+  speciality?:string;
+  semester?:string;
+  
+  
   specialite:string;
 }): Promise<PaginatedResponse<Student>> {
   const queryParams: any = {
@@ -243,6 +247,8 @@ async getStudents(params?: {
   if (params?.level) queryParams.level = params.level;
   if (params?.stage) queryParams.stage = params.stage;
   if (params?.search) queryParams.search = params.search;
+  if (params?.speciality) queryParams.speciality = params.speciality;
+   if (params?.semester) queryParams.semester = params.semester;
   if (params?.specialite) queryParams.specialite = params.specialite;
   
   if (params?.page_size) queryParams.page_size = params.page_size;
@@ -450,7 +456,7 @@ async getEntreprises(): Promise<Array<{ id: number; raisonSociale: string }>> {
    * Créer une nouvelle offre
    */
   async createOffer(offerData: any) {
-    const { data } = await this.api.post<Offer>('/offers/', offerData);
+    const { data } = await this.api.post<Offer>('/offres/', offerData);
     return data;
   }
 
@@ -486,15 +492,47 @@ async getEntreprises(): Promise<Array<{ id: number; raisonSociale: string }>> {
   /**
    * Récupérer la liste des stages avec filtres
    */
+// async getInternships(params?: {
+//   page?: number;
+//   status?: string;
+//   student?: string;
+//   page_size?: number;
+//   documentType?: string;
+//   matricule?:string;
+//   niveau?:string;
+//   specialty?:string;
+// }): Promise<PaginatedResponse<Stage>> {
+//   const queryParams: any = {
+//     page: params?.page || 1,
+//   };
+
+//   if (params?.status) queryParams.status = params.status;
+//   if (params?.student) queryParams.student = params.student;
+//   if (params?.page_size) queryParams.page_size = params.page_size;
+//   if (params?.matricule) queryParams.matricule = params.matricule;
+//   if (params?.niveau) queryParams.niveau = params.niveau;
+//   if (params?.specialty) queryParams.specialty = params.specialty;
+//   if (params?.documentType) queryParams.documentType = params.documentType;
+  
+
+//   const { data } = await this.api.get<PaginatedResponse<Stage>>('/stages/', {
+//     params: queryParams,
+//   });
+  
+//   return data;
+// }
+
 async getInternships(params?: {
   page?: number;
   status?: string;
   student?: string;
   page_size?: number;
   documentType?: string;
-  matricule?:string;
-  niveau?:string;
-  specialty?:string;
+  matricule?: string;
+  niveau?: string;
+  speciality?: string;
+  semester?: string; // Ajouter semester
+  search?: string; // Ajouter search pour la recherche globale
 }): Promise<PaginatedResponse<Stage>> {
   const queryParams: any = {
     page: params?.page || 1,
@@ -505,9 +543,10 @@ async getInternships(params?: {
   if (params?.page_size) queryParams.page_size = params.page_size;
   if (params?.matricule) queryParams.matricule = params.matricule;
   if (params?.niveau) queryParams.niveau = params.niveau;
-  if (params?.specialty) queryParams.specialty = params.specialty;
+  if (params?.speciality) queryParams.speciality = params.speciality;
   if (params?.documentType) queryParams.documentType = params.documentType;
-  
+  if (params?.semester) queryParams.semester = params.semester; // Ajouter semester
+  if (params?.search) queryParams.search = params.search; // Ajouter search
 
   const { data } = await this.api.get<PaginatedResponse<Stage>>('/stages/', {
     params: queryParams,

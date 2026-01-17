@@ -52,8 +52,7 @@ class OffreStageserializer(serializers.ModelSerializer):
 
 
 class StageSerializer(serializers.ModelSerializer):
-    entreprise_nom = serializers.SerializerMethodField()
-    entrepriseName = serializers.SerializerMethodField()  # Ajouté pour compatibilité
+    entrepriseName = serializers.CharField(source='entreprise_nom', read_only=True)  # Ajouté pour compatibilité
     periode = serializers.CharField(source='offre.duree', read_only=True)
     titreOffre = serializers.CharField(source='offre.sujet_Stage', read_only=True)
     has_convention = serializers.SerializerMethodField()
@@ -69,14 +68,13 @@ class StageSerializer(serializers.ModelSerializer):
     
     # Pour l'encadrant académique
     enseignant_nom = serializers.SerializerMethodField()
-    enseignant_prenom = serializers.SerializerMethodField()
-    enseignant_email = serializers.SerializerMethodField()
+    # enseignant_prenom = serializers.SerializerMethodField()
+    # enseignant_email = serializers.SerializerMethodField()
     
     class Meta:
         model = Stage
         fields = [
-            'id',
-            'entreprise_nom', 
+            'id', 
             'entrepriseName',  # Ajouté
             'titreOffre', 
             'statut', 
@@ -95,8 +93,6 @@ class StageSerializer(serializers.ModelSerializer):
             'remunerer',  # Ajouté
             'commentaire',  # Ajouté
             'enseignant_nom',  # Ajouté
-            'enseignant_prenom',  # Ajouté
-            'enseignant_email',  # Ajouté
         ]
     
     def get_attestation_url(self, obj):
@@ -121,15 +117,7 @@ class StageSerializer(serializers.ModelSerializer):
                 return f"http://127.0.0.1:8000{obj.convention.fichier.url}" 
         return None
     
-    def get_entreprise_nom(self, obj):
-        """Retourne le nom de l'entreprise"""
-        if obj.offre and obj.offre.entreprise:
-            return obj.offre.entreprise.Entreprise_d_accueil
-        return obj.entreprise_nom or 'Non spécifiée'
     
-    def get_entrepriseName(self, obj):
-        """Alias pour compatibilité avec le frontend (camelCase)"""
-        return self.get_entreprise_nom(obj)
     
     def get_has_convention(self, obj):
         """True si la convention existe et est signée"""
@@ -147,11 +135,6 @@ class StageSerializer(serializers.ModelSerializer):
             return obj.enseignant.nom
         return None
     
-    def get_enseignant_prenom(self, obj):
-        """Retourne le prénom de l'enseignant encadrant"""
-        if obj.enseignant:
-            return obj.enseignant.prenom
-        return None
     
     def get_enseignant_email(self, obj):
         """Retourne l'email de l'enseignant encadrant"""
@@ -169,8 +152,6 @@ class StageSerializer(serializers.ModelSerializer):
             representation['enseignant'] = {
                 'id': instance.enseignant.id,
                 'nom': instance.enseignant.nom,
-                'prenom': instance.enseignant.prenom,
-                'email': instance.enseignant.email,
             }
         else:
             representation['enseignant'] = None

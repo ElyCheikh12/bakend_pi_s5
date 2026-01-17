@@ -71,6 +71,7 @@ export  type Stage= {
     contact_entrprise:string;
     nom_responsable_entrprise:string;
      idEtdData:number;
+     annee?:string;
 }
 
 export  type StudentWithStage = {

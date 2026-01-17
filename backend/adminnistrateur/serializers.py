@@ -165,10 +165,11 @@ class StageSerializerDetails(serializers.ModelSerializer):
     convention_url=serializers.SerializerMethodField()
     enseignant=serializers.CharField(source='enseignant.nom', read_only=True)
     idEtdData=serializers.CharField(source='etudiant.id', read_only=True)
+    annee=serializers.CharField(source='etudiant.annee', read_only=True)
     
     class Meta:
         model = Stage
-        fields = ['id', 'matricule', 'entreprise', 'idProgramme',  'niveau', 'idEtdData' ,
+        fields = ['id', 'matricule', 'entreprise', 'idProgramme',  'niveau', 'idEtdData' , 'annee',
             'etudiant',  'statut',
             'noteEntreprise', 'noteJury', 'noteFinale', 'remunerer',
             'has_convention', 'has_attestation' ,  'attestation_url' , 'convention_url' ,'sujet_stage','enseignant','contact_entrprise','nom_responsable_entrprise'

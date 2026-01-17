@@ -273,7 +273,8 @@ def etudiants_list(request):
         search = request.GET.get('search', '').strip()
         specialite = request.GET.get('specialite', '').strip()
         page_size = request.GET.get('page_size', '10').strip()
-
+        speciality=request.GET.get('speciality', '').strip()
+        semester=request.GET.get('semester', '').strip()
         # Dernière année pour chaque étudiant
         latest_annee = EtudiantData.objects.filter(
             etudiant=OuterRef('etudiant')
@@ -287,9 +288,27 @@ def etudiants_list(request):
         if specialite:
             queryset = queryset.filter(idProgramme=specialite)
 
+        if speciality:
+            queryset = queryset.filter(idProgramme=speciality)
         # Filtrer par niveau
         if level:
             queryset = queryset.filter(niveau=level)
+        
+
+        if semester:
+            # Mapping semester → niveau
+            semester_to_niveau = {
+                'S2': 1,
+                'S4': 2,
+                'S6': 3
+            }
+            niveau = semester_to_niveau.get(semester)
+            if niveau:
+                queryset = queryset.filter(niveau=niveau)
+            else:
+                # Si semester n'est pas dans la liste (ex: '' ou valeur invalide)
+                # Ne pas filtrer
+                pass
 
         # Filtrer par stage en cours
         if stage_filter in ['true', 'false']:
@@ -552,13 +571,14 @@ def offres_list(request):
         return paginator.get_paginated_response(serializer.data)
     
     elif request.method == 'POST':
+        print(request.data)
         serializer = OffreStageSerializer(data=request.data)
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data, status=status.HTTP_201_CREATED)
         return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
     
-
+   
 @api_view(['GET']) 
 def offresEntreprise(request):
     if request.method == 'GET':
@@ -667,24 +687,66 @@ def stages_list(request):
     matricule = request.GET.get('matricule')
     statut = request.GET.get('status')
     documentType = request.GET.get('documentType')
-    specialty = request.GET.get('specialty')
+    speciality = request.GET.get('speciality')
+    semester = request.GET.get('semester')  # Ajout du filtre semester
+    search = request.GET.get('search')  # Ajout du filtre de recherche globale
+    student = request.GET.get('student')  # Filtre par nom d'étudiant
 
-    if documentType:
-        if documentType == 'has_convention':
-            queryset = queryset.filter(etudiant__stages__convention__isnull=False)
-        elif documentType == 'without_convention':
-            queryset = queryset.filter(etudiant__stages__convention__isnull=True)
-        elif documentType == 'has_attestation':
-            queryset = queryset.filter(etudiant__stages__attestation__isnull=False)
-        elif documentType == 'without_attestation':
-            queryset = queryset.filter(etudiant__stages__attestation__isnull=True)
+    # 🔹 Filtre par semester (convertir S2, S4, S6 en niveau)
+    if semester:
+        # Mapping semester → niveau
+        semester_to_niveau = {
+            'S2': 1,
+            'S4': 2,
+            'S6': 3
+        }
+        niveau = semester_to_niveau.get(semester)
+        if niveau:
+            queryset = queryset.filter(etudiant__niveau=niveau)
+        else:
+            # Si semester n'est pas dans la liste (ex: '' ou valeur invalide)
+            # Ne pas filtrer
+            pass
 
+    # 🔹 Filtre par spécialité
+    if speciality:
+        queryset = queryset.filter(etudiant__idProgramme=speciality)
+
+    # 🔹 Filtre par matricule
     if matricule:
         queryset = queryset.filter(etudiant__etudiant__matricule=matricule)
-    if specialty:
-        queryset = queryset.filter(etudiant__idProgramme=specialty)
+
+    # 🔹 Filtre par statut
     if statut:
         queryset = queryset.filter(statut=statut)
+
+    # 🔹 Filtre par nom d'étudiant (student)
+    if student:
+        queryset = queryset.filter(
+            Q(etudiant__etudiant__nom__icontains=student) |
+            Q(etudiant__etudiant__prenom__icontains=student)
+        )
+
+    # 🔹 Filtre de recherche globale (search)
+    if search:
+        queryset = queryset.filter(
+            Q(etudiant__etudiant__nom__icontains=search) |
+            Q(etudiant__etudiant__prenom__icontains=search) |
+            Q(etudiant__etudiant__matricule__icontains=search) |
+            Q(entreprise__icontains=search) |
+            Q(sujet_stage__icontains=search)
+        )
+
+    # 🔹 Filtre par type de document
+    if documentType:
+        if documentType == 'convention':
+            queryset = queryset.filter(convention__isnull=False)
+        elif documentType == 'attestation':
+            queryset = queryset.filter(attestation__isnull=False)
+        elif documentType == 'without_convention':
+            queryset = queryset.filter(convention__isnull=True)
+        elif documentType == 'without_attestation':
+            queryset = queryset.filter(attestation__isnull=True)
 
     # 🔹 Pagination
     paginator = StandardResultsSetPagination()
@@ -693,13 +755,10 @@ def stages_list(request):
     serializer = StageSerializerDetails(result_page, many=True)
     return paginator.get_paginated_response(serializer.data)
 
-
 @api_view(['DELETE'])
 def stage_detail(request, pk):
     try:
-        etd= EtudiantData.objects.get(pk=pk)
-        print(etd)
-        stage = Stage.objects.get(etudiant=etd)
+        stage = Stage.objects.get(id=pk)
     except Stage.DoesNotExist:
         return Response(status=status.HTTP_404_NOT_FOUND)
 
@@ -1027,7 +1086,12 @@ def assign_students_to_stages(request, pk):
         # Créer l'enregistrement si n'existe pas déjà
         obj, created_flag = Stage.objects.get_or_create(
             etudiant=etudiant,
+            offre=offrestage,
+            sujet_stage=offrestage.sujet_Stage,
             entreprise_nom=offrestage.entreprise.Entreprise_d_accueil,
+            remunerer=offrestage.remunerer,
+            contact_entrprise=offrestage.entreprise.email,
+            nom_responsable_entrprise=offrestage.entreprise.Nom_premiere_personne_responsable,          
         )
         if created_flag:
             created.append(obj.id)
@@ -1644,7 +1708,6 @@ def get_teachers(request):
         # stage_filter = request.GET.get('stage', '').strip().lower()  # true / false
         # search = request.GET.get('search', '').strip()
         # specialite = request.GET.get('specialite', '').strip()
-        page_size = request.GET.get('page_size', '10').strip()
 
         # Dernière année pour chaque étudiant
         # latest_annee = EtudiantData.objects.filter(
@@ -1684,8 +1747,7 @@ def get_teachers(request):
         #     )
         teachers= Enseignant.objects.all()
         # Pagination
-        paginator = StandardResultsSetPagination()
-        paginator.page_size = int(page_size) if page_size.isdigit() else 10
+        # paginator = StandardResultsSetPagination()
         # result_page = paginator.paginate_queryset(teachers, request)
 
         # Sérialisation

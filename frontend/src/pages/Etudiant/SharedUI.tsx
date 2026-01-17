@@ -12,7 +12,7 @@ export const Button: React.FC<{
   const baseStyles = "px-5 py-2.5 rounded-xl font-semibold transition-all duration-200 focus:ring-2 focus:ring-offset-2 disabled:opacity-50 disabled:cursor-not-allowed flex items-center justify-center gap-2 shadow-sm";
   const variants = {
     primary: "bg-gradient-to-r from-indigo-600 to-purple-600 text-white hover:from-indigo-700 hover:to-purple-700 focus:ring-indigo-500 shadow-lg shadow-indigo-500/30 hover:shadow-xl hover:shadow-indigo-500/40",
-    secondary: "bg-blue-to-r from-emerald-500 to-teal-600 text-white hover:from-emerald-600 hover:to-teal-700 focus:ring-emerald-500 shadow-lg shadow-emerald-500/30",
+    secondary: "bg-gradient-to-r from-emerald-500 to-teal-600 text-white hover:from-emerald-600 hover:to-teal-700 focus:ring-emerald-500 shadow-lg shadow-emerald-500/30", // Correction ici
     danger: "bg-gradient-to-r from-red-500 to-rose-600 text-white hover:from-red-600 hover:to-rose-700 focus:ring-red-500 shadow-lg shadow-red-500/30",
     ghost: "text-slate-700 hover:bg-slate-100 hover:text-indigo-600 focus:ring-slate-300",
     outline: "border-2 border-slate-300 text-slate-700 hover:bg-gradient-to-r hover:from-slate-50 hover:to-indigo-50 hover:border-indigo-300 hover:text-indigo-600 focus:ring-indigo-400"
@@ -42,11 +42,19 @@ export const Badge: React.FC<{ children: React.ReactNode; color?: string }> = ({
   );
 };
 
-export const Card: React.FC<{ children: React.ReactNode; className?: string; title?: string }> = ({ children, className = '', title }) => (
-  <div className={`bg-white/80 backdrop-blur-sm border border-slate-200/50 rounded-2xl shadow-slate-200/50 overflow-hidden transition-all duration-300 hover:`}>
+export const Card: React.FC<{ 
+  children: React.ReactNode; 
+  className?: string; 
+  title?: string | React.ReactNode; // Correction ici pour accepter ReactNode
+}> = ({ children, className = '', title }) => (
+  <div className={`bg-white/80 backdrop-blur-sm border border-slate-200/50 rounded-2xl shadow-slate-200/50 overflow-hidden transition-all duration-300 hover:shadow-lg hover:border-slate-300/50 ${className}`}>
     {title && (
       <div className="px-6 py-4 border-b border-slate-100/50 bg-gradient-to-r from-slate-50 to-white">
-        <h3 className="font-bold text-slate-800 text-lg">{title}</h3>
+        {typeof title === 'string' ? (
+          <h3 className="font-bold text-slate-800 text-lg">{title}</h3>
+        ) : (
+          title // Si ce n'est pas une string, on rend le composant directement
+        )}
       </div>
     )}
     <div className="p-6">
@@ -94,7 +102,6 @@ export const Input: React.FC<{
     )}
   </div>
 );
-
 
 export const Modal: React.FC<{ isOpen: boolean; onClose: () => void; children: React.ReactNode; title: string }> = ({ isOpen, onClose, children, title }) => {
   if (!isOpen) return null;

@@ -1,11 +1,13 @@
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import apiService from './apiserver';
-import type { Teacher, PaginatedResponse } from './types';
-import { Users, Eye, X, Building, Send } from 'lucide-react';
+import type { Teacher } from './types';
+import { Users, Upload } from 'lucide-react';
+
 import Box from '@mui/material/Box';
-import { DataGrid, GridColDef, GridFilterModel, GridToolbar, GridRowSelectionModel } from '@mui/x-data-grid';
-import { Button } from '@mui/material';
-import SendCVModal from './SendCVModal';
+import { DataGrid, GridColDef, GridFilterModel, GridToolbar } from '@mui/x-data-grid';
+import { Button } from '../Etudiant/SharedUI';
+import { Paper } from '@mui/material';
+import { error } from 'console';
 
 interface FilterOptions {
   page: number;
@@ -15,150 +17,149 @@ interface FilterOptions {
 
 export default function AdminEnseignant() {
   // ---------------- STATES ----------------
-  const [teachers, setTeachers] = useState<PaginatedResponse<Teacher> | null>(null);
+  const [teachers, setTeachers] = useState<Teacher[]>([]);
   const [loading, setLoading] = useState(false);
+  const [uploading, setUploading] = useState(false);
+
   const [filters, setFilters] = useState<FilterOptions>({
     page: 0,
     pageSize: 10,
     filterModel: { items: [] },
   });
-  const [showModal, setShowModal] = useState(false);
-  const [modalAction, setModalAction] = useState<'assign' | 'sendCV'>('assign');
-  const [companyName, setCompanyName] = useState('');
-  const [loadingAction, setLoadingAction] = useState(false);
-  const [uploading, setUploading] = useState(false);
+
   const fileInputRef = useRef<HTMLInputElement>(null);
 
- 
-
-
-  // ---------------- FETCH TEACHERS ----------------
+  // ---------------- FETCH ----------------
   const fetchEnseignants = useCallback(async () => {
     try {
       setLoading(true);
-      const params: any = { page: filters.page + 1, page_size: filters.pageSize };
-      filters.filterModel.items.forEach((filter) => {
-        if (filter.value && filter.field === 'nom') params.search = filter.value;
-      });
-      const data = await apiService.getEnseignants(params);
+      const data = await apiService.getEnseignants();
+      console.log(data)
       setTeachers(data);
     } catch (err) {
       console.error('Erreur chargement enseignants', err);
     } finally {
       setLoading(false);
     }
-  }, [filters]);
-
-  useEffect(() => { fetchEnseignants(); }, [fetchEnseignants]);
-
-  // ---------------- ACTIONS ----------------
-  const handleView = useCallback((token: string) => {
-    window.open(`/partage-profil/${token}`, '_blank');
   }, []);
 
-  const handleCancelStage = useCallback(async (teacherId: number) => {
-    if (!confirm('Annuler le stage de cet enseignant ?')) return;
-    try {
-      setLoading(true);
-      await apiService.cancelTeacherStage(teacherId);
-      await fetchEnseignants();
-      alert('Stage annulé');
-    } catch {
-      alert('Erreur annulation stage');
-    } finally {
-      setLoading(false);
-    }
+  useEffect(() => {
+    fetchEnseignants();
   }, [fetchEnseignants]);
 
- 
-
+  // ---------------- IMPORT EXCEL ----------------
   const handleFileClick = () => fileInputRef.current?.click();
+
   const handleFileChange = async (e: React.ChangeEvent<HTMLInputElement>) => {
-    const file = e.target.files?.[0]; if (!file) return;
+    const file = e.target.files?.[0];
+    if (!file) return;
+
     try {
       setUploading(true);
       await apiService.uploadFileXlTeacher(file);
       await fetchEnseignants();
-      alert('Import réussi');
-    } catch {
-      alert('Erreur import');
+      alert('Importation réussie');
+    } catch (err){
+      console.log(err);
+      alert('Erreur lors de l’importation');
     } finally {
       setUploading(false);
     }
   };
 
-  const handleImportTeacher = async () => {
-    try {
-      const res = await apiService.importTeacher();
-      setTeachers(res);
-      alert('Import enseignants réussi');
-    } catch (err) {
-      console.error(err);
-      alert('Erreur import enseignants');
-    }
-  };
-
   // ---------------- GRID ----------------
-  const rows = teachers?.results ?? [];
-  const pagination = teachers?.pagination;
-
-  const columns: GridColDef<Teacher>[] = useMemo(() => [
-    { field: 'id', headerName: 'ID', width: 90 },
-    { field: 'nom', headerName: 'Nom', flex: 1 },
-    {
-      field: 'actions',
-      headerName: 'Actions',
-      width: 180,
-      sortable: false,
-      renderCell: (params) => (
-        <div className="flex gap-2">
-          <button onClick={() => handleView(String(params.row.id))}>
-            <Eye className="w-5 h-5 text-blue-600" />
-          </button>
-          {params.row.id && (
-            <button onClick={() => handleCancelStage(params.row.id)}>
-              <X className="w-5 h-5 text-red-600" />
-            </button>
-          )}
-        </div>
-      ),
-    },
-  ], [handleView, handleCancelStage]);
+  const columns: GridColDef<Teacher>[] = useMemo(
+    () => [
+      {
+        field: 'id',
+        headerName: 'ID',
+        width: 80,
+        headerAlign: 'center',
+        align: 'center',
+        flex:1,
+      },
+      {
+        field: 'nom',
+        headerName: 'Nom de l’enseignant',
+        flex: 1,
+        minWidth: 200,
+      
+      },
+    ],
+    []
+  );
 
   // ---------------- RENDER ----------------
   return (
-    <div className="p-6">
-      <h1 className="text-2xl font-bold flex gap-2 mb-4">
-        <Users /> Gestion des Enseignants
-      </h1>
+    <div className="p-6 space-y-6">
+      {/* HEADER */}
+      <div className="flex items-center justify-between">
+        <h1 className="text-2xl font-bold flex items-center gap-2 text-gray-800">
+          <Users className="w-6 h-6 text-primary-600" />
+          Gestion des enseignants
+        </h1>
 
-      {/* Import Excel */}
-      <div className="mb-4 flex gap-2">
-        <Button variant="contained" color="primary" onClick={handleFileClick} disabled={uploading}>
-          {uploading ? 'Importation...' : 'Importer Excel'}
-        </Button>
-        <input type="file" ref={fileInputRef} className="hidden" accept=".xls,.xlsx" onChange={handleFileChange} />
-        <Button variant="contained" color="secondary" onClick={handleImportTeacher}>Importer depuis API</Button>
+        <div>
+          <Button
+            variant="primary"
+            onClick={handleFileClick}
+            disabled={uploading}
+          >
+            {uploading ? 'Importation...' : 'Importer Excel'}
+          </Button>
+
+          <input
+            type="file"
+            ref={fileInputRef}
+            className="hidden"
+            accept=".xls,.xlsx"
+            onChange={handleFileChange}
+          />
+        </div>
       </div>
 
-      {/* DataGrid */}
-      <Box sx={{ height: 650 }}>
-        <DataGrid
-          rows={rows}
-          columns={columns}
-          loading={loading}
-          paginationMode="server"
-          rowCount={pagination?.count || 0}
-          paginationModel={{ page: filters.page, pageSize: filters.pageSize }}
-          onPaginationModelChange={(model) => setFilters((p) => ({ ...p, page: model.page, pageSize: model.pageSize }))}
-          filterMode="server"
-          filterModel={filters.filterModel}
-          onFilterModelChange={(model) => setFilters((p) => ({ ...p, filterModel: model, page: 0 }))}
-          checkboxSelection
-        />
-      </Box>
-
+      {/* TABLE */}
+      <Paper elevation={1} className="rounded-xl overflow-hidden">
+        <Box sx={{ }}>
+          <DataGrid
+            rows={teachers}
+            columns={columns}
+            loading={loading}
+            // pageSizeOptions={[10, 20, 50]}
+            // paginationModel={{
+            //   page: filters.page,
+            //   pageSize: filters.pageSize,
+            // }}
+            // onPaginationModelChange={(model) =>
+            //   setFilters((p) => ({
+            //     ...p,
+            //     page: model.page,
+            //     pageSize: model.pageSize,
+            //   }))
+            // }
+            // filterMode="server"
+            // filterModel={filters.filterModel}
+            // onFilterModelChange={(model) =>
+            //   setFilters((p) => ({
+            //     ...p,
+            //     filterModel: model,
+            //     page: 0,
+            //   }))
+            // }
+            slots={{ toolbar: GridToolbar }}
+            disableRowSelectionOnClick
+            sx={{
+              '& .MuiDataGrid-columnHeaders': {
+                backgroundColor: '#f9fafb',
+                fontWeight: 'bold',
+              },
+              '& .MuiDataGrid-row:hover': {
+                backgroundColor: '#f3f4f6',
+              },
+            }}
+          />
+        </Box>
+      </Paper>
     </div>
   );
 }
-

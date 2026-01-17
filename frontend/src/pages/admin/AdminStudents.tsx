@@ -1,4 +1,3 @@
-
 // import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 // import apiService from './apiserver';
 // import type { Student, PaginatedResponse } from './types';
@@ -93,10 +92,29 @@
 //   }, [filters.page]);
 
 //   // Vue du profil étudiant
-//   const handleView = (shareToken: string) => {
+//   const handleView = useCallback((shareToken: string) => {
 //     // Ouvrir dans un nouvel onglet
 //     window.open(`/partage-profil/${shareToken}`, '_blank');
-//   };
+//   }, []);
+
+//   // Annuler le stage d'un étudiant
+//   const handleCancelStage = useCallback(async (studentId: number) => {
+//     if (!confirm(`Êtes-vous sûr de vouloir annuler le stage de  ?`)) {
+//       return;
+//     }
+
+//     try {
+//       setLoading(true);
+//       await apiService.cancelStudentStage(studentId);
+//       alert('Stage annulé avec succès !');
+//       await fetchStudents();
+//     } catch (error) {
+//       console.error('Erreur lors de l\'annulation du stage:', error);
+//       alert('Erreur lors de l\'annulation du stage.');
+//     } finally {
+//       setLoading(false);
+//     }
+//   }, [fetchStudents]);
 
 //   // Modals
 //   const openModal = (action: 'assign' | 'sendCV') => {
@@ -195,15 +213,15 @@
 //     { 
 //       field: 'matricule', 
 //       headerName: 'Matricule', 
-//       width: 200,
-//       filterable: true,
 //       flex: 1,
+//       minWidth: 180,
+//       filterable: true
 //     },
 //     { 
 //       field: 'niveau', 
 //       headerName: 'Niveau', 
-//       width: 120,
-//       flex: 1,
+//       flex: 0.7,
+//       minWidth: 100,
 //       filterable: true,
 //       type: 'singleSelect',
 //       valueOptions: ['L1', 'L2', 'L3', 'M1', 'M2']
@@ -211,17 +229,17 @@
 //     { 
 //       field: 'idProgramme', 
 //       headerName: 'Spécialité', 
-//       width: 150,
-//       flex: 1,
+//       flex: 0.8,
+//       minWidth: 120,
 //       filterable: true,
 //       type: 'singleSelect',
 //       valueOptions: ['DSI', 'RSS', 'DWM']
 //     },
 //     {
 //       field: 'has_stage',
-//       flex: 1,
 //       headerName: 'Statut de stage',
-//       width: 180,
+//       flex: 1,
+//       minWidth: 150,
 //       filterable: true,
 //       type: 'singleSelect',
 //       valueOptions: [
@@ -239,31 +257,34 @@
 //     {
 //       field: 'share_token',
 //       headerName: 'Actions',
-//       width: 100,
+//       flex: 1,
+//       minWidth: 160,
 //       sortable: false,
 //       filterable: false,
-//       flex: 1,
 //       renderCell: (params) => (
-//         <>
-//         <button 
-//           onClick={() => handleView(params.value)} 
-//           className="p-1 text-gray-600 hover:text-blue-600"
-//           title="Voir profil"
-//         >
-//           <Eye className="w-5 h-5" />
-//         </button>
-//        {
-//         params.has_stage ? (
-//               <CheckCircle>
-            
-//         </CheckCircle>
-//         ):('')
-//        }
-        
-//         </>
+//         <div className="flex items-center gap-2">
+//           <button 
+//             onClick={() => handleView(params.value)} 
+//             className="p-1 text-gray-600 hover:text-blue-600 transition-colors"
+//             title="Voir profil"
+//           >
+//             <Eye className="w-5 h-5" />
+//           </button>
+          
+//           {params.row.has_stage ? (
+//             <button
+//               onClick={() => handleCancelStage(params.row.id)}
+//               className="px-2 py-1 text-xs bg-red-100 text-red-700 rounded hover:bg-red-200 transition-colors flex items-center gap-1"
+//               title="Annuler le stage"
+//             >
+//               <X className="w-3 h-3" />
+//               Annuler
+//             </button>
+//           ) : null}
+//         </div>
 //       )
 //     }
-//   ], []);
+//   ], [handleView, handleCancelStage]);
 
 //   return (
 //     <div className="min-h-screen bg-gray-50 p-4 md:p-6">
@@ -372,6 +393,11 @@
 //                 setSelectionModel(selectedIds.map(String));
 //               }}
 
+//               // Style des lignes - Griser les étudiants en stage
+//               getRowClassName={(params) => 
+//                 params.row.has_stage ? 'bg-gray-100 opacity-75' : ''
+//               }
+
 //               // Toolbar avec recherche
 //               slots={{
 //                 toolbar: GridToolbar
@@ -380,6 +406,16 @@
 //                 toolbar: {
 //                   showQuickFilter: true,
 //                   quickFilterProps: { debounceMs: 500 }
+//                 }
+//               }}
+
+//               // Style personnalisé pour les lignes
+//               sx={{
+//                 '& .bg-gray-100': {
+//                   backgroundColor: '#f3f4f6',
+//                   '&:hover': {
+//                     backgroundColor: '#e5e7eb',
+//                   }
 //                 }
 //               }}
 //             />
@@ -475,7 +511,6 @@
 // }
 
 
-
 import React, { useState, useEffect, useCallback, useMemo, useRef } from 'react';
 import apiService from './apiserver';
 import type { Student, PaginatedResponse } from './types';
@@ -487,7 +522,9 @@ import {
   UserCheck,
   X,
   Building,
-  Send
+  Send,
+  Filter,
+  ChevronDown
 } from 'lucide-react';
 import Box from '@mui/material/Box';
 import { DataGrid, GridColDef, GridFilterModel, GridToolbar } from '@mui/x-data-grid';
@@ -510,6 +547,12 @@ export default function AdminStudents() {
     filterModel: { items: [] }
   });
 
+  // États pour les filtres supplémentaires
+  const [selectedSemester, setSelectedSemester] = useState('');
+  const [selectedSpecialite, setSelectedSpecialite] = useState('');
+  const [dropdownSemesterOpen, setDropdownSemesterOpen] = useState(false);
+  const [dropdownSpecialiteOpen, setDropdownSpecialiteOpen] = useState(false);
+
   const [selectionModel, setSelectionModel] = useState<string[]>([]);
   const [showModal, setShowModal] = useState(false);
   const [modalAction, setModalAction] = useState<'assign' | 'sendCV'>('assign');
@@ -520,6 +563,19 @@ export default function AdminStudents() {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
   const [uploading, setUploading] = useState(false);
   const fileInputRef = useRef<HTMLInputElement>(null);
+
+  // Options pour les filtres
+  const semesterOptions = [
+    { value: '', label: 'Tous les semestres' },
+    { value: 'S2', label: 'Semestre 2' },
+    { value: 'S4', label: 'Semestre 4' },
+    { value: 'S6', label: 'Semestre 6' }
+  ];
+
+  const specialiteOptions = ['DSI', 'RSS', 'DWM'];
+
+  const currentSemesterLabel = semesterOptions.find(opt => opt.value === selectedSemester)?.label || 'Tous les semestres';
+  const currentSpecialiteLabel = selectedSpecialite || 'Toutes les spécialités';
 
   // Fetch des étudiants avec filtres backend
   const fetchStudents = useCallback(async () => {
@@ -532,6 +588,15 @@ export default function AdminStudents() {
         page_size: filters.pageSize,
       };
 
+      // 🔹 Ajouter les filtres semester et speciality
+      if (selectedSemester) {
+        params.semester = selectedSemester;
+      }
+      
+      if (selectedSpecialite) {
+        params.speciality = selectedSpecialite;
+      }
+
       // Traiter chaque filtre du DataGrid
       filters.filterModel.items.forEach(filter => {
         if (filter.value !== undefined && filter.value !== '') {
@@ -540,17 +605,18 @@ export default function AdminStudents() {
 
           // Mapper les champs vers les paramètres backend
           if (field === 'matricule') {
-            params.search = value; // ou params.matricule selon ton API
+            params.search = value;
           } else if (field === 'niveau') {
             params.level = value;
           } else if (field === 'idProgramme') {
-            params.specialite = value;
+            params.speciality = value;
           } else if (field === 'has_stage') {
             params.stage = value ? 'true' : 'false';
           }
         }
       });
 
+      console.log('Paramètres envoyés à l\'API étudiants:', params);
       const data = await apiService.getStudents(params);
       setStudentsData(data);
     } catch (error) {
@@ -558,11 +624,16 @@ export default function AdminStudents() {
     } finally {
       setLoading(false);
     }
-  }, [filters]);
+  }, [filters, selectedSemester, selectedSpecialite]);
 
   useEffect(() => {
     fetchStudents();
   }, [fetchStudents]);
+
+  // Refetch quand les filtres changent
+  useEffect(() => {
+    fetchStudents();
+  }, [selectedSemester, selectedSpecialite, filters, fetchStudents]);
 
   // Réinitialiser la sélection quand la page change
   useEffect(() => {
@@ -577,7 +648,7 @@ export default function AdminStudents() {
 
   // Annuler le stage d'un étudiant
   const handleCancelStage = useCallback(async (studentId: number) => {
-    if (!confirm(`Êtes-vous sûr de vouloir annuler le stage de  ?`)) {
+    if (!confirm(`Êtes-vous sûr de vouloir annuler le stage de cet étudiant ?`)) {
       return;
     }
 
@@ -683,6 +754,17 @@ export default function AdminStudents() {
     }
   };
 
+  // Handlers pour les filtres
+  const handleSemesterChange = (semester: string) => {
+    setSelectedSemester(semester);
+    setDropdownSemesterOpen(false);
+  };
+
+  const handleSpecialiteChange = (specialite: string) => {
+    setSelectedSpecialite(specialite);
+    setDropdownSpecialiteOpen(false);
+  };
+
   // DataGrid columns
   const students = studentsData?.results || [];
   const pagination = studentsData?.pagination;
@@ -781,45 +863,110 @@ export default function AdminStudents() {
               </p>
             </div>
 
-            {/* Import fichier */}
-            <div className="bg-gray-50 rounded-lg border border-gray-200 p-4">
-              <button
-                type="button"
-                onClick={handleClick}
-                className="bg-blue-500 text-white font-semibold px-5 py-2 rounded-lg shadow hover:bg-blue-600 disabled:bg-blue-300 disabled:cursor-not-allowed transition-colors duration-200"
-                disabled={uploading}
-              >
-                {uploading ? (
-                  <span className="flex items-center justify-center gap-2">
-                    <svg
-                      className="w-4 h-4 animate-spin text-white"
-                      xmlns="http://www.w3.org/2000/svg"
-                      fill="none"
-                      viewBox="0 0 24 24"
-                    >
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
-                    </svg>
-                    Importation...
-                  </span>
-                ) : (
-                  "Importer fichier Excel"
+            {/* Filtres Semestre et Spécialité */}
+            <div className="flex items-center gap-4">
+              {/* Filtre Semestre */}
+              <div className="relative">
+                <button
+                  onClick={() => setDropdownSemesterOpen(!dropdownSemesterOpen)}
+                  className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-md hover:bg-gray-50 text-sm font-medium text-gray-700"
+                >
+                  <Filter className="w-4 h-4" />
+                  {currentSemesterLabel}
+                  <ChevronDown className={`w-4 h-4 transition-transform ${dropdownSemesterOpen ? 'rotate-180' : ''}`} />
+                </button>
+                {dropdownSemesterOpen && (
+                  <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-20">
+                    {semesterOptions.map(option => (
+                      <button
+                        key={option.value}
+                        onClick={() => handleSemesterChange(option.value)}
+                        className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 ${
+                          selectedSemester === option.value ? 'bg-blue-50 text-blue-700 font-medium' : 'text-gray-700'
+                        }`}
+                      >
+                        {option.label}
+                      </button>
+                    ))}
+                  </div>
                 )}
-              </button>
+              </div>
 
-              <input
-                type="file"
-                ref={fileInputRef}
-                onChange={handleFileChange}
-                className="hidden"
-                accept=".xls,.xlsx"
-              />
+              {/* Filtre Spécialité */}
+              <div className="relative">
+                <button
+                  onClick={() => setDropdownSpecialiteOpen(!dropdownSpecialiteOpen)}
+                  className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-md hover:bg-gray-50 text-sm font-medium text-gray-700"
+                >
+                  <Filter className="w-4 h-4" />
+                  {currentSpecialiteLabel}
+                  <ChevronDown className={`w-4 h-4 transition-transform ${dropdownSpecialiteOpen ? 'rotate-180' : ''}`} />
+                </button>
+                {dropdownSpecialiteOpen && (
+                  <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-md shadow-lg z-20">
+                    <button
+                      onClick={() => handleSpecialiteChange('')}
+                      className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 ${
+                        selectedSpecialite === '' ? 'bg-blue-50 text-blue-700 font-medium' : 'text-gray-700'
+                      }`}
+                    >
+                      Toutes les spécialités
+                    </button>
+                    {specialiteOptions.map(option => (
+                      <button
+                        key={option}
+                        onClick={() => handleSpecialiteChange(option)}
+                        className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 ${
+                          selectedSpecialite === option ? 'bg-blue-50 text-blue-700 font-medium' : 'text-gray-700'
+                        }`}
+                      >
+                        {option}
+                      </button>
+                    ))}
+                  </div>
+                )}
+              </div>
 
-              {selectedFile && (
-                <p className="mt-2 text-sm text-gray-700 truncate">
-                  <span className="font-medium">{selectedFile.name}</span>
-                </p>
-              )}
+              {/* Import fichier */}
+              <div className="bg-gray-50 rounded-lg border border-gray-200 p-3">
+                <button
+                  type="button"
+                  onClick={handleClick}
+                  className="bg-blue-500 text-white font-semibold px-5 py-2 rounded-lg shadow hover:bg-blue-600 disabled:bg-blue-300 disabled:cursor-not-allowed transition-colors duration-200"
+                  disabled={uploading}
+                >
+                  {uploading ? (
+                    <span className="flex items-center justify-center gap-2">
+                      <svg
+                        className="w-4 h-4 animate-spin text-white"
+                        xmlns="http://www.w3.org/2000/svg"
+                        fill="none"
+                        viewBox="0 0 24 24"
+                      >
+                        <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                        <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path>
+                      </svg>
+                      Importation...
+                    </span>
+                  ) : (
+                    "Importer Excel"
+                  )}
+                </button>
+
+                <input
+                  type="file"
+                  ref={fileInputRef}
+                  onChange={handleFileChange}
+                  className="hidden"
+                  accept=".xls,.xlsx"
+                />
+
+                {selectedFile && (
+                  <p className="mt-2 text-sm text-gray-700 truncate">
+                    <span className="font-medium">{selectedFile.name}</span>
+                  </p>
+                )}
+              </div>
             </div>
           </div>
         </div>
