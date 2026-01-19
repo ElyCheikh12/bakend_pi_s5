@@ -480,8 +480,20 @@ def entreprise_detail(request, pk):
         return Response(status=status.HTTP_404_NOT_FOUND)
 
     if request.method == 'GET':
+        # je veux avoir combien de offre a publier cette entreprise avec details  de offre et anne 
         serializer = EntrepriseSerializer(entreprise)
-        return Response(serializer.data)
+        offres_data = []
+        for offre in entreprise.offres.all():
+            offres_data.append({
+                'id': offre.id,
+                'sujet_Stage': offre.sujet_Stage,
+            })
+        
+        data = serializer.data
+        data['nombre_offres'] = entreprise.offres.count()
+        data['offres_details'] = offres_data
+        return Response(data)
+    
     elif request.method == 'PUT':
         serializer = EntrepriseSerializer(entreprise, data=request.data)
         if serializer.is_valid():
@@ -1009,10 +1021,16 @@ def importer_etudiant(request):
 
 
 
-@api_view(['GET'])
-def getStudentsSpecialiteNiveau(request , specialite , niveau):
-    if request.method== 'GET':
-        etd=EtudiantData.objects.filter(idProgramme=specialite, niveau=niveau).all()
+@api_view(['POST'])
+def getStudentsSpecialiteNiveau(request  , niveau):
+    if request.method== 'POST':
+        specialite = request.data.get('specialite')  # attention, juste 'specialite', pas 'specialite[]'
+        print(request.data)
+        if not specialite:
+           return Response({"error": "Liste de spécialités manquante"}, status=400)
+        
+        last_year = EtudiantData.objects.aggregate(Max('annee'))['annee__max']
+        etd = EtudiantData.objects.filter(annee=last_year  , idProgramme__in=specialite, niveau=niveau).all()
         ser=EtudiantDataSerializer(etd , many=True)
         return Response(ser.data)
 
@@ -1755,7 +1773,49 @@ def get_teachers(request):
 
         # return paginator.get_paginated_response(serializer.data)
         return Response(serializer.data)
+    if request.method == 'POST':
+         ser=TeacherSerializer(data=request.data)
+         if ser.is_valid():
+             ser.save()
+             return Response(ser.data)
+         else :
+             return Response(ser.errors)
     
+
+
+
+
+@api_view(['GET'])
+def get_teacher_stages(request, pk):
+    """
+    Récupère le nombre de stages encadrés par un enseignant et les détails par année.
+    """
+    try:
+        teacher = Enseignant.objects.get(pk=pk)
+    except Enseignant.DoesNotExist:
+        return Response({"error": "Enseignant non trouvé"}, status=status.HTTP_404_NOT_FOUND)
+    
+    # Récupère tous les stages encadrés par cet enseignant
+    stages = Stage.objects.filter(enseignant=teacher)
+
+    # Nombre total de stages encadrés
+    total_stages = stages.count()
+
+    # Détails par année
+    stages_by_year = stages.values('etudiant__annee').annotate(nb_stages=Count('id'))
+
+    # On transforme pour avoir un format plus clair
+    details_par_annee = [
+        {"annee": entry['etudiant__annee'], "nombre_stages": entry['nb_stages']}
+        for entry in stages_by_year
+    ]
+
+    return Response({
+        "enseignant": f"{teacher.nom} {teacher.prenom}",
+        "total_stages_encadres": total_stages,
+        "details_par_annee": details_par_annee,
+    })
+
 
 
 

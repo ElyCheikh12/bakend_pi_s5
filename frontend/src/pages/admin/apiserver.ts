@@ -11,6 +11,8 @@ import type {
   SendReminderData,
   Teacher,
   StudentWithStage,
+  CompanyDetailsType,
+  TeacherDetails,
 //   InternshipOffer,
 //   Internship,
 //   Application,
@@ -31,11 +33,9 @@ const API_URL = import.meta.env.VITE_HOST;
  * Gère toutes les requêtes vers le backend Django
  */
 class ApiService {
+  
  
-  getTeachers() {
-    throw new Error('Method not implemented.');
-  }
-   
+  
  
 
  
@@ -331,6 +331,11 @@ async getStudents(params?: {
     return data;
   }
 
+ async getCompanyDetails(id: string) {
+    const { data } = await this.api.get<CompanyDetailsType >(`/entreprises/${id}/`);
+    return data;
+  }
+
   /**
    * Récupérer une entreprise par ID
    */
@@ -444,6 +449,9 @@ async getEntreprises(): Promise<Array<{ id: number; raisonSociale: string }>> {
 
 
 
+
+
+
   /**
    * Récupérer une offre par ID
    */
@@ -456,7 +464,13 @@ async getEntreprises(): Promise<Array<{ id: number; raisonSociale: string }>> {
    * Créer une nouvelle offre
    */
   async createOffer(offerData: any) {
-    const { data } = await this.api.post<Offer>('/offres/', offerData);
+    const { data } = await this.api.post<Offer>('/offres/', 
+      offerData , {
+      headers: {
+        'Content-Type': 'application/json', // ✅ essentiel
+      },
+    }
+    );
     return data;
   }
 
@@ -566,9 +580,17 @@ async getInternships(params?: {
   /**
    * Créer un nouveau stage
    */
-  async getStudentsSpecialiteNiveau(specialite:string , niveau:number) {
+  async getStudentsSpecialiteNiveau(specialite:string[] , niveau:number) {
     
-    const { data } = await this.api.get(`/getStudentsSpecialiteNiveau/${specialite}/${niveau}/`);
+    const { data } = await this.api.post(`/getStudentsSpecialiteNiveau/${niveau}/` , 
+      {
+        specialite
+      } , {
+      headers: {
+        'Content-Type': 'application/json', // ✅ essentiel
+      },
+    }
+    );
    console.log("vous  " , data);
     return data;
     
@@ -655,6 +677,15 @@ async getInternships(params?: {
     }
    async getEnseignants() {
          const { data } = await this.api.get<Teacher[]>(`/teachers/`);
+    return data;
+    }
+
+   createTeacher(data: { nom: string; prenom: string }) {
+  return this.api.post<Teacher>('/teachers/', data);
+}
+
+ async getEnseignant(id:number) {
+         const { data } = await this.api.get<TeacherDetails>(`/teachers/${id}/`);
     return data;
     }
 

@@ -7,7 +7,35 @@ email:string,
 fonction:string,
 commentaire:string,
 accord_Convention:string,
+
 }
+
+
+
+
+export  type OfferDetails= {
+  id: number;
+  sujet_Stage: string;
+  description: string;
+  niveauDemande: string;  // "1", "2", "3"
+  status: 'Prive' | 'Public';
+}
+
+export  type CompanyDetailsType = {
+  id: number;
+  Entreprise_d_accueil: string;
+  Nom_premiere_personne_responsable: string;
+  tel: string;
+  email: string;
+  fonction: string;
+  commentaire: string;
+  accord_Convention: string;
+  nombre_offres: number;           // nombre total d'offres publiées
+  offres_details: OfferDetails[];  // liste des offres avec détails
+}
+
+
+
 
 export  type CompanyForm ={
   raisonSociale:string;
@@ -100,9 +128,19 @@ export  type Student ={
          share_token:string;
 }
 
-export  type Teacher ={
-         id:number;
-         nom:string;
+export  type Teacher= {
+  id: number;
+  nom: string;
+  prenom: string;
+}
+
+export  type TeacherDetails = {
+  enseignant: string;
+  total_stages_encadres: number;
+  details_par_annee: Array<{
+    annee: string;
+    nombre_stages: number;
+  }>;
 }
 
 

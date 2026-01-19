@@ -1,5 +1,5 @@
-import React, { useState } from 'react';
-import { Plus, X, Save, FileText, CheckSquare, Mail } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { Plus, Save, FileText, CheckSquare, Mail, CheckCircle, XCircle } from 'lucide-react';
 import { useNavigate, useParams } from 'react-router-dom';
 import {
   Button,
@@ -10,15 +10,20 @@ import {
   Chip,
   Stack,
   MenuItem,
+  Select,
+  InputLabel,
+  FormControl,
+  OutlinedInput,
+  Box,
 } from '@mui/material';
 import apiService from './apiserver';
 
 const EntrepriseCreateOffre: React.FC = () => {
   const navigate = useNavigate();
-  const { idEntreprise } = useParams<{ idEntreprise: string }>(); // récupération ID entreprise
+  const { idEntreprise } = useParams<{ idEntreprise: string }>();
 
   const [technologieInput, setTechnologieInput] = useState('');
-  const [technologiesList, setTechnologiesList] = useState<string[]>([]);
+  const [toast, setToast] = useState<{ message: string, type: 'success' | 'error' } | null>(null);
   const [loading, setLoading] = useState(false);
 
   const [formData, setFormData] = useState({
@@ -32,42 +37,138 @@ const EntrepriseCreateOffre: React.FC = () => {
     remunerer: false,
     comment_Postuler: '',
     commentaires: '',
-    domaine: '',
+    domaine: [] as string[],
     niveauDemande: '',
     status: 'Prive' as 'Prive' | 'Public',
   });
 
+  const domainesOptions = [
+    { value: 'Informatique', label: 'Informatique' },
+    { value: 'Réseaux', label: 'Réseaux' },
+    { value: 'Sécurité', label: 'Sécurité' },
+  ];
+
+  const niveauxOptions = [
+    { value: 'L1', label: 'L1' },
+    { value: 'L2', label: 'L2' },
+    { value: 'L3', label: 'L3' },
+  ];
+
+  // ---------------- TOAST ----------------
+  useEffect(() => {
+    if (toast) {
+      const timer = setTimeout(() => {
+        setToast(null);
+      }, 5000); // Le toast disparaît après 5 secondes
+
+      return () => clearTimeout(timer);
+    }
+  }, [toast]);
+
+  const showToast = (message: string, type: 'success' | 'error') => {
+    setToast({ message, type });
+  };
+
   // ---------------- TECHNOLOGIES ----------------
   const addTechnologie = () => {
-    if (technologieInput.trim() && !technologiesList.includes(technologieInput.trim())) {
-      setTechnologiesList([...technologiesList, technologieInput.trim()]);
+    const trimmedInput = technologieInput.trim();
+    if (trimmedInput && !formData.technologie.includes(trimmedInput)) {
+      setFormData(prev => ({
+        ...prev,
+        technologie: [...prev.technologie, trimmedInput]
+      }));
       setTechnologieInput('');
     }
   };
 
   const removeTechnologie = (tech: string) => {
-    setTechnologiesList(technologiesList.filter(t => t !== tech));
+    setFormData(prev => ({
+      ...prev,
+      technologie: prev.technologie.filter(t => t !== tech)
+    }));
+  };
+
+  const handleKeyPress = (e: React.KeyboardEvent) => {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      addTechnologie();
+    }
+  };
+
+  // ---------------- DOMAINES ----------------
+  const handleDomaineChange = (event: any) => {
+    const value = event.target.value;
+    setFormData(prev => ({
+      ...prev,
+      domaine: typeof value === 'string' ? value.split(',') : value,
+    }));
   };
 
   // ---------------- SUBMIT ----------------
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
+    
+    // Validation des champs requis
+    if (!formData.sujet_Stage.trim() || !formData.duree.trim() || !formData.description.trim()) {
+      showToast('Veuillez remplir tous les champs obligatoires', 'error');
+      return;
+    }
+
     if (!idEntreprise) {
-      alert("ID entreprise manquant !");
+      showToast("ID entreprise manquant !", 'error');
       return;
     }
 
     try {
       setLoading(true);
+      
+      // Validation supplémentaire
+      if (formData.technologie.length === 0) {
+        showToast('Veuillez ajouter au moins une technologie', 'error');
+        return;
+      }
+
+      if (formData.domaine.length === 0) {
+        showToast('Veuillez sélectionner au moins un domaine', 'error');
+        return;
+      }
+
       await apiService.createOffer({
         ...formData,
-        technologie: technologiesList,
-        entreprise: idEntreprise, // envoi de l'entreprise
+        entreprise: idEntreprise,
       });
-      navigate('/entreprise/offres');
-    } catch (err) {
-      console.error(err);
-      alert('Erreur lors de la création de l’offre');
+      
+      // Message de succès
+      showToast('Offre créée avec succès ! Redirection...', 'success');
+      
+      // Redirection après 2 secondes pour laisser le temps de voir le message
+      setTimeout(() => {
+        navigate('admin/companies');
+      }, 2000);
+      
+    } catch (err: any) {
+      console.error('Erreur lors de la création:', err);
+      
+      // Message d'erreur personnalisé selon le type d'erreur
+      let errorMessage = 'Erreur lors de la création de l’offre';
+      
+      if (err.response) {
+        // Erreur de réponse HTTP
+        if (err.response.status === 400) {
+          errorMessage = 'Données invalides. Veuillez vérifier les informations saisies.';
+        } else if (err.response.status === 401) {
+          errorMessage = 'Vous devez être connecté pour créer une offre.';
+        } else if (err.response.status === 403) {
+          errorMessage = 'Vous n\'avez pas les permissions nécessaires.';
+        } else if (err.response.status === 500) {
+          errorMessage = 'Erreur serveur. Veuillez réessayer plus tard.';
+        }
+      } else if (err.request) {
+        // Aucune réponse reçue
+        errorMessage = 'Problème de connexion. Vérifiez votre réseau.';
+      }
+      
+      showToast(errorMessage, 'error');
     } finally {
       setLoading(false);
     }
@@ -75,6 +176,31 @@ const EntrepriseCreateOffre: React.FC = () => {
 
   return (
     <div className="max-w-5xl mx-auto px-4 py-8 space-y-8">
+      {/* TOAST NOTIFICATION */}
+      {toast && (
+        <div 
+          className={`fixed top-4 right-4 z-50 px-6 py-3 rounded-lg shadow-2xl flex items-center space-x-3 transition-all transform animate-in slide-in-from-right duration-300 ${
+            toast.type === 'success' 
+              ? 'bg-emerald-600 text-white border-l-4 border-emerald-700' 
+              : 'bg-red-600 text-white border-l-4 border-red-700'
+          }`}
+        >
+          {toast.type === 'success' ? (
+            <CheckCircle className="w-5 h-5 flex-shrink-0" />
+          ) : (
+            <XCircle className="w-5 h-5 flex-shrink-0" />
+          )}
+          <span className="font-medium">{toast.message}</span>
+          <button
+            onClick={() => setToast(null)}
+            className="ml-4 text-white/80 hover:text-white transition-colors"
+          >
+            <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12" />
+            </svg>
+          </button>
+        </div>
+      )}
 
       {/* HEADER */}
       <div className="space-y-2">
@@ -83,62 +209,94 @@ const EntrepriseCreateOffre: React.FC = () => {
       </div>
 
       <form onSubmit={handleSubmit} className="space-y-6">
-
         {/* SECTION 1: Infos Stage */}
         <Paper className="p-6" elevation={3}>
           <div className="flex items-center gap-2 mb-4">
             <FileText className="text-blue-600 w-5 h-5" />
             <h2 className="text-lg font-semibold">Informations du stage</h2>
+            <span className="text-red-500 ml-auto">* Champs obligatoires</span>
           </div>
           <div className="grid md:grid-cols-2 gap-4">
             <TextField
-              label="Sujet du stage"
+              label="Sujet du stage *"
               variant="outlined"
               fullWidth
               required
+              error={!formData.sujet_Stage.trim()}
+              helperText={!formData.sujet_Stage.trim() ? "Ce champ est requis" : ""}
               value={formData.sujet_Stage}
               onChange={(e) => setFormData({ ...formData, sujet_Stage: e.target.value })}
             />
+            
+            <FormControl fullWidth>
+              <InputLabel id="domaine-label">Domaine *</InputLabel>
+              <Select
+                labelId="domaine-label"
+                multiple
+                value={formData.domaine}
+                onChange={handleDomaineChange}
+                input={<OutlinedInput label="Domaine *" />}
+                renderValue={(selected) => (
+                  <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
+                    {(selected as string[]).map((value) => (
+                      <Chip key={value} label={value} />
+                    ))}
+                  </Box>
+                )}
+                error={formData.domaine.length === 0}
+              >
+                {domainesOptions.map((option) => (
+                  <MenuItem key={option.value} value={option.value}>
+                    {option.label}
+                  </MenuItem>
+                ))}
+              </Select>
+              {formData.domaine.length === 0 && (
+                <span className="text-red-500 text-xs mt-1 ml-3">Au moins un domaine est requis</span>
+              )}
+            </FormControl>
+
             <TextField
-              label="Domaine"
+              label="Durée (ex: 3 mois) *"
               variant="outlined"
               fullWidth
               required
-              value={formData.domaine}
-              onChange={(e) => setFormData({ ...formData, domaine: e.target.value })}
-            />
-            <TextField
-              label="Durée (ex: 3 mois)"
-              variant="outlined"
-              fullWidth
-              required
+              error={!formData.duree.trim()}
+              helperText={!formData.duree.trim() ? "Ce champ est requis" : ""}
               value={formData.duree}
               onChange={(e) => setFormData({ ...formData, duree: e.target.value })}
             />
+            
+            <FormControl fullWidth>
+              <InputLabel id="niveau-label">Niveau demandé</InputLabel>
+              <Select
+                labelId="niveau-label"
+                value={formData.niveauDemande}
+                label="Niveau demandé"
+                onChange={(e) => setFormData({ ...formData, niveauDemande: e.target.value as string })}
+              >
+                {niveauxOptions.map((option) => (
+                  <MenuItem key={option.value} value={option.value}>
+                    {option.label}
+                  </MenuItem>
+                ))}
+              </Select>
+            </FormControl>
+            
             <TextField
-              select
-              label="Niveau demandé"
-              variant="outlined"
-              fullWidth
-              value={formData.niveauDemande}
-              onChange={(e) =>
-                setFormData({ ...formData, niveauDemande: e.target.value as any })
-              }
-            >
-              <MenuItem value="1">L1</MenuItem>
-              <MenuItem value="2">L2</MenuItem>
-              <MenuItem value="3">L3</MenuItem>
-            </TextField>
-            <TextField
-              label="Description détaillée"
+              label="Description détaillée *"
               variant="outlined"
               fullWidth
               multiline
               rows={4}
               className="md:col-span-2"
+              required
+              error={!formData.description.trim()}
+              helperText={!formData.description.trim() ? "Ce champ est requis" : ""}
               value={formData.description}
               onChange={(e) => setFormData({ ...formData, description: e.target.value })}
             />
+            
             <TextField
               label="Délivrables attendus"
               variant="outlined"
@@ -150,27 +308,31 @@ const EntrepriseCreateOffre: React.FC = () => {
                 setFormData({ ...formData, delivrables_attendus: e.target.value })
               }
             />
+            
             <TextField
               label="Nombre de stagiaires"
               type="number"
               variant="outlined"
               fullWidth
+              inputProps={{ min: 1 }}
               value={formData.nbre_stagaire}
               onChange={(e) =>
                 setFormData({ ...formData, nbre_stagaire: Number(e.target.value) })
               }
             />
-            <TextField
-              select
-              label="Statut"
-              variant="outlined"
-              fullWidth
-              value={formData.status}
-              onChange={(e) => setFormData({ ...formData, status: e.target.value as any })}
-            >
-              <MenuItem value="Prive">Privé</MenuItem>
-              <MenuItem value="Public">Public</MenuItem>
-            </TextField>
+            
+            <FormControl fullWidth>
+              <InputLabel id="status-label">Statut</InputLabel>
+              <Select
+                labelId="status-label"
+                value={formData.status}
+                label="Statut"
+                onChange={(e) => setFormData({ ...formData, status: e.target.value as 'Prive' | 'Public' })}
+              >
+                <MenuItem value="Prive">Privé</MenuItem>
+                <MenuItem value="Public">Public</MenuItem>
+              </Select>
+            </FormControl>
           </div>
         </Paper>
 
@@ -178,7 +340,10 @@ const EntrepriseCreateOffre: React.FC = () => {
         <Paper className="p-6" elevation={3}>
           <div className="flex items-center gap-2 mb-4">
             <Plus className="w-5 h-5 text-green-600" />
-            <h2 className="text-lg font-semibold">Technologies</h2>
+            <h2 className="text-lg font-semibold">Technologies *</h2>
+            {formData.technologie.length === 0 && (
+              <span className="text-red-500 text-sm">Au moins une technologie est requise</span>
+            )}
           </div>
           <div className="flex gap-2 mb-3">
             <TextField
@@ -187,21 +352,33 @@ const EntrepriseCreateOffre: React.FC = () => {
               fullWidth
               value={technologieInput}
               onChange={(e) => setTechnologieInput(e.target.value)}
+              onKeyPress={handleKeyPress}
             />
-            <Button variant="contained" color="primary" onClick={addTechnologie}>
+            <Button 
+              variant="contained" 
+              color="primary" 
+              onClick={addTechnologie}
+              disabled={!technologieInput.trim()}
+            >
               Ajouter
             </Button>
           </div>
           <Stack direction="row" spacing={1} flexWrap="wrap">
-            {technologiesList.map((tech) => (
-              <Chip
-                key={tech}
-                label={tech}
-                onDelete={() => removeTechnologie(tech)}
-                color="primary"
-                className="mb-2"
-              />
-            ))}
+            {formData.technologie.length > 0 ? (
+              formData.technologie.map((tech) => (
+                <Chip
+                  key={tech}
+                  label={tech}
+                  onDelete={() => removeTechnologie(tech)}
+                  color="primary"
+                  className="mb-2"
+                />
+              ))
+            ) : (
+              <div className="text-gray-500 italic p-2">
+                Aucune technologie ajoutée. Veuillez en ajouter au moins une.
+              </div>
+            )}
           </Stack>
         </Paper>
 
@@ -266,6 +443,7 @@ const EntrepriseCreateOffre: React.FC = () => {
             variant="outlined"
             color="secondary"
             onClick={() => navigate('/entreprise/offres')}
+            disabled={loading}
           >
             Annuler
           </Button>
@@ -275,8 +453,9 @@ const EntrepriseCreateOffre: React.FC = () => {
             color="primary"
             startIcon={<Save />}
             disabled={loading}
+            className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800"
           >
-            Publier l’offre
+            {loading ? 'Publication en cours...' : 'Publier l’offre'}
           </Button>
         </div>
       </form>

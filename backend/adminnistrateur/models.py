@@ -127,8 +127,8 @@ class OffreStage(models.Model):
     remunerer=models.BooleanField()
     comment_Postuler= models.TextField()
     commentaires=models.TextField()
-    domaine=models.CharField(max_length=100)
-    niveauDemande = models.CharField(max_length=10, choices=[('L1','L1'),('L2','L2'),('L3','L3')])
+    domaine = models.JSONField(default=list)
+    niveauDemande = models.CharField(max_length=10, choices=[('1','L1'),('2','L2'),('3','L3')])
     entreprise = models.ForeignKey(Entreprise, on_delete=models.CASCADE, related_name='offres')
     # date=models.DateField(auto_now_add=True)
     status = models.CharField(max_length=10, choices=[('Public','Public'),('Prive','Prive')], default='Prive')
@@ -143,6 +143,7 @@ class OffreEtudiant(models.Model):
 
 class Enseignant (models.Model):
     nom = models.CharField(max_length=200)
+    prenom=models.CharField(max_length=200)
 
 # -----------------------------------
 # Stage
