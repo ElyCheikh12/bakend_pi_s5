@@ -32,7 +32,7 @@ import Etudiantstages from './pages/Etudiant/Etudiantstages';
 import EtudiantProfil from './pages/Etudiant/EtudiantProfil';
 import StatistiqueStage from './pages/admin/StatistiqueStage';
 import AdminEnseignant from './pages/admin/AdminEnseignant';
-import EntrepriseCreateOffre from './pages/admin/EntrepriseCreateOffre';
+import { EntrepriseCreateOffre } from './pages/admin/EntrepriseCreateOffre';
 // Importez vos autres composants admin depuis les anciens dossiers
 
 // Pages Entreprise
