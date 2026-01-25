@@ -596,6 +596,7 @@ import {
 } from '@mui/material';
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
+import axios from 'axios';
 
 interface FilterOptions {
   page: number;
@@ -797,7 +798,7 @@ const CreateOffreForm: React.FC<{
           </button>
         </div>
         <h1 className="text-3xl font-bold text-gray-900">
-          Créer une offre pour {companyName}
+          Créer un offre pour {companyName}
         </h1>
         <p className="text-gray-600">Remplissez les informations pour publier une nouvelle offre</p>
       </div>
@@ -1144,9 +1145,7 @@ const CompanyList: React.FC<{
       minWidth: 200,
       renderCell: (params) => (
         <div className="flex items-center gap-3">
-          <div className="w-10 h-10 bg-gradient-to-br from-blue-500 to-blue-600 rounded-lg flex items-center justify-center">
-            <Building2 className="w-6 h-6 text-white" />
-          </div>
+        
           <div>
             <div className="font-semibold text-gray-900">{params.value}</div>
             <div className="text-xs text-gray-500">
@@ -1246,6 +1245,20 @@ const CompanyList: React.FC<{
     },
   ], [onSelectCompany, onCreateOffer, deleteLoading]);
 
+  const [file, setFile] = useState<File | null>(null);
+ const handleImport = async () => {
+    if (!file) {
+      alert("Veuillez sélectionner un fichier !");
+      return;
+    }
+    try {
+      const resp = await apiService.importEntreprises(file);
+      console.log("Import réussi :", resp);
+    } catch (error) {
+      console.error("Erreur lors de l'import :", error);
+    }
+  };
+
   return (
     <div className="w-100">
       {/* Header */}
@@ -1264,13 +1277,15 @@ const CompanyList: React.FC<{
           {/* Search Bar */}
          
           
-          <Button
+          {/* <Button
             className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800"
-            onClick={() => showInfoToast('Fonctionnalité à venir')}
+            onClick={() => {
+              hadnelimport()
+            }}
           >
             <Plus className="w-4 h-4" />
-            Nouvelle entreprise
-          </Button>
+             entreprise
+          </Button> */}
         </div>
       </div>
 

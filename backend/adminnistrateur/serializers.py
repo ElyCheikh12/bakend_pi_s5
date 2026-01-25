@@ -214,13 +214,21 @@ class EtudiantDataSerializer(serializers.ModelSerializer):
     matricule=serializers.CharField(source='etudiant.matricule')
     has_stage=serializers.SerializerMethodField()
     share_token=serializers.CharField(source='etudiant.share_token')
+    stage_id=serializers.SerializerMethodField()
     class Meta:
         model = EtudiantData
-        fields = ['id', 'matricule' , 'idProgramme', 'share_token' , 'niveau' , 'has_stage']
+        fields = ['id', 'stage_id', 'matricule' , 'idProgramme', 'share_token' , 'niveau' , 'has_stage']
 
     def get_has_stage(self, obj):
         # Vérifie si un stage existe pour cet étudiant
         return Stage.objects.filter(etudiant=obj.id).exists()
+    def get_stage_id(self, obj):
+        # Vérifie si un stage existe pour cet étudiant
+         stage=Stage.objects.filter(etudiant=obj.id).first()
+         if stage:
+             return  stage.id
+         return None
+    
 
 
 

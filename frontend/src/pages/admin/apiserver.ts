@@ -1,7 +1,7 @@
 import axios, { AxiosInstance, AxiosError, AxiosRequestConfig } from 'axios';
 import type {
-//   User,
-//   AuthTokens,
+  //   User,
+  //   AuthTokens,
   Student,
   Company,
   Offer,
@@ -13,15 +13,15 @@ import type {
   StudentWithStage,
   CompanyDetailsType,
   TeacherDetails,
-//   InternshipOffer,
-//   Internship,
-//   Application,
-//   Notification,
-//   DashboardStats,
-//   LoginForm,
-//   RegisterForm,
-//   PaginatedResponse,
-//   ApiError,
+  //   InternshipOffer,
+  //   Internship,
+  //   Application,
+  //   Notification,
+  //   DashboardStats,
+  //   LoginForm,
+  //   RegisterForm,
+  //   PaginatedResponse,
+  //   ApiError,
 } from './types';
 
 // Configuration de base
@@ -33,13 +33,13 @@ const API_URL = import.meta.env.VITE_HOST;
  * Gère toutes les requêtes vers le backend Django
  */
 class ApiService {
-  
- 
-  
- 
 
- 
- 
+
+
+
+
+
+
 
   //       `/internships/${id}/`,
   //       internshipData
@@ -52,56 +52,56 @@ class ApiService {
 
   private api: AxiosInstance;
 
- constructor() {
-  this.api = axios.create({
-    baseURL: API_URL,
-    headers: {
-      'Content-Type': 'multipart/form-data',
-    },
-  });
-
-  // Intercepteur pour injecter le token à chaque requête
-  this.api.interceptors.request.use((config) => {
-    const token = localStorage.getItem("access_token");
-    if (token && config.headers) {
-      config.headers['Authorization'] = `Bearer ${token}`;
-    }
-    return config;
-  });
-}
-
-
-
- 
-
-async assignTeacherToStudent(arg1: StudentWithStage[], id: number) {
-  const payload = {
-    students: arg1,
-    teacher: id,
-  };
-
-  console.log("SEND JSON:", payload);
-
-  const response = await this.api.post(
-    `/assignerTeacherToStudents/`,
-    payload,
-    {
+  constructor() {
+    this.api = axios.create({
+      baseURL: API_URL,
       headers: {
-        'Content-Type': 'application/json', // ✅ essentiel
+        'Content-Type': 'multipart/form-data',
       },
-    }
-  );
+    });
 
-  return response.data;
-}
+    // Intercepteur pour injecter le token à chaque requête
+    this.api.interceptors.request.use((config) => {
+      const token = localStorage.getItem("access_token");
+      if (token && config.headers) {
+        config.headers['Authorization'] = `Bearer ${token}`;
+      }
+      return config;
+    });
+  }
 
 
 
 
-  
-// Dans apiserver.ts
 
- async assignStudentsToOffer(offerId: any, studentIds: string[]) {
+  async assignTeacherToStudent(arg1: StudentWithStage[], id: number) {
+    const payload = {
+      students: arg1,
+      teacher: id,
+    };
+
+    console.log("SEND JSON:", payload);
+
+    const response = await this.api.post(
+      `/assignerTeacherToStudents/`,
+      payload,
+      {
+        headers: {
+          'Content-Type': 'application/json', // ✅ essentiel
+        },
+      }
+    );
+
+    return response.data;
+  }
+
+
+
+
+
+  // Dans apiserver.ts
+
+  async assignStudentsToOffer(offerId: any, studentIds: string[]) {
     const response = await this.api.post(`/offers/${offerId}/assign_students/`, {
       student_ids: studentIds
     });
@@ -109,41 +109,41 @@ async assignTeacherToStudent(arg1: StudentWithStage[], id: number) {
   }
 
 
-   assignStudentsToStage(offerId: string, studentIds: string[]) {
+  assignStudentsToStage(offerId: string, studentIds: string[]) {
     return this.api.post(`/stage/${offerId}/assign_students/`, {
       student_ids: studentIds
     });
   }
 
 
- async sendCVToCompany(data: { to: string[]; cc: string[]; cci: string[]; subject: string; body: string; }) {
-     console.log("data ra39he " , data);
-  const resp= await  this.api.post('/sendEmailToEntreprise/' , data)
+  async sendCVToCompany(data: { to: string[]; cc: string[]; cci: string[]; subject: string; body: string; }) {
+    console.log("data ra39he ", data);
+    const resp = await this.api.post('/sendEmailToEntreprise/', data)
     return resp;
 
   }
 
   async assignStudentsWithCompanyNameToStage(assignmentData: { studentIds: string[]; companyName: string; }) {
-  if (!assignmentData.studentIds || assignmentData.studentIds.length === 0) {
-    throw new Error("Vous devez sélectionner au moins un étudiant.");
+    if (!assignmentData.studentIds || assignmentData.studentIds.length === 0) {
+      throw new Error("Vous devez sélectionner au moins un étudiant.");
+    }
+
+    const response = await this.api.post(
+      `/assign_students_to_stage_with_company/`,
+      assignmentData,
+      {
+        headers: {
+          'Content-Type': 'application/json', // <- crucial pour DRF
+        },
+      }
+    );
+
+    return response.data;
   }
 
-  const response = await this.api.post(
-    `/assign_students_to_stage_with_company/`,
-    assignmentData,
-    {
-      headers: {
-        'Content-Type': 'application/json', // <- crucial pour DRF
-      },
-    }
-  );
-
-  return response.data;
-}
-
-async  cancelStudentStage(studentId: number) {
-   const res= await this.api.delete(`/stages/${studentId}/`)
-   return res.data
+  async cancelStudentStage(studentId: number) {
+    const res = await this.api.delete(`/stages/${studentId}/`)
+    return res.data
   }
 
   // ========================================
@@ -155,9 +155,9 @@ async  cancelStudentStage(studentId: number) {
     return tokens ? tokens : null;
   }
 
-//   private setTokens(tokens: AuthTokens): void {
-//     localStorage.setItem('tokens', JSON.stringify(tokens));
-//   }
+  //   private setTokens(tokens: AuthTokens): void {
+  //     localStorage.setItem('tokens', JSON.stringify(tokens));
+  //   }
 
   private clearAuth(): void {
     localStorage.removeItem('tokens');
@@ -171,43 +171,43 @@ async  cancelStudentStage(studentId: number) {
   /**
    * Connexion utilisateur
    */
-//   async login(credentials: LoginForm) {
-//     const { data } = await this.api.post<{ user: User; tokens: AuthTokens }>(
-//       '/auth/login/',
-//       credentials
-//     );
-//     this.setTokens(data.tokens);
-//     localStorage.setItem('user', JSON.stringify(data.user));
-//     return data;
-//   }
+  //   async login(credentials: LoginForm) {
+  //     const { data } = await this.api.post<{ user: User; tokens: AuthTokens }>(
+  //       '/auth/login/',
+  //       credentials
+  //     );
+  //     this.setTokens(data.tokens);
+  //     localStorage.setItem('user', JSON.stringify(data.user));
+  //     return data;
+  //   }
 
   /**
    * Inscription utilisateur
    */
-//   async register(userData: RegisterForm) {
-//     const { data } = await this.api.post<{ user: User; tokens: AuthTokens }>(
-//       '/auth/register/',
-//       userData
-//     );
-//     this.setTokens(data.tokens);
-//     localStorage.setItem('user', JSON.stringify(data.user));
-//     return data;
-//   }
+  //   async register(userData: RegisterForm) {
+  //     const { data } = await this.api.post<{ user: User; tokens: AuthTokens }>(
+  //       '/auth/register/',
+  //       userData
+  //     );
+  //     this.setTokens(data.tokens);
+  //     localStorage.setItem('user', JSON.stringify(data.user));
+  //     return data;
+  //   }
 
   /**
    * Déconnexion utilisateur
    */
-//   async logout() {
-//     const tokens = this.getTokens();
-//     if (tokens?.refresh) {
-//       try {
-//         await this.api.post('/auth/logout/', { refresh: tokens.refresh });
-//       } catch (error) {
-//         console.error('Erreur lors de la déconnexion:', error);
-//       }
-//     }
-//     this.clearAuth();
-//   }
+  //   async logout() {
+  //     const tokens = this.getTokens();
+  //     if (tokens?.refresh) {
+  //       try {
+  //         await this.api.post('/auth/logout/', { refresh: tokens.refresh });
+  //       } catch (error) {
+  //         console.error('Erreur lors de la déconnexion:', error);
+  //       }
+  //     }
+  //     this.clearAuth();
+  //   }
 
   /**
    * Rafraîchir le token d'accès
@@ -227,40 +227,40 @@ async  cancelStudentStage(studentId: number) {
   /**
    * Récupérer la liste des étudiants avec filtres
    */
-async getStudents(params?: {
-  page?: number;
-  level?: string;
-  stage?: string;
-  search?: string;
-  page_size?: number;
-  speciality?:string;
-  semester?:string;
-  
-  
-  specialite:string;
-}): Promise<PaginatedResponse<Student>> {
-  const queryParams: any = {
-    page: params?.page || 1,
-  };
+  async getStudents(params?: {
+    page?: number;
+    level?: string;
+    stage?: string;
+    search?: string;
+    page_size?: number;
+    speciality?: string;
+    semester?: string;
 
-  // Ajouter les paramètres seulement s'ils ont une valeur
-  if (params?.level) queryParams.level = params.level;
-  if (params?.stage) queryParams.stage = params.stage;
-  if (params?.search) queryParams.search = params.search;
-  if (params?.speciality) queryParams.speciality = params.speciality;
-   if (params?.semester) queryParams.semester = params.semester;
-  if (params?.specialite) queryParams.specialite = params.specialite;
-  
-  if (params?.page_size) queryParams.page_size = params.page_size;
 
-  const  data = await this.api.get<PaginatedResponse<Student>>('/etudiants/', {
-    params: queryParams,
-  });
-  console.log(data)
-  return data.data;
-}
+    specialite: string;
+  }): Promise<PaginatedResponse<Student>> {
+    const queryParams: any = {
+      page: params?.page || 1,
+    };
 
- 
+    // Ajouter les paramètres seulement s'ils ont une valeur
+    if (params?.level) queryParams.level = params.level;
+    if (params?.stage) queryParams.stage = params.stage;
+    if (params?.search) queryParams.search = params.search;
+    if (params?.speciality) queryParams.speciality = params.speciality;
+    if (params?.semester) queryParams.semester = params.semester;
+    if (params?.specialite) queryParams.specialite = params.specialite;
+
+    if (params?.page_size) queryParams.page_size = params.page_size;
+
+    const data = await this.api.get<PaginatedResponse<Student>>('/etudiants/', {
+      params: queryParams,
+    });
+    console.log(data)
+    return data.data;
+  }
+
+
 
   /**
    * Créer un nouvel étudiant
@@ -301,12 +301,12 @@ async getStudents(params?: {
   /**
    * Récupérer l'historique des stages d'un étudiant
    */
-//   async getStudentInternships(id: string) {
-//     const { data } = await this.api.get<Internship[]>(
-//       `/students/${id}/internship_history/`
-//     );
-//     return data;
-//   }
+  //   async getStudentInternships(id: string) {
+  //     const { data } = await this.api.get<Internship[]>(
+  //       `/students/${id}/internship_history/`
+  //     );
+  //     return data;
+  //   }
 
   // ========================================
   // ENTREPRISES
@@ -315,7 +315,7 @@ async getStudents(params?: {
   /**
    * Récupérer la liste des entreprises avec filtres
    */
- async getCompanies(params?: {
+  async getCompanies(params?: {
     page?: number;
     search?: string;
     sector?: string;
@@ -331,8 +331,8 @@ async getStudents(params?: {
     return data;
   }
 
- async getCompanyDetails(id: string) {
-    const { data } = await this.api.get<CompanyDetailsType >(`/entreprises/${id}/`);
+  async getCompanyDetails(id: string) {
+    const { data } = await this.api.get<CompanyDetailsType>(`/entreprises/${id}/`);
     return data;
   }
 
@@ -349,13 +349,13 @@ async getStudents(params?: {
    */
   async createCompany(companyData: any) {
     try {
-         const { data } = await this.api.post<CompanyForm>('/entreprises/', companyData);
-    return data;
+      const { data } = await this.api.post<CompanyForm>('/entreprises/', companyData);
+      return data;
 
-    }catch (err) {
-        console.log(err);
+    } catch (err) {
+      console.log(err);
     }
-   
+
   }
 
   /**
@@ -388,50 +388,51 @@ async getStudents(params?: {
   /**
    * Récupérer la liste des offres avec filtres
    */
-async getOffers(params?: {
-  page?: number;
-  page_size?: number;
-  search?: string;
-  entreprise?: number;
-  niveau?: string;
-  status?: string;
-  ordering?: string;
-}): Promise<PaginatedResponse<Offer>>{
-  const response = await this.api.get<PaginatedResponse<Offer>>('/offres/', { params });
-  console.log(response);
-  
-     return response.data;
-}
+  async getOffers(params?: {
+    page?: number;
+    page_size?: number;
+    search?: string;
+    entreprise?: number;
+    niveau?: string;
+    status?: string;
+    ordering?: string;
+  }): Promise<PaginatedResponse<Offer>> {
+    const response = await this.api.get<PaginatedResponse<Offer>>('/offres/', { params });
+    console.log(response);
 
-async updateOfferStatus(id: number, status: 'public' | 'prive'): Promise<{message: string; offre: Offer}> {
+    return response.data;
+  }
+
+ 
+ 
+
+
+ async updateOffer(
+  id: number,
+  data: Partial<Offer> // Partial permet de mettre à jour seulement certains champs
+): Promise<{ message: string; offre: Offer }> {
   try {
-    const response = await this.api.put<{message: string; offre: Offer}>(
-      `/offres/${id}/status/`, {
-       status 
-  });
+    const response = await this.api.put<{ message: string; offre: Offer }>(
+      `/offres/${id}/`,
+      data, // <- IMPORTANT : envoyer directement l'objet
+      {
+        headers: {
+          'Content-Type': 'application/json', // ✅ nécessaire pour Django REST Framework
+        },
+      }
+    );
+
     return response.data;
   } catch (error: any) {
-    console.error('Erreur lors de la mise à jour du statut:', error);
-    
-    if (error.response) {
-      const errorMessage = error.response.data?.error || error.response.data?.detail || 'Erreur inconnue';
-      throw new Error(`Erreur ${error.response.status}: ${errorMessage}`);
-    } else if (error.request) {
-      throw new Error('Pas de réponse du serveur. Vérifiez votre connexion.');
-    } else {
-      throw new Error('Erreur de configuration de la requête.');
-    }
-  }
-}
+    console.error('Erreur lors de la mise à jour de l\'offre:', error);
 
-async deleteOffer(id: number): Promise<void> {
-  try {
-    await this.api.delete(`/offres/${id}/`);
-  } catch (error: any) {
-    console.error('Erreur lors de la suppression:', error);
-    
     if (error.response) {
-      const errorMessage = error.response.data?.error || error.response.data?.detail || 'Erreur inconnue';
+      // DRF peut renvoyer un objet ou une chaîne de détail
+      const errorMessage =
+        error.response.data?.error ||
+        error.response.data?.detail ||
+        JSON.stringify(error.response.data) ||
+        'Erreur inconnue';
       throw new Error(`Erreur ${error.response.status}: ${errorMessage}`);
     } else if (error.request) {
       throw new Error('Pas de réponse du serveur. Vérifiez votre connexion.');
@@ -442,10 +443,29 @@ async deleteOffer(id: number): Promise<void> {
 }
 
 
-async getEntreprises(): Promise<Array<{ id: number; raisonSociale: string }>> {
-  const response = await this.api.get('/entreprises_reaison_id/');
-  return response.data;
-}
+
+  async deleteOffer(id: number): Promise<void> {
+    try {
+      await this.api.delete(`/offres/${id}/`);
+    } catch (error: any) {
+      console.error('Erreur lors de la suppression:', error);
+
+      if (error.response) {
+        const errorMessage = error.response.data?.error || error.response.data?.detail || 'Erreur inconnue';
+        throw new Error(`Erreur ${error.response.status}: ${errorMessage}`);
+      } else if (error.request) {
+        throw new Error('Pas de réponse du serveur. Vérifiez votre connexion.');
+      } else {
+        throw new Error('Erreur de configuration de la requête.');
+      }
+    }
+  }
+
+
+  async getEntreprises(): Promise<Array<{ id: number; raisonSociale: string }>> {
+    const response = await this.api.get('/entreprises_reaison_id/');
+    return response.data;
+  }
 
 
 
@@ -455,17 +475,20 @@ async getEntreprises(): Promise<Array<{ id: number; raisonSociale: string }>> {
   /**
    * Récupérer une offre par ID
    */
-  // async getOffer(id: string) {
-  //   const { data } = await this.api.get<Offer>(`/offers/${id}/`);
-  //   return data;
-  // }
+  /**
+   * Récupérer une offre par ID
+   */
+  async getOffer(id: string | number) {
+    const { data } = await this.api.get<Offer>(`/offres/${id}/`);
+    return data;
+  }
 
   /**
    * Créer une nouvelle offre
    */
   async createOffer(offerData: any) {
-    const { data } = await this.api.post<Offer>('/offres/', 
-      offerData , {
+    const { data } = await this.api.post<Offer>('/offres/',
+      offerData, {
       headers: {
         'Content-Type': 'application/json', // ✅ essentiel
       },
@@ -477,13 +500,13 @@ async getEntreprises(): Promise<Array<{ id: number; raisonSociale: string }>> {
   /**
    * Mettre à jour une offre
    */
-//   async updateOffer(id: string, offerData: Partial<InternshipOffer>) {
-//     const { data } = await this.api.patch<InternshipOffer>(
-//       `/offers/${id}/`,
-//       offerData
-//     );
-//     return data;
-//   }
+  //   async updateOffer(id: string, offerData: Partial<InternshipOffer>) {
+  //     const { data } = await this.api.patch<InternshipOffer>(
+  //       `/offers/${id}/`,
+  //       offerData
+  //     );
+  //     return data;
+  //   }
 
   /**
    * Supprimer une offre
@@ -492,12 +515,12 @@ async getEntreprises(): Promise<Array<{ id: number; raisonSociale: string }>> {
   /**
    * Récupérer les candidatures pour une offre
    */
-//   async getOfferApplications(id: string) {
-//     const { data } = await this.api.get<Application[]>(
-//       `/offers/${id}/applications/`
-//     );
-//     return data;
-//   }
+  //   async getOfferApplications(id: string) {
+  //     const { data } = await this.api.get<Application[]>(
+  //       `/offers/${id}/applications/`
+  //     );
+  //     return data;
+  //   }
 
   // ========================================
   // STAGES
@@ -506,68 +529,68 @@ async getEntreprises(): Promise<Array<{ id: number; raisonSociale: string }>> {
   /**
    * Récupérer la liste des stages avec filtres
    */
-// async getInternships(params?: {
-//   page?: number;
-//   status?: string;
-//   student?: string;
-//   page_size?: number;
-//   documentType?: string;
-//   matricule?:string;
-//   niveau?:string;
-//   specialty?:string;
-// }): Promise<PaginatedResponse<Stage>> {
-//   const queryParams: any = {
-//     page: params?.page || 1,
-//   };
+  // async getInternships(params?: {
+  //   page?: number;
+  //   status?: string;
+  //   student?: string;
+  //   page_size?: number;
+  //   documentType?: string;
+  //   matricule?:string;
+  //   niveau?:string;
+  //   specialty?:string;
+  // }): Promise<PaginatedResponse<Stage>> {
+  //   const queryParams: any = {
+  //     page: params?.page || 1,
+  //   };
 
-//   if (params?.status) queryParams.status = params.status;
-//   if (params?.student) queryParams.student = params.student;
-//   if (params?.page_size) queryParams.page_size = params.page_size;
-//   if (params?.matricule) queryParams.matricule = params.matricule;
-//   if (params?.niveau) queryParams.niveau = params.niveau;
-//   if (params?.specialty) queryParams.specialty = params.specialty;
-//   if (params?.documentType) queryParams.documentType = params.documentType;
-  
+  //   if (params?.status) queryParams.status = params.status;
+  //   if (params?.student) queryParams.student = params.student;
+  //   if (params?.page_size) queryParams.page_size = params.page_size;
+  //   if (params?.matricule) queryParams.matricule = params.matricule;
+  //   if (params?.niveau) queryParams.niveau = params.niveau;
+  //   if (params?.specialty) queryParams.specialty = params.specialty;
+  //   if (params?.documentType) queryParams.documentType = params.documentType;
 
-//   const { data } = await this.api.get<PaginatedResponse<Stage>>('/stages/', {
-//     params: queryParams,
-//   });
-  
-//   return data;
-// }
 
-async getInternships(params?: {
-  page?: number;
-  status?: string;
-  student?: string;
-  page_size?: number;
-  documentType?: string;
-  matricule?: string;
-  niveau?: string;
-  speciality?: string;
-  semester?: string; // Ajouter semester
-  search?: string; // Ajouter search pour la recherche globale
-}): Promise<PaginatedResponse<Stage>> {
-  const queryParams: any = {
-    page: params?.page || 1,
-  };
+  //   const { data } = await this.api.get<PaginatedResponse<Stage>>('/stages/', {
+  //     params: queryParams,
+  //   });
 
-  if (params?.status) queryParams.status = params.status;
-  if (params?.student) queryParams.student = params.student;
-  if (params?.page_size) queryParams.page_size = params.page_size;
-  if (params?.matricule) queryParams.matricule = params.matricule;
-  if (params?.niveau) queryParams.niveau = params.niveau;
-  if (params?.speciality) queryParams.speciality = params.speciality;
-  if (params?.documentType) queryParams.documentType = params.documentType;
-  if (params?.semester) queryParams.semester = params.semester; // Ajouter semester
-  if (params?.search) queryParams.search = params.search; // Ajouter search
+  //   return data;
+  // }
 
-  const { data } = await this.api.get<PaginatedResponse<Stage>>('/stages/', {
-    params: queryParams,
-  });
-  
-  return data;
-}
+  async getInternships(params?: {
+    page?: number;
+    status?: string;
+    student?: string;
+    page_size?: number;
+    documentType?: string;
+    matricule?: string;
+    niveau?: string;
+    speciality?: string;
+    semester?: string; // Ajouter semester
+    search?: string; // Ajouter search pour la recherche globale
+  }): Promise<PaginatedResponse<Stage>> {
+    const queryParams: any = {
+      page: params?.page || 1,
+    };
+
+    if (params?.status) queryParams.status = params.status;
+    if (params?.student) queryParams.student = params.student;
+    if (params?.page_size) queryParams.page_size = params.page_size;
+    if (params?.matricule) queryParams.matricule = params.matricule;
+    if (params?.niveau) queryParams.niveau = params.niveau;
+    if (params?.speciality) queryParams.speciality = params.speciality;
+    if (params?.documentType) queryParams.documentType = params.documentType;
+    if (params?.semester) queryParams.semester = params.semester; // Ajouter semester
+    if (params?.search) queryParams.search = params.search; // Ajouter search
+
+    const { data } = await this.api.get<PaginatedResponse<Stage>>('/stages/', {
+      params: queryParams,
+    });
+
+    return data;
+  }
 
   /**
    * Récupérer un stage par ID
@@ -580,32 +603,32 @@ async getInternships(params?: {
   /**
    * Créer un nouveau stage
    */
-  async getStudentsSpecialiteNiveau(specialite:string[] , niveau:number) {
-    
-    const { data } = await this.api.post(`/getStudentsSpecialiteNiveau/${niveau}/` , 
+  async getStudentsSpecialiteNiveau(specialite: string[], niveau: number) {
+
+    const { data } = await this.api.post(`/getStudentsSpecialiteNiveau/${niveau}/`,
       {
         specialite
-      } , {
+      }, {
       headers: {
         'Content-Type': 'application/json', // ✅ essentiel
       },
     }
     );
-   console.log("vous  " , data);
+    console.log("vous  ", data);
     return data;
-    
+
   }
 
   /**
    * Mettre à jour un stage
    */
-//   async updateInternship(id: string, internshipData: Partial<Internship>) {
-//     const { data } = await this.api.patch<Internship>(
-//       `/internships/${id}/`,
-//       internshipData
-//     );
-//     return data;
-//   }
+  //   async updateInternship(id: string, internshipData: Partial<Internship>) {
+  //     const { data } = await this.api.patch<Internship>(
+  //       `/internships/${id}/`,
+  //       internshipData
+  //     );
+  //     return data;
+  //   }
 
   /**
    * Supprimer un stage
@@ -671,23 +694,23 @@ async getInternships(params?: {
   }
 
 
-   async cancelTeacherStage(teacherId: number) {
-          const { data } = await this.api.post(`//`);
+  async cancelTeacherStage(teacherId: number) {
+    const { data } = await this.api.post(`//`);
     return data;
-    }
-   async getEnseignants() {
-         const { data } = await this.api.get<Teacher[]>(`/teachers/`);
+  }
+  async getEnseignants() {
+    const { data } = await this.api.get<Teacher[]>(`/teachers/`);
     return data;
-    }
+  }
 
-   createTeacher(data: { nom: string; prenom: string }) {
-  return this.api.post<Teacher>('/teachers/', data);
-}
+  createTeacher(data: { nom: string; prenom: string }) {
+    return this.api.post<Teacher>('/teachers/', data);
+  }
 
- async getEnseignant(id:number) {
-         const { data } = await this.api.get<TeacherDetails>(`/teachers/${id}/`);
+  async getEnseignant(id: number) {
+    const { data } = await this.api.get<TeacherDetails>(`/teachers/${id}/`);
     return data;
-    }
+  }
 
   // ========================================
   // CANDIDATURES
@@ -696,53 +719,53 @@ async getInternships(params?: {
   /**
    * Récupérer la liste des candidatures
    */
-//   async getApplications(params?: {
-//     page?: number;
-//     status?: string;
-//     student?: string;
-//     offer?: string;
-//   }) {
-//     const { data } = await this.api.get<PaginatedResponse<Application>>(
-//       '/applications/',
-//       { params }
-//     );
-//     return data;
-//   }
+  //   async getApplications(params?: {
+  //     page?: number;
+  //     status?: string;
+  //     student?: string;
+  //     offer?: string;
+  //   }) {
+  //     const { data } = await this.api.get<PaginatedResponse<Application>>(
+  //       '/applications/',
+  //       { params }
+  //     );
+  //     return data;
+  //   }
 
   /**
    * Récupérer une candidature par ID
    */
-//   async getApplication(id: string) {
-//     const { data } = await this.api.get<Application>(`/applications/${id}/`);
-//     return data;
-//   }
+  //   async getApplication(id: string) {
+  //     const { data } = await this.api.get<Application>(`/applications/${id}/`);
+  //     return data;
+  //   }
 
   /**
    * Créer une nouvelle candidature
    */
-//   async createApplication(applicationData: { offer_id: string; cover_letter: string }) {
-//     const { data } = await this.api.post<Application>(
-//       '/applications/',
-//       applicationData
-//     );
-//     return data;
-//   }
+  //   async createApplication(applicationData: { offer_id: string; cover_letter: string }) {
+  //     const { data } = await this.api.post<Application>(
+  //       '/applications/',
+  //       applicationData
+  //     );
+  //     return data;
+  //   }
 
   /**
    * Accepter une candidature
    */
-//   async acceptApplication(id: string) {
-//     const { data } = await this.api.post(`/applications/${id}/accept/`);
-//     return data;
-//   }
+  //   async acceptApplication(id: string) {
+  //     const { data } = await this.api.post(`/applications/${id}/accept/`);
+  //     return data;
+  //   }
 
   /**
    * Refuser une candidature
    */
-//   async rejectApplication(id: string) {
-//     const { data } = await this.api.post(`/applications/${id}/reject/`);
-//     return data;
-//   }
+  //   async rejectApplication(id: string) {
+  //     const { data } = await this.api.post(`/applications/${id}/reject/`);
+  //     return data;
+  //   }
 
   // ========================================
   // NOTIFICATIONS
@@ -751,13 +774,13 @@ async getInternships(params?: {
   /**
    * Récupérer les notifications de l'utilisateur
    */
-//   async getNotifications(params?: { page?: number; is_read?: boolean }) {
-//     const { data } = await this.api.get<PaginatedResponse<Notification>>(
-//       '/notifications/',
-//       { params }
-//     );
-//     return data;
-//   }
+  //   async getNotifications(params?: { page?: number; is_read?: boolean }) {
+  //     const { data } = await this.api.get<PaginatedResponse<Notification>>(
+  //       '/notifications/',
+  //       { params }
+  //     );
+  //     return data;
+  //   }
 
   /**
    * Marquer une notification comme lue
@@ -782,10 +805,10 @@ async getInternships(params?: {
   /**
    * Récupérer les statistiques du tableau de bord
    */
-//   async getDashboardStats() {
-//     const { data } = await this.api.get<DashboardStats>('/dashboard/stats/');
-//     return data;
-//   }
+  //   async getDashboardStats() {
+  //     const { data } = await this.api.get<DashboardStats>('/dashboard/stats/');
+  //     return data;
+  //   }
 
   // ========================================
   // UTILITAIRES
@@ -833,83 +856,83 @@ async getInternships(params?: {
   async uploadFileXl(file: File) {
     const formData = new FormData();
     formData.append('file', file);
-  const { data } = await this.api.post('/importer_etudiants/', formData, {
+    const { data } = await this.api.post('/importer_etudiants/', formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
     });
     return data;
   }
 
-   async uploadFileXlTeacher(file: File) {
+  async uploadFileXlTeacher(file: File) {
     const formData = new FormData();
     formData.append('file', file);
-  const { data } = await this.api.post('/importer_Teacher/', formData, {
+    const { data } = await this.api.post('/importer_Teacher/', formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
     });
     return data;
   }
 
- async  importEntreprises (file: File)  {
-        const formData = new FormData();
-       formData.append('file', file);
+  async importEntreprises(file: File) {
+    const formData = new FormData();
+    formData.append('file', file);
 
-      const { data } = await this.api.post('/importer_Entreprise/', formData, {
+    const { data } = await this.api.post('/importer_Entreprise/', formData, {
       headers: { 'Content-Type': 'multipart/form-data' },
     });
     return data;
 
   }
 
-  
- async statistique_par_specialite(params = {}) {
-  // params est un objet { semester: 'S4', specialite: 'DSI' }
-  const res = await this.api.get('/statistique_par_specialite/', { params });
-  return res.data;
-}
+
+  async statistique_par_specialite(params = {}) {
+    // params est un objet { semester: 'S4', specialite: 'DSI' }
+    const res = await this.api.get('/statistique_par_specialite/', { params });
+    return res.data;
+  }
 
 
 
-  async sendReminderWithBody(idStage:number , type:string , body:string) {
+  async sendReminderWithBody(idStage: number, type: string, body: string) {
 
-         if (type =='attestation') {
-              const  data  = await this.api.post(`/envoyeMessage/attestation/${idStage}/`, {body}, {
-                headers: { 'Content-Type': 'multipart/form-data' },
-              });
-              console.log(data);
-              return data;
-        }else if (type=='convention') {
+    if (type == 'attestation') {
+      const data = await this.api.post(`/envoyeMessage/attestation/${idStage}/`, { body }, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      console.log(data);
+      return data;
+    } else if (type == 'convention') {
 
-               const { data } = await this.api.post(`/envoyeMessage/convention/${idStage}/`, {body} ,{
-                headers: { 'Content-Type': 'multipart/form-data' },
-              });
-              return data;
-     
-       }
-    
+      const { data } = await this.api.post(`/envoyeMessage/convention/${idStage}/`, { body }, {
+        headers: { 'Content-Type': 'multipart/form-data' },
+      });
+      return data;
+
+    }
+
 
   }
 
-    getZip(params = {}) {
-      return this.api.get(
-        '/export_unplaced_students_cv/',
-        {
-          params,
-          responseType: 'blob',
-        }
-      );
-    }
+  getZip(params = {}) {
+    return this.api.get(
+      '/export_unplaced_students_cv/',
+      {
+        params,
+        responseType: 'blob',
+      }
+    );
+  }
 
 
 
-    async importTeacher() {
-        const res = await this.api.post('/teachers/', {
+  async importTeacher() {
+    const res = await this.api.post('/teachers/', {
 
-        });
-  return res.data;
-    }
-   
+    });
+    return res.data;
+  }
 
 
-      
+
+
 
 
 

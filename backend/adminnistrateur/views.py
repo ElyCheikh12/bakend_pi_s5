@@ -668,7 +668,11 @@ def offre_detail(request, pk):
         serializer = OffreStageSerializer(offre)
         return Response(serializer.data)
     elif request.method == 'PUT':
-        serializer = OffreStageSerializer(offre, data=request.data)
+        print(offre)
+        print(request.data)
+        data=request.data
+        data['entreprise']=offre.entreprise.id
+        serializer = OffreStageSerializer(offre, data=data)
         if serializer.is_valid():
             serializer.save()
             return Response(serializer.data)
@@ -1026,12 +1030,16 @@ def getStudentsSpecialiteNiveau(request  , niveau):
     if request.method== 'POST':
         specialite = request.data.get('specialite')  # attention, juste 'specialite', pas 'specialite[]'
         print(request.data)
+        if specialite and isinstance(specialite, list) and isinstance(specialite[0], list):
+             specialite = specialite[0]
+        print(f"specialite  01  {specialite}")
         if not specialite:
            return Response({"error": "Liste de spécialités manquante"}, status=400)
         
         last_year = EtudiantData.objects.aggregate(Max('annee'))['annee__max']
         etd = EtudiantData.objects.filter(annee=last_year  , idProgramme__in=specialite, niveau=niveau).all()
         ser=EtudiantDataSerializer(etd , many=True)
+        print(ser.data)
         return Response(ser.data)
 
 

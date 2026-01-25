@@ -122,7 +122,7 @@ class OffreStage(models.Model):
     duree = models.CharField(max_length=50)
     technologie = models.JSONField(default=list)
     confirmation_stage=models.BooleanField(default=True)  
-    delivrables_attendus=models.TextField()
+    delivrables_attendus=models.TextField( null=True , blank=True)
     nbre_stagaire=models.IntegerField()
     remunerer=models.BooleanField()
     comment_Postuler= models.TextField()

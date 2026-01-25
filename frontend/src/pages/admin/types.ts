@@ -47,21 +47,24 @@ password:string;
 }
 
 
-export interface Offer {
+export type Offer= {
   id: number;
   sujet_Stage: string;
-  entreprise: string;
+  description: string;
   duree: string;
- 
-  email:string;
-  niveauDemande: string;
-  remunerer: boolean;
   technologie: string[];
-  status: string;
-  domaine:string;
-  created_at?: string;
-  updated_at?: string;
+  confirmation_stage: boolean;
+  delivrables_attendus: string;
+  nbre_stagaire: number;
+  remunerer: boolean;
+  comment_Postuler: string;
+  commentaires: string;
+  domaine: string[]; // <-- tableau au lieu de string
+  niveauDemande: string;
+  status: 'Prive' | 'Public';
+  entreprise?:string;
 }
+
 
 export interface PaginatedResponse<T> {
   results: T[];
@@ -126,6 +129,7 @@ export  type Student ={
          matricule:string;
          has_stage?:boolean;
          share_token:string;
+         stage_id?:number;
 }
 
 export  type Teacher= {
