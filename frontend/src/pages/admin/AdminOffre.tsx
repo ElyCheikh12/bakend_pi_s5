@@ -868,19 +868,19 @@ export default function AdminOffre() {
         />
       )
     },
-    { 
-      field: 'duree', 
-      headerName: 'Durée', 
-      flex: 0.8,
-      renderCell: (params) => (
-        <div className="text-gray-600">
-          {params.value}
-        </div>
-      )
-    },
+    // { 
+    //   field: 'duree', 
+    //   headerName: 'Durée', 
+    //   flex: 0.8,
+    //   renderCell: (params) => (
+    //     <div className="text-gray-600">
+    //       {params.value}
+    //     </div>
+    //   )
+    // },
     {
       field: 'View',
-      headerName: 'Étudiants',
+      headerName: 'Detail offre',
       flex: 0.8,
       sortable: false,
       filterable: false,

@@ -18486,3 +18486,1026 @@ INFO 2026-01-25 02:14:55,333 basehttp "GET /api/etudiants/?page=1&page_size=10 H
 INFO 2026-01-25 02:14:55,393 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1635
 INFO 2026-01-25 02:15:00,651 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\serializers.py changed, reloading.
 INFO 2026-01-25 02:15:01,838 autoreload Watching for file changes with StatReloader
+INFO 2026-01-25 02:15:06,726 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 02:15:06,740 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 02:15:06,934 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 02:15:06,998 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 02:15:07,062 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 02:15:07,127 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 02:15:09,719 basehttp "OPTIONS /api/stages/6/ HTTP/1.1" 200 0
+INFO 2026-01-25 02:15:09,783 basehttp "DELETE /api/stages/6/ HTTP/1.1" 204 0
+INFO 2026-01-25 02:15:09,893 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1627
+INFO 2026-01-25 02:15:15,453 basehttp "OPTIONS /api/entreprises/?page=1 HTTP/1.1" 200 0
+INFO 2026-01-25 02:15:15,453 basehttp "OPTIONS /api/entreprises/?page=1 HTTP/1.1" 200 0
+INFO 2026-01-25 02:15:15,472 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 02:15:15,485 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 02:15:18,155 basehttp "GET /api/entreprises/2/ HTTP/1.1" 200 255
+INFO 2026-01-25 02:15:18,174 basehttp "GET /api/entreprises/2/ HTTP/1.1" 200 255
+INFO 2026-01-25 02:15:22,233 basehttp "OPTIONS /api/offres/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 02:15:22,234 basehttp "OPTIONS /api/offres/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 02:15:22,249 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 02:15:22,264 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 02:15:24,384 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 02:15:24,396 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 02:15:24,419 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1489
+INFO 2026-01-25 02:15:24,466 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1489
+INFO 2026-01-25 02:15:26,859 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 02:15:26,867 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 02:15:27,840 basehttp "OPTIONS /api/statistique_par_specialite/ HTTP/1.1" 200 0
+INFO 2026-01-25 02:15:27,840 basehttp "OPTIONS /api/statistique_par_specialite/ HTTP/1.1" 200 0
+INFO 2026-01-25 02:15:27,869 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 264
+INFO 2026-01-25 02:15:27,888 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 264
+INFO 2026-01-25 13:22:05,803 autoreload Watching for file changes with StatReloader
+INFO 2026-01-25 13:22:48,804 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-25 13:22:48,804 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-25 13:22:49,016 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 13:22:49,034 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 13:22:51,727 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 13:22:51,733 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 13:22:51,733 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 13:22:51,806 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1627
+INFO 2026-01-25 13:22:51,855 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1627
+INFO 2026-01-25 13:22:51,893 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1627
+INFO 2026-01-25 13:22:51,928 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1627
+INFO 2026-01-25 13:23:22,671 basehttp "OPTIONS /api/etudiants/?page=1&semester=S4&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 13:23:22,676 basehttp "OPTIONS /api/etudiants/?page=1&semester=S4&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 13:23:22,715 basehttp "GET /api/etudiants/?page=1&semester=S4&page_size=10 HTTP/1.1" 200 1639
+INFO 2026-01-25 13:23:22,747 basehttp "GET /api/etudiants/?page=1&semester=S4&page_size=10 HTTP/1.1" 200 1639
+INFO 2026-01-25 13:23:25,468 basehttp "OPTIONS /api/etudiants/?page=1&speciality=RSS&semester=S4&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 13:23:25,468 basehttp "OPTIONS /api/etudiants/?page=1&speciality=RSS&semester=S4&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 13:23:25,511 basehttp "GET /api/etudiants/?page=1&speciality=RSS&semester=S4&page_size=10 HTTP/1.1" 200 1659
+INFO 2026-01-25 13:23:25,546 basehttp "GET /api/etudiants/?page=1&speciality=RSS&semester=S4&page_size=10 HTTP/1.1" 200 1659
+INFO 2026-01-25 13:23:30,177 basehttp "OPTIONS /api/etudiants/?page=1&speciality=RSS&semester=S4&page_size=25 HTTP/1.1" 200 0
+INFO 2026-01-25 13:23:30,180 basehttp "OPTIONS /api/etudiants/?page=1&speciality=RSS&semester=S4&page_size=25 HTTP/1.1" 200 0
+INFO 2026-01-25 13:23:30,221 basehttp "GET /api/etudiants/?page=1&speciality=RSS&semester=S4&page_size=25 HTTP/1.1" 200 1726
+INFO 2026-01-25 13:23:30,254 basehttp "GET /api/etudiants/?page=1&speciality=RSS&semester=S4&page_size=25 HTTP/1.1" 200 1726
+INFO 2026-01-25 13:23:40,987 basehttp "OPTIONS /api/entreprises/?page=1 HTTP/1.1" 200 0
+INFO 2026-01-25 13:23:40,989 basehttp "OPTIONS /api/entreprises/?page=1 HTTP/1.1" 200 0
+INFO 2026-01-25 13:23:41,022 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 13:23:41,036 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 13:23:45,829 basehttp "OPTIONS /api/entreprises/1/ HTTP/1.1" 200 0
+INFO 2026-01-25 13:23:45,829 basehttp "OPTIONS /api/entreprises/1/ HTTP/1.1" 200 0
+INFO 2026-01-25 13:23:45,877 basehttp "GET /api/entreprises/1/ HTTP/1.1" 200 302
+INFO 2026-01-25 13:23:45,894 basehttp "GET /api/entreprises/1/ HTTP/1.1" 200 302
+INFO 2026-01-25 13:24:04,077 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 13:24:04,088 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 13:24:10,212 basehttp "GET /api/entreprises/1/ HTTP/1.1" 200 302
+INFO 2026-01-25 13:24:10,222 basehttp "GET /api/entreprises/1/ HTTP/1.1" 200 302
+INFO 2026-01-25 13:24:13,664 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 13:24:13,677 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 13:24:16,538 basehttp "OPTIONS /api/offres/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 13:24:16,538 basehttp "OPTIONS /api/offres/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 13:24:16,553 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 13:24:16,566 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 13:24:22,948 basehttp "OPTIONS /api/offres/3/ HTTP/1.1" 200 0
+INFO 2026-01-25 13:24:22,955 basehttp "OPTIONS /api/getStudentsSpecialiteNiveau/2/ HTTP/1.1" 200 0
+INFO 2026-01-25 13:24:22,955 basehttp "OPTIONS /api/offres/3/ HTTP/1.1" 200 0
+INFO 2026-01-25 13:24:22,956 basehttp "OPTIONS /api/getStudentsSpecialiteNiveau/2/ HTTP/1.1" 200 0
+INFO 2026-01-25 13:24:22,971 basehttp "GET /api/offres/3/ HTTP/1.1" 200 380
+INFO 2026-01-25 13:24:23,015 basehttp "GET /api/offres/3/ HTTP/1.1" 200 380
+INFO 2026-01-25 13:24:23,035 basehttp "POST /api/getStudentsSpecialiteNiveau/2/ HTTP/1.1" 200 1755
+INFO 2026-01-25 13:24:23,039 basehttp "POST /api/getStudentsSpecialiteNiveau/2/ HTTP/1.1" 200 1755
+INFO 2026-01-25 13:25:59,011 basehttp "GET /api/offres/3/ HTTP/1.1" 200 380
+INFO 2026-01-25 13:25:59,019 basehttp "GET /api/offres/3/ HTTP/1.1" 200 380
+INFO 2026-01-25 13:26:06,724 basehttp "GET /api/offres/3/ HTTP/1.1" 200 380
+INFO 2026-01-25 13:26:06,781 basehttp "GET /api/offres/3/ HTTP/1.1" 200 380
+INFO 2026-01-25 13:26:06,781 basehttp "POST /api/getStudentsSpecialiteNiveau/2/ HTTP/1.1" 200 1755
+INFO 2026-01-25 13:26:06,782 basehttp "POST /api/getStudentsSpecialiteNiveau/2/ HTTP/1.1" 200 1755
+INFO 2026-01-25 13:26:15,524 basehttp "OPTIONS /api/stages/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 13:26:15,525 basehttp "OPTIONS /api/stages/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 13:26:15,525 basehttp "OPTIONS /api/teachers/ HTTP/1.1" 200 0
+INFO 2026-01-25 13:26:15,525 basehttp "OPTIONS /api/teachers/ HTTP/1.1" 200 0
+INFO 2026-01-25 13:26:15,538 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 13:26:15,550 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 13:26:15,561 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1489
+INFO 2026-01-25 13:26:15,592 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1489
+INFO 2026-01-25 13:27:07,721 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 13:27:07,741 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1489
+INFO 2026-01-25 13:27:08,731 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 13:27:08,743 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1489
+INFO 2026-01-25 13:47:34,892 basehttp - Broken pipe from ('127.0.0.1', 55588)
+INFO 2026-01-25 13:47:34,940 basehttp - Broken pipe from ('127.0.0.1', 60763)
+INFO 2026-01-25 13:47:35,248 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 13:47:35,267 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 13:47:35,771 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 13:47:35,795 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 13:47:35,823 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1489
+INFO 2026-01-25 13:47:35,881 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1489
+INFO 2026-01-25 13:48:01,138 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-25 13:48:01,139 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-25 13:48:01,156 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-25 13:48:01,169 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-25 13:48:02,700 basehttp "OPTIONS /api/etudiant/profil/ HTTP/1.1" 200 0
+INFO 2026-01-25 13:48:02,700 basehttp "OPTIONS /api/etudiant/profil/ HTTP/1.1" 200 0
+INFO 2026-01-25 13:48:02,775 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 279
+INFO 2026-01-25 13:48:02,799 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 279
+INFO 2026-01-25 13:48:09,358 basehttp "OPTIONS /api/api/token/ HTTP/1.1" 200 0
+INFO 2026-01-25 13:48:10,195 basehttp "POST /api/api/token/ HTTP/1.1" 200 570
+INFO 2026-01-25 13:48:10,209 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-25 13:48:10,247 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 334
+INFO 2026-01-25 13:48:10,272 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 334
+INFO 2026-01-25 13:48:10,757 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 334
+INFO 2026-01-25 13:48:10,778 basehttp "GET /api/etudiant/profil/ HTTP/1.1" 200 334
+INFO 2026-01-25 13:48:15,621 basehttp "OPTIONS /api/etudiant/stages/ HTTP/1.1" 200 0
+INFO 2026-01-25 13:48:15,625 basehttp "OPTIONS /api/etudiant/stages/ HTTP/1.1" 200 0
+INFO 2026-01-25 13:48:15,652 basehttp "GET /api/etudiant/stages/ HTTP/1.1" 200 500
+INFO 2026-01-25 13:48:15,674 basehttp "GET /api/etudiant/stages/ HTTP/1.1" 200 500
+INFO 2026-01-25 13:48:28,613 basehttp "OPTIONS /api/etudiant/uploadFileAttestationConvention/ HTTP/1.1" 200 0
+INFO 2026-01-25 13:48:28,743 basehttp "POST /api/etudiant/uploadFileAttestationConvention/ HTTP/1.1" 200 63
+INFO 2026-01-25 13:48:28,763 basehttp "GET /api/etudiant/stages/ HTTP/1.1" 200 555
+INFO 2026-01-25 13:48:32,461 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 13:48:32,470 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 13:48:32,616 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 13:48:32,633 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 13:48:32,673 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1541
+INFO 2026-01-25 13:48:32,712 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1541
+INFO 2026-01-25 13:48:34,807 basehttp "GET /media/attestations/TD04_bigdata.docx HTTP/1.1" 200 1530457
+INFO 2026-01-25 13:48:47,940 basehttp "GET /media/attestations/TD04_bigdata.docx HTTP/1.1" 200 1530457
+INFO 2026-01-25 13:48:49,130 basehttp "GET /media/attestations/TD04_bigdata.docx HTTP/1.1" 304 0
+INFO 2026-01-25 13:50:25,944 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 13:50:25,955 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 13:50:26,444 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 13:50:26,458 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 13:50:26,472 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1541
+INFO 2026-01-25 13:50:26,516 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1541
+INFO 2026-01-25 13:50:29,526 basehttp "GET /media/attestations/TD04_bigdata.docx HTTP/1.1" 304 0
+INFO 2026-01-25 13:51:01,629 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 13:51:01,638 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 13:51:02,102 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 13:51:02,117 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 13:51:02,126 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1541
+INFO 2026-01-25 13:51:02,167 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1541
+INFO 2026-01-25 13:51:20,073 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 13:51:20,082 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 13:51:20,274 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 13:51:20,308 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 13:51:20,319 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1541
+INFO 2026-01-25 13:51:20,381 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1541
+INFO 2026-01-25 13:52:14,983 basehttp "GET /media/attestations/TD04_bigdata.docx HTTP/1.1" 304 0
+INFO 2026-01-25 13:53:52,374 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 13:53:52,403 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1541
+INFO 2026-01-25 13:54:06,096 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 13:54:06,122 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1541
+INFO 2026-01-25 13:54:19,755 basehttp "GET /media/attestations/TD04_bigdata.docx HTTP/1.1" 304 0
+INFO 2026-01-25 13:54:31,566 basehttp "GET /media/attestations/TD04_bigdata.docx HTTP/1.1" 200 1530457
+INFO 2026-01-25 13:55:22,923 basehttp "GET /media/attestations/TD04_bigdata.docx HTTP/1.1" 304 0
+INFO 2026-01-25 13:56:25,551 basehttp "GET /media/attestations/TD04_bigdata.docx HTTP/1.1" 304 0
+WARNING 2026-01-25 13:56:49,031 log Not Found: /
+WARNING 2026-01-25 13:56:49,032 basehttp "GET / HTTP/1.1" 404 2788
+WARNING 2026-01-25 13:56:49,111 log Not Found: /favicon.ico
+WARNING 2026-01-25 13:56:49,112 basehttp "GET /favicon.ico HTTP/1.1" 404 2839
+INFO 2026-01-25 13:56:59,139 basehttp "GET /media/cvs/pi_s5.pdf HTTP/1.1" 200 3928361
+INFO 2026-01-25 13:57:07,787 basehttp "GET /media/attestations/BNVKH.pdf HTTP/1.1" 200 1022
+WARNING 2026-01-25 13:57:13,320 log Not Found: /media/attestations/
+WARNING 2026-01-25 13:57:13,321 basehttp "GET /media/attestations/ HTTP/1.1" 404 3043
+INFO 2026-01-25 13:57:25,089 basehttp "GET /media/attestations/TD04_bigdata.docx HTTP/1.1" 304 0
+INFO 2026-01-25 13:59:26,523 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 13:59:26,573 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1541
+INFO 2026-01-25 13:59:43,279 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 13:59:43,308 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1541
+INFO 2026-01-25 13:59:45,217 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 13:59:45,255 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1541
+INFO 2026-01-25 13:59:53,550 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 13:59:53,563 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 13:59:54,112 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 13:59:54,128 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 13:59:54,140 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1541
+INFO 2026-01-25 13:59:54,189 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1541
+INFO 2026-01-25 14:00:04,377 basehttp "GET /media/attestations/TD04_bigdata.docx HTTP/1.1" 304 0
+INFO 2026-01-25 14:12:58,610 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-25 14:12:58,631 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-25 14:12:58,802 basehttp "GET /api/etudiant/stages/ HTTP/1.1" 200 555
+INFO 2026-01-25 14:12:58,829 basehttp "GET /api/etudiant/stages/ HTTP/1.1" 200 555
+INFO 2026-01-25 14:13:24,679 basehttp "OPTIONS /api/etudiant/stages/9/update-document/ HTTP/1.1" 200 0
+INFO 2026-01-25 14:13:24,829 basehttp "PUT /api/etudiant/stages/9/update-document/ HTTP/1.1" 200 62
+INFO 2026-01-25 14:13:24,856 basehttp "GET /api/etudiant/stages/ HTTP/1.1" 200 633
+INFO 2026-01-25 14:13:32,682 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 14:13:32,689 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 14:13:32,953 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 14:13:32,969 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 14:13:32,995 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1619
+INFO 2026-01-25 14:13:33,086 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1619
+INFO 2026-01-25 14:13:36,498 basehttp "GET /media/attestations/%D8%AA%D9%82%D8%B1%D9%8A%D8%B1_%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%83%D8%A8%D8%A92025%D9%85_3.pdf HTTP/1.1" 200 185874
+INFO 2026-01-25 14:13:55,611 basehttp "GET /media/attestations/%D8%AA%D9%82%D8%B1%D9%8A%D8%B1_%D8%A7%D9%84%D9%85%D9%88%D8%A7%D9%83%D8%A8%D8%A92025%D9%85_3.pdf HTTP/1.1" 200 185874
+INFO 2026-01-25 14:14:15,217 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-25 14:14:15,227 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-25 14:14:15,289 basehttp "GET /api/etudiant/stages/ HTTP/1.1" 200 633
+INFO 2026-01-25 14:14:15,308 basehttp "GET /api/etudiant/stages/ HTTP/1.1" 200 633
+INFO 2026-01-25 14:14:26,121 basehttp "PUT /api/etudiant/stages/9/update-document/ HTTP/1.1" 200 62
+INFO 2026-01-25 14:14:26,142 basehttp "GET /api/etudiant/stages/ HTTP/1.1" 200 558
+INFO 2026-01-25 14:18:28,517 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 14:18:28,526 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 14:18:30,823 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 14:18:30,832 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 14:18:32,199 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 14:18:32,209 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 14:18:32,219 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 14:18:32,261 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 14:18:44,310 basehttp - Broken pipe from ('127.0.0.1', 62205)
+INFO 2026-01-25 14:19:09,301 basehttp "GET /media/attestations/23048_tp03_spark.pdf HTTP/1.1" 200 3910920
+INFO 2026-01-25 14:22:06,961 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 14:22:07,009 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 14:23:45,951 basehttp - Broken pipe from ('127.0.0.1', 56723)
+INFO 2026-01-25 14:23:48,138 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 14:23:48,151 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 14:23:48,474 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 14:23:48,506 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 14:23:48,513 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 14:23:48,597 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 14:25:02,736 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 14:25:02,769 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 14:26:26,721 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 14:26:26,742 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 14:26:29,799 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 14:26:29,813 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 14:26:56,022 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 14:26:56,050 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 14:26:58,457 basehttp - Broken pipe from ('127.0.0.1', 55018)
+INFO 2026-01-25 14:26:59,220 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 14:26:59,228 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 14:26:59,435 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 14:26:59,454 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 14:26:59,460 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 14:26:59,501 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 14:29:27,315 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 14:29:27,350 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 14:29:55,046 basehttp - Broken pipe from ('127.0.0.1', 55608)
+INFO 2026-01-25 14:34:38,308 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 14:34:51,839 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 14:34:54,834 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 14:35:07,540 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 14:35:07,555 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 14:35:07,829 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 14:35:07,878 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 14:35:15,627 basehttp "GET /media/attestations/23048_tp03_spark.pdf HTTP/1.1" 200 3910920
+INFO 2026-01-25 14:35:37,137 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 14:35:37,166 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 14:51:00,092 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-25 14:51:00,105 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-25 14:51:00,308 basehttp "GET /api/etudiant/stages/ HTTP/1.1" 200 558
+INFO 2026-01-25 14:51:00,338 basehttp "GET /api/etudiant/stages/ HTTP/1.1" 200 558
+INFO 2026-01-25 15:38:15,569 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-25 15:38:15,635 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-25 15:38:16,228 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 15:38:16,258 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 15:38:16,661 basehttp "OPTIONS /api/stages/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 15:38:16,671 basehttp "OPTIONS /api/stages/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 15:38:16,671 basehttp "OPTIONS /api/teachers/ HTTP/1.1" 200 0
+INFO 2026-01-25 15:38:16,671 basehttp "OPTIONS /api/teachers/ HTTP/1.1" 200 0
+INFO 2026-01-25 15:38:16,759 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 15:38:16,828 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 15:38:16,887 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 15:38:16,970 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 15:46:37,518 basehttp - Broken pipe from ('127.0.0.1', 57343)
+INFO 2026-01-25 15:49:29,958 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 15:49:29,984 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 15:49:30,430 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 15:49:30,476 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 15:49:30,505 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 15:49:30,577 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 15:49:32,732 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 15:49:32,747 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 15:49:32,924 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 15:49:32,950 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 15:49:32,976 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 15:49:33,037 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 15:49:39,506 basehttp "HEAD /media/attestations/23048_tp03_spark.pdf HTTP/1.1" 304 0
+INFO 2026-01-25 15:49:43,430 basehttp - Broken pipe from ('127.0.0.1', 54043)
+INFO 2026-01-25 16:00:18,595 basehttp - Broken pipe from ('127.0.0.1', 54594)
+INFO 2026-01-25 16:00:19,296 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 16:00:19,375 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 16:00:20,599 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 16:00:20,614 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 16:00:21,004 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 16:00:21,032 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 16:00:21,060 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 16:00:21,128 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 16:00:27,607 basehttp "GET /media/attestations/23048_tp03_spark.pdf HTTP/1.1" 200 3910920
+INFO 2026-01-25 16:17:02,890 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 16:17:02,921 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 16:17:03,352 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 16:17:03,382 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 16:17:03,424 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 16:17:03,514 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 16:18:31,869 basehttp - Broken pipe from ('127.0.0.1', 63753)
+INFO 2026-01-25 16:32:15,692 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 16:32:15,724 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 16:32:16,205 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 16:32:16,252 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 16:32:16,292 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 16:32:16,350 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 16:33:09,134 basehttp "GET /media/attestations/23048_tp03_spark.pdf HTTP/1.1" 304 0
+INFO 2026-01-25 16:43:33,031 basehttp - Broken pipe from ('127.0.0.1', 62722)
+INFO 2026-01-25 17:35:30,744 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 17:35:30,784 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 17:35:31,232 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 17:35:31,261 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 17:35:31,290 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 17:35:31,371 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 17:35:33,989 basehttp "GET /media/attestations/23048_tp03_spark.pdf HTTP/1.1" 304 0
+INFO 2026-01-25 17:35:41,540 basehttp "GET /media/attestations/23048_tp03_spark.pdf HTTP/1.1" 304 0
+INFO 2026-01-25 17:35:53,110 basehttp - Broken pipe from ('127.0.0.1', 60724)
+INFO 2026-01-25 17:35:56,234 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 17:35:56,266 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 17:35:56,627 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 17:35:56,659 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 17:35:56,679 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 17:35:56,757 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 17:36:36,564 basehttp - Broken pipe from ('127.0.0.1', 54772)
+INFO 2026-01-25 17:49:25,079 basehttp - Broken pipe from ('127.0.0.1', 61368)
+INFO 2026-01-25 17:51:00,863 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-25 17:51:00,868 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-25 17:51:01,264 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 17:51:01,296 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 17:51:01,731 basehttp "OPTIONS /api/stages/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 17:51:01,743 basehttp "OPTIONS /api/stages/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 17:51:01,758 basehttp "OPTIONS /api/teachers/ HTTP/1.1" 200 0
+INFO 2026-01-25 17:51:01,758 basehttp "OPTIONS /api/teachers/ HTTP/1.1" 200 0
+INFO 2026-01-25 17:51:01,942 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 17:51:01,990 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 17:51:02,040 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 17:51:02,104 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 17:53:57,732 basehttp - Broken pipe from ('127.0.0.1', 65418)
+INFO 2026-01-25 17:53:59,832 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 17:53:59,884 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 17:54:20,286 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 17:54:20,304 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 17:54:20,788 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 17:54:20,822 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 17:54:20,865 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 17:54:20,965 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 17:54:28,824 basehttp - Broken pipe from ('127.0.0.1', 49677)
+INFO 2026-01-25 21:46:13,156 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-25 21:46:13,162 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-25 21:46:13,522 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 21:46:13,555 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 21:46:13,980 basehttp "OPTIONS /api/stages/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 21:46:13,984 basehttp "OPTIONS /api/teachers/ HTTP/1.1" 200 0
+INFO 2026-01-25 21:46:13,984 basehttp "OPTIONS /api/stages/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 21:46:13,985 basehttp "OPTIONS /api/teachers/ HTTP/1.1" 200 0
+INFO 2026-01-25 21:46:14,067 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 21:46:14,098 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 21:46:14,180 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 21:46:14,284 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 21:47:50,243 basehttp - Broken pipe from ('127.0.0.1', 51364)
+INFO 2026-01-25 21:47:55,249 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 21:47:55,319 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 21:47:55,742 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 21:47:55,796 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 21:47:55,829 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 21:47:55,926 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 21:48:35,080 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 21:48:35,098 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 21:48:41,137 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 21:48:41,162 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 21:48:41,201 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 21:48:41,267 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 21:48:46,705 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 21:48:46,742 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 21:49:19,363 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 21:49:19,407 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 21:49:52,503 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 21:49:52,650 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 21:50:05,948 basehttp "GET /media/attestations/23048_tp03_spark.pdf HTTP/1.1" 304 0
+INFO 2026-01-25 21:54:40,010 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\backend\settings.py changed, reloading.
+INFO 2026-01-25 21:54:44,572 autoreload Watching for file changes with StatReloader
+INFO 2026-01-25 21:54:58,602 autoreload Watching for file changes with StatReloader
+INFO 2026-01-25 21:55:21,597 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 21:55:21,620 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 21:55:21,991 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 21:55:22,013 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 21:55:22,132 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 21:55:22,204 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 21:58:01,880 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\backend\settings.py changed, reloading.
+INFO 2026-01-25 21:58:59,104 autoreload Watching for file changes with StatReloader
+INFO 2026-01-25 21:59:27,872 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 21:59:27,894 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 21:59:28,309 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 21:59:28,341 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 21:59:28,394 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 21:59:28,459 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 21:59:58,855 basehttp - Broken pipe from ('127.0.0.1', 60277)
+INFO 2026-01-25 22:00:57,567 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\backend\middleware.py changed, reloading.
+INFO 2026-01-25 22:00:59,175 autoreload Watching for file changes with StatReloader
+INFO 2026-01-25 22:01:33,591 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\backend\middleware.py changed, reloading.
+INFO 2026-01-25 22:01:34,631 autoreload Watching for file changes with StatReloader
+INFO 2026-01-25 22:01:57,046 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\backend\settings.py changed, reloading.
+INFO 2026-01-25 22:01:58,094 autoreload Watching for file changes with StatReloader
+INFO 2026-01-25 22:02:18,246 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\backend\settings.py changed, reloading.
+INFO 2026-01-25 22:02:19,808 autoreload Watching for file changes with StatReloader
+INFO 2026-01-25 22:02:48,013 autoreload Watching for file changes with StatReloader
+INFO 2026-01-25 22:03:28,833 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:03:28,864 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:03:29,202 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:03:29,227 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:03:29,309 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 22:03:29,389 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1544
+INFO 2026-01-25 22:03:31,620 basehttp "GET /media/attestations/23048_tp03_spark.pdf HTTP/1.1" 200 3910920
+INFO 2026-01-25 22:03:50,869 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-25 22:03:50,879 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-25 22:03:50,907 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-25 22:03:50,944 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-25 22:03:51,011 basehttp "OPTIONS /api/etudiant/stages/ HTTP/1.1" 200 0
+INFO 2026-01-25 22:03:51,011 basehttp "OPTIONS /api/etudiant/stages/ HTTP/1.1" 200 0
+INFO 2026-01-25 22:03:51,066 basehttp "GET /api/etudiant/stages/ HTTP/1.1" 200 558
+INFO 2026-01-25 22:03:51,112 basehttp "GET /api/etudiant/stages/ HTTP/1.1" 200 558
+INFO 2026-01-25 22:04:06,844 basehttp "OPTIONS /api/etudiant/uploadFileAttestationConvention/ HTTP/1.1" 200 0
+INFO 2026-01-25 22:04:07,212 basehttp "POST /api/etudiant/uploadFileAttestationConvention/ HTTP/1.1" 200 62
+INFO 2026-01-25 22:04:07,277 basehttp "GET /api/etudiant/stages/ HTTP/1.1" 200 613
+INFO 2026-01-25 22:04:13,410 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:04:13,428 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:04:13,618 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:04:13,642 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:04:13,674 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1596
+INFO 2026-01-25 22:04:13,740 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1596
+INFO 2026-01-25 22:04:35,500 basehttp "GET /media/conventions/TD04_bigdata_20.docx HTTP/1.1" 200 1530457
+INFO 2026-01-25 22:12:28,976 basehttp "OPTIONS /api/assignerTeacherToStudents/ HTTP/1.1" 200 0
+INFO 2026-01-25 22:12:29,400 basehttp "POST /api/assignerTeacherToStudents/ HTTP/1.1" 200 94
+INFO 2026-01-25 22:12:29,680 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1618
+INFO 2026-01-25 22:12:54,958 basehttp "OPTIONS /api/stages/9/ HTTP/1.1" 200 0
+INFO 2026-01-25 22:12:55,073 basehttp "DELETE /api/stages/9/ HTTP/1.1" 204 0
+INFO 2026-01-25 22:12:55,144 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1090
+INFO 2026-01-25 22:13:07,987 basehttp "OPTIONS /api/stages/?page=1&page_size=10&speciality=RSS HTTP/1.1" 200 0
+INFO 2026-01-25 22:13:08,015 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:13:08,064 basehttp "GET /api/stages/?page=1&page_size=10&speciality=RSS HTTP/1.1" 200 1090
+INFO 2026-01-25 22:13:12,238 basehttp "OPTIONS /api/stages/?page=1&page_size=10&speciality=DSI HTTP/1.1" 200 0
+INFO 2026-01-25 22:13:12,259 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:13:12,270 basehttp "GET /api/stages/?page=1&page_size=10&speciality=DSI HTTP/1.1" 200 115
+INFO 2026-01-25 22:13:17,320 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:13:17,350 basehttp "GET /api/stages/?page=1&page_size=10&speciality=RSS HTTP/1.1" 200 1090
+INFO 2026-01-25 22:13:22,960 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 22:13:22,963 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 22:13:22,966 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 22:13:22,972 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 22:13:23,104 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1631
+INFO 2026-01-25 22:13:23,189 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1631
+INFO 2026-01-25 22:13:23,259 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1631
+INFO 2026-01-25 22:13:23,329 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1631
+INFO 2026-01-25 22:13:26,951 basehttp "OPTIONS /api/entreprises/?page=1 HTTP/1.1" 200 0
+INFO 2026-01-25 22:13:26,952 basehttp "OPTIONS /api/entreprises/?page=1 HTTP/1.1" 200 0
+INFO 2026-01-25 22:13:27,022 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 22:13:27,051 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 22:13:29,643 basehttp "OPTIONS /api/entreprises/1/ HTTP/1.1" 200 0
+INFO 2026-01-25 22:13:29,643 basehttp "OPTIONS /api/entreprises/1/ HTTP/1.1" 200 0
+INFO 2026-01-25 22:13:29,697 basehttp "GET /api/entreprises/1/ HTTP/1.1" 200 302
+INFO 2026-01-25 22:13:29,725 basehttp "GET /api/entreprises/1/ HTTP/1.1" 200 302
+INFO 2026-01-25 22:13:34,756 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 22:13:34,782 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 22:13:40,699 basehttp "OPTIONS /api/offres/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 22:13:40,701 basehttp "OPTIONS /api/offres/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-25 22:13:40,730 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 22:13:40,763 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 22:14:38,790 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:14:38,804 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:14:39,098 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 22:14:39,126 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 22:15:08,778 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:15:08,793 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:15:08,935 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 22:15:08,988 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 22:15:43,239 basehttp "OPTIONS /api/offres/3/ HTTP/1.1" 200 0
+INFO 2026-01-25 22:15:43,255 basehttp "OPTIONS /api/getStudentsSpecialiteNiveau/2/ HTTP/1.1" 200 0
+INFO 2026-01-25 22:15:43,257 basehttp "OPTIONS /api/getStudentsSpecialiteNiveau/2/ HTTP/1.1" 200 0
+INFO 2026-01-25 22:15:43,306 basehttp "OPTIONS /api/offres/3/ HTTP/1.1" 200 0
+INFO 2026-01-25 22:15:43,307 basehttp "GET /api/offres/3/ HTTP/1.1" 200 380
+INFO 2026-01-25 22:15:43,401 basehttp "GET /api/offres/3/ HTTP/1.1" 200 380
+INFO 2026-01-25 22:15:43,504 basehttp "POST /api/getStudentsSpecialiteNiveau/2/ HTTP/1.1" 200 1759
+INFO 2026-01-25 22:15:43,506 basehttp "POST /api/getStudentsSpecialiteNiveau/2/ HTTP/1.1" 200 1759
+INFO 2026-01-25 22:16:04,053 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 22:16:04,070 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 22:16:06,823 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 22:16:06,848 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 22:16:08,013 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:16:08,038 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:16:08,041 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1090
+INFO 2026-01-25 22:16:08,099 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1090
+INFO 2026-01-25 22:16:21,431 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:16:21,449 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:16:25,716 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:16:25,750 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:16:25,756 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1090
+INFO 2026-01-25 22:16:25,810 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1090
+INFO 2026-01-25 22:16:28,190 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 22:16:28,211 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 22:16:29,985 basehttp "GET /api/offres/3/ HTTP/1.1" 200 380
+INFO 2026-01-25 22:16:30,043 basehttp "GET /api/offres/3/ HTTP/1.1" 200 380
+INFO 2026-01-25 22:16:30,110 basehttp "POST /api/getStudentsSpecialiteNiveau/2/ HTTP/1.1" 200 1759
+INFO 2026-01-25 22:16:30,113 basehttp "POST /api/getStudentsSpecialiteNiveau/2/ HTTP/1.1" 200 1759
+INFO 2026-01-25 22:16:35,317 basehttp "OPTIONS /api/stage/3/assign_students/ HTTP/1.1" 200 0
+INFO 2026-01-25 22:16:35,383 basehttp "POST /api/stage/3/assign_students/ HTTP/1.1" 201 71
+INFO 2026-01-25 22:16:35,490 basehttp "POST /api/getStudentsSpecialiteNiveau/2/ HTTP/1.1" 200 1756
+INFO 2026-01-25 22:16:47,791 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 22:16:47,813 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 22:16:52,415 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1628
+INFO 2026-01-25 22:16:52,491 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1628
+INFO 2026-01-25 22:16:52,564 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1628
+INFO 2026-01-25 22:16:52,638 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1628
+INFO 2026-01-25 22:16:56,488 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:16:56,522 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:16:56,533 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1561
+INFO 2026-01-25 22:16:56,604 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1561
+INFO 2026-01-25 22:17:00,526 basehttp "OPTIONS /api/stages/4/ HTTP/1.1" 200 0
+INFO 2026-01-25 22:17:00,564 basehttp "DELETE /api/stages/4/ HTTP/1.1" 204 0
+INFO 2026-01-25 22:17:00,724 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 1072
+INFO 2026-01-25 22:18:18,348 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 22:18:18,368 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 22:18:19,807 basehttp "GET /api/offres/3/ HTTP/1.1" 200 380
+INFO 2026-01-25 22:18:19,861 basehttp "POST /api/getStudentsSpecialiteNiveau/2/ HTTP/1.1" 200 1760
+INFO 2026-01-25 22:18:19,865 basehttp "POST /api/getStudentsSpecialiteNiveau/2/ HTTP/1.1" 200 1760
+INFO 2026-01-25 22:18:19,872 basehttp "GET /api/offres/3/ HTTP/1.1" 200 380
+INFO 2026-01-25 22:18:25,520 basehttp "POST /api/stage/3/assign_students/ HTTP/1.1" 201 71
+INFO 2026-01-25 22:18:25,653 basehttp "POST /api/getStudentsSpecialiteNiveau/2/ HTTP/1.1" 200 1757
+INFO 2026-01-25 22:18:29,821 basehttp "POST /api/stage/3/assign_students/ HTTP/1.1" 201 71
+INFO 2026-01-25 22:18:29,959 basehttp "POST /api/getStudentsSpecialiteNiveau/2/ HTTP/1.1" 200 1754
+INFO 2026-01-25 22:22:32,028 basehttp "POST /api/getStudentsSpecialiteNiveau/2/ HTTP/1.1" 200 1754
+INFO 2026-01-25 22:22:45,114 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:22:45,133 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:22:45,415 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 22:22:45,441 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 22:22:47,769 basehttp "GET /api/offres/3/ HTTP/1.1" 200 380
+INFO 2026-01-25 22:22:47,824 basehttp "GET /api/offres/3/ HTTP/1.1" 200 380
+INFO 2026-01-25 22:22:47,903 basehttp "POST /api/getStudentsSpecialiteNiveau/2/ HTTP/1.1" 200 1754
+INFO 2026-01-25 22:22:47,923 basehttp "POST /api/getStudentsSpecialiteNiveau/2/ HTTP/1.1" 200 1754
+INFO 2026-01-25 22:22:53,031 basehttp "POST /api/stage/3/assign_students/ HTTP/1.1" 201 71
+INFO 2026-01-25 22:22:53,231 basehttp "POST /api/getStudentsSpecialiteNiveau/2/ HTTP/1.1" 200 1751
+INFO 2026-01-25 22:23:35,365 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:23:35,390 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:23:35,437 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:23:35,515 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:25:43,196 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:25:43,243 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:26:23,931 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:26:23,942 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:26:24,700 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:26:24,722 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:26:24,747 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:26:24,808 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:26:30,159 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:26:30,223 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:27:06,188 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:27:06,246 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:27:53,158 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:27:53,205 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:27:55,158 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:27:55,208 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:27:59,186 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:27:59,240 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:28:06,173 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:28:06,223 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:28:13,167 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:28:13,215 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:28:14,817 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:28:14,886 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:28:17,026 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:28:17,039 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:28:17,356 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:28:17,382 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:28:17,479 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:28:17,564 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:29:29,137 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:29:29,182 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:29:30,446 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:29:30,519 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:29:58,396 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:29:58,479 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:29:58,554 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:29:58,639 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:30:03,974 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 22:30:03,995 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 22:30:07,398 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 22:30:07,422 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 22:30:09,438 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:30:09,468 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:30:09,508 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:30:09,584 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:30:12,553 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:30:12,566 basehttp "GET /api/teachers/ HTTP/1.1" 200 533
+INFO 2026-01-25 22:31:15,969 basehttp "POST /api/teachers/ HTTP/1.1" 200 42
+INFO 2026-01-25 22:31:16,063 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:31:26,495 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:31:26,511 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:31:26,664 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:31:26,680 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:31:32,652 basehttp "OPTIONS /api/teachers/1/ HTTP/1.1" 200 0
+INFO 2026-01-25 22:31:32,680 basehttp "GET /api/teachers/1/ HTTP/1.1" 200 72
+INFO 2026-01-25 22:33:20,138 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:33:21,191 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:33:24,049 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:35:11,323 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:35:11,342 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:35:11,671 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:35:11,694 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:35:13,405 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:35:13,478 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:35:13,558 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:35:13,631 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:35:44,162 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:35:47,052 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:35:49,028 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:35:51,044 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:35:54,102 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:36:01,030 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:36:02,946 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:36:15,080 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:36:19,454 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:36:35,023 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:36:39,036 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:36:49,043 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:42:29,192 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:42:29,227 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:42:29,691 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:42:29,718 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:42:30,407 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:42:30,428 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:42:31,785 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:42:31,876 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:42:31,963 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:42:32,048 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:42:33,358 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-25 22:42:33,378 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-25 22:42:33,717 basehttp "GET /api/etudiant/stages/ HTTP/1.1" 200 668
+INFO 2026-01-25 22:42:33,761 basehttp "GET /api/etudiant/stages/ HTTP/1.1" 200 668
+INFO 2026-01-25 22:43:36,328 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:43:39,301 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:43:46,295 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:44:23,688 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:44:32,013 basehttp "GET /api/teachers/ HTTP/1.1" 200 576
+INFO 2026-01-25 22:44:40,497 basehttp "POST /api/teachers/ HTTP/1.1" 200 53
+INFO 2026-01-25 22:44:40,624 basehttp "GET /api/teachers/ HTTP/1.1" 200 630
+INFO 2026-01-25 22:45:35,961 basehttp "GET /api/teachers/ HTTP/1.1" 200 630
+INFO 2026-01-25 22:45:55,360 basehttp "GET /api/teachers/ HTTP/1.1" 200 630
+INFO 2026-01-25 22:46:17,315 basehttp "GET /api/teachers/ HTTP/1.1" 200 630
+INFO 2026-01-25 22:47:26,222 basehttp "GET /api/teachers/ HTTP/1.1" 200 630
+INFO 2026-01-25 22:47:31,281 basehttp "GET /api/teachers/ HTTP/1.1" 200 630
+INFO 2026-01-25 22:47:36,175 basehttp "GET /api/teachers/ HTTP/1.1" 200 630
+INFO 2026-01-25 22:47:44,204 basehttp "GET /api/teachers/ HTTP/1.1" 200 630
+INFO 2026-01-25 22:47:57,308 basehttp "GET /api/teachers/ HTTP/1.1" 200 630
+INFO 2026-01-25 22:47:59,157 basehttp "GET /api/teachers/ HTTP/1.1" 200 630
+INFO 2026-01-25 22:48:02,132 basehttp "GET /api/teachers/ HTTP/1.1" 200 630
+INFO 2026-01-25 22:48:05,153 basehttp "GET /api/teachers/ HTTP/1.1" 200 630
+INFO 2026-01-25 22:48:46,182 basehttp "GET /api/teachers/ HTTP/1.1" 200 630
+INFO 2026-01-25 22:48:52,642 basehttp "GET /api/teachers/ HTTP/1.1" 200 630
+INFO 2026-01-25 22:49:19,359 basehttp "GET /api/teachers/ HTTP/1.1" 200 630
+INFO 2026-01-25 22:49:29,104 basehttp "GET /api/teachers/ HTTP/1.1" 200 630
+INFO 2026-01-25 22:49:29,546 basehttp "GET /api/teachers/ HTTP/1.1" 200 630
+INFO 2026-01-25 22:49:41,383 basehttp "OPTIONS /api/importer_Teacher/ HTTP/1.1" 200 0
+INFO 2026-01-25 22:49:43,537 basehttp "POST /api/importer_Teacher/ HTTP/1.1" 200 457
+INFO 2026-01-25 22:49:43,699 basehttp "GET /api/teachers/ HTTP/1.1" 200 630
+INFO 2026-01-25 22:50:07,828 basehttp "POST /api/teachers/ HTTP/1.1" 200 42
+INFO 2026-01-25 22:50:07,961 basehttp "GET /api/teachers/ HTTP/1.1" 200 673
+INFO 2026-01-25 22:50:36,063 basehttp "GET /api/teachers/ HTTP/1.1" 200 673
+INFO 2026-01-25 22:50:36,479 basehttp "GET /api/teachers/ HTTP/1.1" 200 673
+INFO 2026-01-25 22:50:38,732 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:50:38,747 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:50:39,044 basehttp "GET /api/teachers/ HTTP/1.1" 200 673
+INFO 2026-01-25 22:50:39,063 basehttp "GET /api/teachers/ HTTP/1.1" 200 673
+INFO 2026-01-25 22:50:46,747 basehttp "POST /api/importer_Teacher/ HTTP/1.1" 200 483
+INFO 2026-01-25 22:50:46,868 basehttp "GET /api/teachers/ HTTP/1.1" 200 673
+INFO 2026-01-25 22:50:58,832 basehttp "POST /api/teachers/ HTTP/1.1" 200 51
+INFO 2026-01-25 22:50:58,935 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-25 22:51:22,386 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-25 22:51:51,685 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-25 22:52:10,039 basehttp "GET /api/teachers/1/ HTTP/1.1" 200 72
+INFO 2026-01-25 22:52:30,447 basehttp "OPTIONS /api/teachers/15/ HTTP/1.1" 200 0
+INFO 2026-01-25 22:52:30,485 basehttp "GET /api/teachers/15/ HTTP/1.1" 200 110
+INFO 2026-01-25 22:52:51,077 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 22:52:51,106 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 22:52:51,999 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:52:52,075 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:52:52,156 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:52:52,232 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:52:53,456 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 22:52:53,479 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 22:52:54,232 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 22:52:54,258 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 22:52:55,217 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-25 22:52:55,242 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-25 22:52:55,317 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:52:55,398 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:52:56,311 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-25 22:52:56,331 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-25 22:52:57,782 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:52:57,857 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:52:57,933 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:52:58,003 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:52:58,837 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 22:52:58,860 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 22:52:59,727 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 22:52:59,750 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 318
+INFO 2026-01-25 22:53:00,695 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-25 22:53:00,721 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-25 22:53:00,778 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:53:00,847 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-25 22:53:07,598 basehttp "OPTIONS /api/statistique_par_specialite/ HTTP/1.1" 200 0
+INFO 2026-01-25 22:53:07,607 basehttp "OPTIONS /api/statistique_par_specialite/ HTTP/1.1" 200 0
+INFO 2026-01-25 22:53:07,649 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 264
+INFO 2026-01-25 22:53:07,681 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 264
+INFO 2026-01-25 22:53:08,751 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-25 22:53:08,770 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-25 22:53:30,824 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-25 22:54:24,575 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-25 22:54:50,326 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:54:50,402 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:54:50,467 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:54:50,535 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-25 22:54:55,067 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-25 22:54:55,081 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-25 22:54:56,440 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 22:54:56,464 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 23:06:51,420 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 23:06:51,440 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 23:07:10,175 basehttp "GET /api/entreprises/1/ HTTP/1.1" 200 302
+INFO 2026-01-25 23:07:10,195 basehttp "GET /api/entreprises/1/ HTTP/1.1" 200 302
+INFO 2026-01-25 23:08:39,605 basehttp "OPTIONS /api/offres/ HTTP/1.1" 200 0
+WARNING 2026-01-25 23:08:39,655 log Bad Request: /api/offres/
+WARNING 2026-01-25 23:08:39,657 basehttp "POST /api/offres/ HTTP/1.1" 400 101
+INFO 2026-01-25 23:09:16,244 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 23:09:16,255 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 23:09:16,448 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 23:09:16,460 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 23:38:16,807 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-25 23:38:16,828 basehttp "GET /api/user_profil/ HTTP/1.1" 200 43
+INFO 2026-01-25 23:38:17,033 basehttp "GET /api/etudiant/stages/ HTTP/1.1" 200 668
+INFO 2026-01-25 23:38:17,067 basehttp "GET /api/etudiant/stages/ HTTP/1.1" 200 668
+INFO 2026-01-25 23:53:49,566 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\models.py changed, reloading.
+INFO 2026-01-25 23:53:51,728 autoreload Watching for file changes with StatReloader
+INFO 2026-01-25 23:54:01,461 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\models.py changed, reloading.
+INFO 2026-01-25 23:54:02,303 autoreload Watching for file changes with StatReloader
+INFO 2026-01-25 23:54:17,816 autoreload Watching for file changes with StatReloader
+INFO 2026-01-25 23:57:04,852 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-25 23:57:04,855 basehttp "OPTIONS /api/user_profil/ HTTP/1.1" 200 0
+INFO 2026-01-25 23:57:06,706 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 23:57:06,722 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-25 23:57:07,056 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-25 23:57:07,072 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+WARNING 2026-01-25 23:58:42,121 log Bad Request: /api/offres/
+WARNING 2026-01-25 23:58:42,121 basehttp "POST /api/offres/ HTTP/1.1" 400 41
+WARNING 2026-01-26 00:01:13,731 log Bad Request: /api/offres/
+WARNING 2026-01-26 00:01:13,733 basehttp "POST /api/offres/ HTTP/1.1" 400 49
+INFO 2026-01-26 00:01:52,665 basehttp "POST /api/offres/ HTTP/1.1" 201 392
+INFO 2026-01-26 00:01:54,290 basehttp "OPTIONS /api/entreprises/4/ HTTP/1.1" 200 0
+INFO 2026-01-26 00:01:54,291 basehttp "OPTIONS /api/entreprises/4/ HTTP/1.1" 200 0
+INFO 2026-01-26 00:01:54,337 basehttp "GET /api/entreprises/4/ HTTP/1.1" 200 332
+INFO 2026-01-26 00:01:54,358 basehttp "GET /api/entreprises/4/ HTTP/1.1" 200 332
+INFO 2026-01-26 00:02:17,955 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:02:17,963 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:02:18,153 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-26 00:02:18,166 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-26 00:02:21,737 basehttp "GET /api/entreprises/1/ HTTP/1.1" 200 302
+INFO 2026-01-26 00:02:21,752 basehttp "GET /api/entreprises/1/ HTTP/1.1" 200 302
+INFO 2026-01-26 00:02:42,810 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-26 00:02:42,849 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-26 00:02:42,893 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-26 00:02:42,931 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-26 00:02:45,016 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-26 00:02:45,030 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-26 00:02:47,247 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 537
+INFO 2026-01-26 00:02:47,258 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 537
+INFO 2026-01-26 00:02:50,643 basehttp "OPTIONS /api/getStudentsSpecialiteNiveau/1/ HTTP/1.1" 200 0
+INFO 2026-01-26 00:02:50,649 basehttp "OPTIONS /api/offres/6/ HTTP/1.1" 200 0
+INFO 2026-01-26 00:02:50,655 basehttp "OPTIONS /api/getStudentsSpecialiteNiveau/1/ HTTP/1.1" 200 0
+INFO 2026-01-26 00:02:50,656 basehttp "OPTIONS /api/offres/6/ HTTP/1.1" 200 0
+INFO 2026-01-26 00:02:50,681 basehttp "GET /api/offres/6/ HTTP/1.1" 200 392
+INFO 2026-01-26 00:02:50,682 basehttp "POST /api/getStudentsSpecialiteNiveau/1/ HTTP/1.1" 200 2
+INFO 2026-01-26 00:02:50,683 basehttp "POST /api/getStudentsSpecialiteNiveau/1/ HTTP/1.1" 200 2
+INFO 2026-01-26 00:02:50,693 basehttp "GET /api/offres/6/ HTTP/1.1" 200 392
+INFO 2026-01-26 00:03:10,036 basehttp "OPTIONS /api/stages/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-26 00:03:10,036 basehttp "OPTIONS /api/teachers/ HTTP/1.1" 200 0
+INFO 2026-01-26 00:03:10,037 basehttp "OPTIONS /api/teachers/ HTTP/1.1" 200 0
+INFO 2026-01-26 00:03:10,037 basehttp "OPTIONS /api/stages/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-26 00:03:10,064 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-26 00:03:10,077 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-26 00:03:10,129 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-26 00:03:10,159 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-26 00:03:49,958 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-26 00:03:49,995 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-26 00:04:07,094 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-26 00:04:07,124 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-26 00:04:10,571 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-26 00:04:10,608 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 2487
+INFO 2026-01-26 00:04:17,475 basehttp "OPTIONS /api/stages/?page=1&page_size=10&semester=S4 HTTP/1.1" 200 0
+INFO 2026-01-26 00:04:17,482 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-26 00:04:17,519 basehttp "GET /api/stages/?page=1&page_size=10&semester=S4 HTTP/1.1" 200 2487
+INFO 2026-01-26 00:04:22,048 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 264
+INFO 2026-01-26 00:04:22,141 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 264
+INFO 2026-01-26 00:04:53,484 basehttp "OPTIONS /api/statistique_par_specialite/?specialite=RSS HTTP/1.1" 200 0
+INFO 2026-01-26 00:04:53,508 basehttp "GET /api/statistique_par_specialite/?specialite=RSS HTTP/1.1" 200 133
+INFO 2026-01-26 00:05:08,784 basehttp "OPTIONS /api/statistique_par_specialite/?semester=S4&specialite=RSS HTTP/1.1" 200 0
+INFO 2026-01-26 00:05:08,810 basehttp "GET /api/statistique_par_specialite/?semester=S4&specialite=RSS HTTP/1.1" 200 791
+INFO 2026-01-26 00:05:16,725 basehttp "OPTIONS /api/statistique_par_specialite/?semester=S4&specialite=DWM HTTP/1.1" 200 0
+INFO 2026-01-26 00:05:16,744 basehttp "GET /api/statistique_par_specialite/?semester=S4&specialite=DWM HTTP/1.1" 200 2
+INFO 2026-01-26 00:05:19,308 basehttp "OPTIONS /api/statistique_par_specialite/?semester=S4&specialite=DSI HTTP/1.1" 200 0
+INFO 2026-01-26 00:05:19,328 basehttp "GET /api/statistique_par_specialite/?semester=S4&specialite=DSI HTTP/1.1" 200 204
+INFO 2026-01-26 00:09:11,967 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-26 00:09:13,527 autoreload Watching for file changes with StatReloader
+INFO 2026-01-26 00:09:16,797 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-26 00:09:17,569 autoreload Watching for file changes with StatReloader
+INFO 2026-01-26 00:09:45,391 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-26 00:09:46,254 autoreload Watching for file changes with StatReloader
+INFO 2026-01-26 00:09:49,050 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-26 00:09:49,842 autoreload Watching for file changes with StatReloader
+INFO 2026-01-26 00:10:03,807 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:10:03,818 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:10:03,932 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 264
+INFO 2026-01-26 00:10:03,958 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 264
+INFO 2026-01-26 00:10:06,725 basehttp "OPTIONS /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 0
+INFO 2026-01-26 00:10:06,751 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 994
+INFO 2026-01-26 00:10:56,962 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:10:56,980 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:10:57,087 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 264
+INFO 2026-01-26 00:10:57,109 basehttp "GET /api/statistique_par_specialite/ HTTP/1.1" 200 264
+INFO 2026-01-26 00:11:28,907 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-26 00:11:30,045 autoreload Watching for file changes with StatReloader
+INFO 2026-01-26 00:11:44,305 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-26 00:11:44,906 autoreload Watching for file changes with StatReloader
+INFO 2026-01-26 00:12:15,608 basehttp "GET /api/statistique_par_specialite/?semester=S4 HTTP/1.1" 200 998
+INFO 2026-01-26 00:12:53,942 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-26 00:12:54,732 autoreload Watching for file changes with StatReloader
+INFO 2026-01-26 00:20:10,289 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:20:10,311 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:20:10,806 basehttp "OPTIONS /api/entreprises/?page=1 HTTP/1.1" 200 0
+INFO 2026-01-26 00:20:10,808 basehttp "OPTIONS /api/entreprises/?page=1 HTTP/1.1" 200 0
+INFO 2026-01-26 00:20:10,846 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-26 00:20:10,863 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-26 00:20:51,825 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-26 00:20:52,889 autoreload Watching for file changes with StatReloader
+INFO 2026-01-26 00:20:58,229 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-26 00:20:59,270 autoreload Watching for file changes with StatReloader
+INFO 2026-01-26 00:22:42,342 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-26 00:22:43,306 autoreload Watching for file changes with StatReloader
+INFO 2026-01-26 00:22:46,100 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-26 00:22:46,684 autoreload Watching for file changes with StatReloader
+INFO 2026-01-26 00:22:49,328 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-26 00:22:49,928 autoreload Watching for file changes with StatReloader
+INFO 2026-01-26 00:22:53,030 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\urls.py changed, reloading.
+INFO 2026-01-26 00:22:53,786 autoreload Watching for file changes with StatReloader
+INFO 2026-01-26 00:26:11,025 basehttp "OPTIONS /api/years/ HTTP/1.1" 200 0
+INFO 2026-01-26 00:26:11,260 basehttp "GET /api/years/ HTTP/1.1" 200 6
+INFO 2026-01-26 00:26:11,314 basehttp "OPTIONS /api/statistique_par_specialite/?year=2025 HTTP/1.1" 200 0
+INFO 2026-01-26 00:26:11,344 basehttp "GET /api/statistique_par_specialite/?year=2025 HTTP/1.1" 200 425
+INFO 2026-01-26 00:26:14,325 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:26:14,334 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:26:14,417 basehttp "GET /api/years/ HTTP/1.1" 200 6
+INFO 2026-01-26 00:26:14,429 basehttp "GET /api/years/ HTTP/1.1" 200 6
+INFO 2026-01-26 00:26:14,464 basehttp "GET /api/statistique_par_specialite/?year=2025 HTTP/1.1" 200 425
+INFO 2026-01-26 00:26:14,490 basehttp "GET /api/statistique_par_specialite/?year=2025 HTTP/1.1" 200 425
+INFO 2026-01-26 00:27:45,925 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:27:45,935 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:27:47,911 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:27:47,919 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:27:50,914 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:27:50,922 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:27:51,000 basehttp "GET /api/years/ HTTP/1.1" 200 6
+INFO 2026-01-26 00:27:51,010 basehttp "GET /api/years/ HTTP/1.1" 200 6
+INFO 2026-01-26 00:27:51,072 basehttp "GET /api/statistique_par_specialite/?year=2025 HTTP/1.1" 200 425
+INFO 2026-01-26 00:27:59,561 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:27:59,574 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:27:59,712 basehttp "GET /api/years/ HTTP/1.1" 200 6
+INFO 2026-01-26 00:27:59,728 basehttp "GET /api/years/ HTTP/1.1" 200 6
+INFO 2026-01-26 00:27:59,805 basehttp "GET /api/statistique_par_specialite/?year=2025 HTTP/1.1" 200 425
+INFO 2026-01-26 00:27:59,822 basehttp "GET /api/statistique_par_specialite/?year=2025 HTTP/1.1" 200 425
+INFO 2026-01-26 00:33:28,047 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:33:28,060 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:33:28,250 basehttp "GET /api/years/ HTTP/1.1" 200 6
+INFO 2026-01-26 00:33:28,264 basehttp "GET /api/years/ HTTP/1.1" 200 6
+INFO 2026-01-26 00:33:28,408 basehttp "GET /api/statistique_par_specialite/?year=2025 HTTP/1.1" 200 425
+INFO 2026-01-26 00:33:55,409 basehttp "OPTIONS /api/statistique_par_specialite/?semester=S4&year=2025 HTTP/1.1" 200 0
+ERROR 2026-01-26 00:33:56,075 log Internal Server Error: /api/statistique_par_specialite/
+Traceback (most recent call last):
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\exception.py", line 55, in inner
+    response = get_response(request)
+               ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\core\handlers\base.py", line 197, in _get_response
+    response = wrapped_callback(request, *callback_args, **callback_kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\decorators\csrf.py", line 65, in _view_wrapper
+    return view_func(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\django\views\generic\base.py", line 104, in view
+    return self.dispatch(request, *args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 509, in dispatch
+    response = self.handle_exception(exc)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 469, in handle_exception
+    self.raise_uncaught_exception(exc)
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 480, in raise_uncaught_exception
+    raise exc
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\views.py", line 506, in dispatch
+    response = handler(request, *args, **kwargs)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\AppData\Local\Programs\Python\Python312\Lib\site-packages\rest_framework\decorators.py", line 50, in handler
+    return func(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py", line 1599, in statistique_par_specialite
+    has_stage = e.stages.exists()  # Vérifier s'il y a au moins un stage
+                ^^^^^^^^^^^^^^^
+AttributeError: 'Stage' object has no attribute 'exists'
+ERROR 2026-01-26 00:33:56,096 basehttp "GET /api/statistique_par_specialite/?semester=S4&year=2025 HTTP/1.1" 500 113561
+INFO 2026-01-26 00:35:05,859 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-26 00:35:06,874 autoreload Watching for file changes with StatReloader
+INFO 2026-01-26 00:35:10,948 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-26 00:35:11,772 autoreload Watching for file changes with StatReloader
+INFO 2026-01-26 00:35:30,014 autoreload C:\Users\HP\Documents\PI S5\backend\pis5\bakend_pi_s5\backend\adminnistrateur\views.py changed, reloading.
+INFO 2026-01-26 00:35:30,794 autoreload Watching for file changes with StatReloader
+INFO 2026-01-26 00:35:37,128 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:35:37,136 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:35:37,206 basehttp "GET /api/years/ HTTP/1.1" 200 6
+INFO 2026-01-26 00:35:37,222 basehttp "GET /api/years/ HTTP/1.1" 200 6
+INFO 2026-01-26 00:35:37,239 basehttp "GET /api/statistique_par_specialite/?year=2025 HTTP/1.1" 200 425
+INFO 2026-01-26 00:35:37,258 basehttp "GET /api/statistique_par_specialite/?year=2025 HTTP/1.1" 200 425
+INFO 2026-01-26 00:35:40,022 basehttp "GET /api/statistique_par_specialite/?semester=S4&year=2025 HTTP/1.1" 200 1155
+INFO 2026-01-26 00:35:59,841 basehttp "OPTIONS /api/statistique_par_specialite/?semester=S4&specialite=RSS&year=2025 HTTP/1.1" 200 0
+INFO 2026-01-26 00:35:59,867 basehttp "GET /api/statistique_par_specialite/?semester=S4&specialite=RSS&year=2025 HTTP/1.1" 200 953
+INFO 2026-01-26 00:36:40,407 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-26 00:36:40,408 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-26 00:36:40,412 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-26 00:36:40,412 basehttp "OPTIONS /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-26 00:36:40,467 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-26 00:36:40,514 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-26 00:36:40,572 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-26 00:36:40,625 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1623
+INFO 2026-01-26 00:36:43,595 basehttp "OPTIONS /api/etudiants/?page=1&page_size=25 HTTP/1.1" 200 0
+INFO 2026-01-26 00:36:43,598 basehttp "OPTIONS /api/etudiants/?page=1&page_size=25 HTTP/1.1" 200 0
+INFO 2026-01-26 00:36:43,646 basehttp "GET /api/etudiants/?page=1&page_size=25 HTTP/1.1" 200 1865
+INFO 2026-01-26 00:36:43,683 basehttp "GET /api/etudiants/?page=1&page_size=25 HTTP/1.1" 200 1865
+INFO 2026-01-26 00:36:55,271 basehttp "OPTIONS /api/assign_students_to_stage_with_company/ HTTP/1.1" 200 0
+INFO 2026-01-26 00:36:55,350 basehttp "POST /api/assign_students_to_stage_with_company/ HTTP/1.1" 201 2208
+INFO 2026-01-26 00:36:55,485 basehttp "GET /api/etudiants/?page=1&page_size=25 HTTP/1.1" 200 1844
+INFO 2026-01-26 00:36:59,404 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-26 00:36:59,423 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-26 00:36:59,471 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 4539
+INFO 2026-01-26 00:36:59,545 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 4539
+INFO 2026-01-26 00:37:02,785 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1608
+INFO 2026-01-26 00:37:02,811 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1608
+INFO 2026-01-26 00:37:02,844 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1608
+INFO 2026-01-26 00:37:02,882 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1608
+INFO 2026-01-26 00:37:09,645 basehttp "OPTIONS /api/importer_etudiants/ HTTP/1.1" 200 0
+INFO 2026-01-26 00:37:18,504 views Importation terminée: 12 étudiants traités
+INFO 2026-01-26 00:37:18,507 basehttp "POST /api/importer_etudiants/ HTTP/1.1" 200 48
+INFO 2026-01-26 00:37:18,625 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1648
+INFO 2026-01-26 00:37:23,797 basehttp "OPTIONS /api/etudiants/?page=2&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-26 00:37:23,800 basehttp "OPTIONS /api/etudiants/?page=2&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-26 00:37:23,816 basehttp "GET /api/etudiants/?page=2&page_size=10 HTTP/1.1" 200 458
+INFO 2026-01-26 00:37:23,834 basehttp "GET /api/etudiants/?page=2&page_size=10 HTTP/1.1" 200 458
+INFO 2026-01-26 00:37:25,059 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1648
+INFO 2026-01-26 00:37:25,100 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1648
+INFO 2026-01-26 00:37:37,861 basehttp "POST /api/assign_students_to_stage_with_company/ HTTP/1.1" 201 694
+INFO 2026-01-26 00:37:37,979 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1642
+INFO 2026-01-26 00:37:40,198 basehttp "GET /api/years/ HTTP/1.1" 200 11
+INFO 2026-01-26 00:37:40,206 basehttp "OPTIONS /api/statistique_par_specialite/?year=2026 HTTP/1.1" 200 0
+INFO 2026-01-26 00:37:40,209 basehttp "GET /api/years/ HTTP/1.1" 200 11
+INFO 2026-01-26 00:37:40,223 basehttp "GET /api/statistique_par_specialite/?year=2026 HTTP/1.1" 200 430
+INFO 2026-01-26 00:37:40,239 basehttp "GET /api/statistique_par_specialite/?year=2026 HTTP/1.1" 200 430
+INFO 2026-01-26 00:37:46,783 basehttp "GET /api/statistique_par_specialite/?year=2025 HTTP/1.1" 200 431
+INFO 2026-01-26 00:37:49,813 basehttp "GET /api/statistique_par_specialite/?year=2026 HTTP/1.1" 200 430
+INFO 2026-01-26 00:37:52,762 basehttp "GET /api/statistique_par_specialite/?year=2026 HTTP/1.1" 200 430
+INFO 2026-01-26 00:39:11,034 basehttp "GET /api/statistique_par_specialite/?year=2026 HTTP/1.1" 200 430
+INFO 2026-01-26 00:39:12,443 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:39:12,454 basehttp "GET /api/user_profil/ HTTP/1.1" 200 51
+INFO 2026-01-26 00:39:12,511 basehttp "GET /api/years/ HTTP/1.1" 200 11
+INFO 2026-01-26 00:39:12,524 basehttp "GET /api/years/ HTTP/1.1" 200 11
+INFO 2026-01-26 00:39:12,543 basehttp "GET /api/statistique_par_specialite/?year=2026 HTTP/1.1" 200 430
+INFO 2026-01-26 00:39:12,558 basehttp "GET /api/statistique_par_specialite/?year=2026 HTTP/1.1" 200 430
+INFO 2026-01-26 00:39:17,572 basehttp "OPTIONS /api/export_unplaced_students_cv/?year=2026 HTTP/1.1" 200 0
+INFO 2026-01-26 00:39:17,588 basehttp "GET /api/export_unplaced_students_cv/?year=2026 HTTP/1.1" 200 22
+INFO 2026-01-26 00:39:38,343 basehttp "OPTIONS /api/statistique_par_specialite/?specialite=RSS&year=2026 HTTP/1.1" 200 0
+INFO 2026-01-26 00:39:38,360 basehttp "GET /api/statistique_par_specialite/?specialite=RSS&year=2026 HTTP/1.1" 200 300
+INFO 2026-01-26 00:39:44,947 basehttp "OPTIONS /api/statistique_par_specialite/?semester=S4&specialite=RSS&year=2026 HTTP/1.1" 200 0
+INFO 2026-01-26 00:39:44,972 basehttp "GET /api/statistique_par_specialite/?semester=S4&specialite=RSS&year=2026 HTTP/1.1" 200 961
+INFO 2026-01-26 00:40:23,942 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1642
+INFO 2026-01-26 00:40:23,987 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1642
+INFO 2026-01-26 00:40:24,023 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1642
+INFO 2026-01-26 00:40:24,085 basehttp "GET /api/etudiants/?page=1&page_size=10 HTTP/1.1" 200 1642
+INFO 2026-01-26 00:40:26,922 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-26 00:40:26,938 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-26 00:40:29,223 basehttp "OPTIONS /api/entreprises/6/ HTTP/1.1" 200 0
+INFO 2026-01-26 00:40:29,229 basehttp "OPTIONS /api/entreprises/6/ HTTP/1.1" 200 0
+INFO 2026-01-26 00:40:29,254 basehttp "GET /api/entreprises/6/ HTTP/1.1" 200 272
+INFO 2026-01-26 00:40:29,269 basehttp "GET /api/entreprises/6/ HTTP/1.1" 200 272
+INFO 2026-01-26 00:40:43,245 basehttp "GET /api/entreprises/6/ HTTP/1.1" 200 272
+INFO 2026-01-26 00:40:43,257 basehttp "GET /api/entreprises/6/ HTTP/1.1" 200 272
+INFO 2026-01-26 00:40:44,957 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-26 00:40:44,982 basehttp "GET /api/entreprises/?page=1 HTTP/1.1" 200 2458
+INFO 2026-01-26 00:40:48,954 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-26 00:40:48,966 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-26 00:40:48,969 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 915
+INFO 2026-01-26 00:40:49,002 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 915
+INFO 2026-01-26 00:40:49,576 basehttp "OPTIONS /api/offres/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-26 00:40:49,577 basehttp "OPTIONS /api/offres/?page=1&page_size=10 HTTP/1.1" 200 0
+INFO 2026-01-26 00:40:49,594 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 537
+INFO 2026-01-26 00:40:49,605 basehttp "GET /api/offres/?page=1&page_size=10 HTTP/1.1" 200 537
+INFO 2026-01-26 00:40:51,679 basehttp "POST /api/getStudentsSpecialiteNiveau/1/ HTTP/1.1" 200 2
+INFO 2026-01-26 00:40:51,679 basehttp "POST /api/getStudentsSpecialiteNiveau/1/ HTTP/1.1" 200 2
+INFO 2026-01-26 00:40:51,684 basehttp "GET /api/offres/6/ HTTP/1.1" 200 392
+INFO 2026-01-26 00:40:51,696 basehttp "GET /api/offres/6/ HTTP/1.1" 200 392
+INFO 2026-01-26 00:40:55,518 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-26 00:40:55,530 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-26 00:40:55,536 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 915
+INFO 2026-01-26 00:40:55,563 basehttp "GET /api/stages/?page=1&page_size=10 HTTP/1.1" 200 915
+INFO 2026-01-26 00:40:57,832 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-26 00:40:57,839 basehttp "GET /api/teachers/ HTTP/1.1" 200 725
+INFO 2026-01-26 00:41:05,082 basehttp "GET /api/years/ HTTP/1.1" 200 11
+INFO 2026-01-26 00:41:05,093 basehttp "GET /api/years/ HTTP/1.1" 200 11
+INFO 2026-01-26 00:41:05,105 basehttp "GET /api/statistique_par_specialite/?year=2026 HTTP/1.1" 200 430
+INFO 2026-01-26 00:41:05,120 basehttp "GET /api/statistique_par_specialite/?year=2026 HTTP/1.1" 200 430

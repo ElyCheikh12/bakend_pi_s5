@@ -1431,23 +1431,121 @@ from rest_framework.permissions import AllowAny
 from rest_framework.response import Response
 from django.db.models import Count, Q, Max
 
+# @api_view(['GET'])
+# @permission_classes([AllowAny])
+# def statistique_par_specialite(request):
+#     semester = request.query_params.get('semester')  # S2, S4, S6 ou None
+#     specialite_filter = request.query_params.get('specialite')  # DSI, RSS, TWIN, AUTRE ou None
+
+#     # 1️⃣ récupérer la dernière année disponible
+#     last_year = EtudiantData.objects.aggregate(Max('annee'))['annee__max']
+#     if not last_year:
+#         return Response({"error": "Aucune donnée d'étudiant trouvée."}, status=404)
+
+#     # 2️⃣ filtrer par année
+#     etudiants = EtudiantData.objects.filter(
+#         annee=last_year
+#     ).select_related('etudiant').prefetch_related('stages')
+
+#     # 3️⃣ filtrer par semestre si fourni
+#     niveau_map = {'S2': 1, 'S4': 2, 'S6': 3}
+#     if semester:
+#         niveau = niveau_map.get(semester)
+#         if not niveau:
+#             return Response({"error": "Semestre invalide (S2, S4, S6)"}, status=400)
+#         etudiants = etudiants.filter(niveau=niveau)
+
+#     # 4️⃣ filtrer par spécialité si fourni
+#     if specialite_filter:
+#         etudiants = etudiants.filter(idProgramme=specialite_filter)
+
+#     # 5️⃣ définir les semestres à traiter
+#     semestres = [1, 2, 3] if not semester else [niveau]
+
+#     result = []
+#     # t = {"annee": last_year}
+#     # result.append(t)
+
+#     for niv in semestres:
+#         etudiants_sem = etudiants.filter(niveau=niv)
+
+#         stats = etudiants_sem.values('idProgramme').annotate(
+#             total=Count('id'),
+#             avec_stage=Count('id', filter=Q(stages__isnull=False)),
+#             sans_stage=Count('id', filter=Q(stages__isnull=True)),
+#         )
+
+#         for s in stats:
+#             programme = s['idProgramme']
+#             total = s['total']
+#             avec_stage = s['avec_stage']
+#             pourcentage = round((avec_stage / total) * 100, 2) if total > 0 else 0
+
+#             data = {
+#                 "semestre": f"S{niv*2}",  # S2, S4, S6
+#                 "specialite": programme,
+#                 "total_etudiants": total,
+#                 "avec_stage": avec_stage,
+#                 "sans_stage": s['sans_stage'],
+#                 "pourcentage_avec_stage": pourcentage,
+#                 "annee":last_year
+#             }
+
+#             # 🔹 Ajouter les détails uniquement si un semestre est choisi
+#             if semester:
+#                 etudiants_details = []
+#                 etudiants_prog = etudiants_sem.filter(idProgramme=programme)
+#                 for e in etudiants_prog:
+#                     stage = getattr(e, 'stages', None)
+#                     etudiants_details.append({
+#                         "matricule": e.etudiant.matricule if hasattr(e.etudiant, 'matricule') else None,
+#                         "specialite": e.idProgramme,
+#                         "has_stage": stage is not None
+#                     })
+#                 data["etudiants"] = etudiants_details
+
+#             result.append(data)
+
+#     return Response(result)
+
+from django.db.models import Count, Q
+from rest_framework.decorators import api_view, permission_classes
+from rest_framework.permissions import AllowAny
+from rest_framework.response import Response
+from .models import EtudiantData
+
 @api_view(['GET'])
 @permission_classes([AllowAny])
 def statistique_par_specialite(request):
     semester = request.query_params.get('semester')  # S2, S4, S6 ou None
-    specialite_filter = request.query_params.get('specialite')  # DSI, RSS, TWIN, AUTRE ou None
+    specialite_filter = request.query_params.get('specialite')  # DSI, RSS, DWM ou None
+    year_filter = request.query_params.get('year')  # Année spécifique ou None
 
-    # 1️⃣ récupérer la dernière année disponible
-    last_year = EtudiantData.objects.aggregate(Max('annee'))['annee__max']
-    if not last_year:
+    # 1️⃣ Récupérer toutes les années disponibles
+    all_years = EtudiantData.objects.order_by('-annee').values_list('annee', flat=True).distinct()
+    
+    if not all_years:
         return Response({"error": "Aucune donnée d'étudiant trouvée."}, status=404)
+    
+    # 2️⃣ Déterminer l'année cible
+    if year_filter:
+        # Utiliser l'année spécifiée
+        try:
+            target_year = int(year_filter)
+            if target_year not in all_years:
+                return Response({"error": f"Année {year_filter} non trouvée."}, status=400)
+        except ValueError:
+            return Response({"error": "Année invalide."}, status=400)
+    else:
+        # Prendre la dernière année par défaut
+        target_year = all_years[0]
 
-    # 2️⃣ filtrer par année
+    # 3️⃣ Filtrer par cette année
     etudiants = EtudiantData.objects.filter(
-        annee=last_year
+        annee=target_year
     ).select_related('etudiant').prefetch_related('stages')
 
-    # 3️⃣ filtrer par semestre si fourni
+    # 4️⃣ Filtrer par semestre si fourni
     niveau_map = {'S2': 1, 'S4': 2, 'S6': 3}
     if semester:
         niveau = niveau_map.get(semester)
@@ -1455,20 +1553,22 @@ def statistique_par_specialite(request):
             return Response({"error": "Semestre invalide (S2, S4, S6)"}, status=400)
         etudiants = etudiants.filter(niveau=niveau)
 
-    # 4️⃣ filtrer par spécialité si fourni
+    # 5️⃣ Filtrer par spécialité si fourni
     if specialite_filter:
         etudiants = etudiants.filter(idProgramme=specialite_filter)
 
-    # 5️⃣ définir les semestres à traiter
-    semestres = [1, 2, 3] if not semester else [niveau]
+    # 6️⃣ Définir les semestres à traiter
+    semestres = [1, 2, 3] if not semester else [niveau_map.get(semester)]
 
     result = []
-    # t = {"annee": last_year}
-    # result.append(t)
-
+    
     for niv in semestres:
         etudiants_sem = etudiants.filter(niveau=niv)
-
+        
+        # Vérifier s'il y a des étudiants dans ce semestre
+        if not etudiants_sem.exists():
+            continue
+            
         stats = etudiants_sem.values('idProgramme').annotate(
             total=Count('id'),
             avec_stage=Count('id', filter=Q(stages__isnull=False)),
@@ -1480,7 +1580,7 @@ def statistique_par_specialite(request):
             total = s['total']
             avec_stage = s['avec_stage']
             pourcentage = round((avec_stage / total) * 100, 2) if total > 0 else 0
-
+            
             data = {
                 "semestre": f"S{niv*2}",  # S2, S4, S6
                 "specialite": programme,
@@ -1488,27 +1588,47 @@ def statistique_par_specialite(request):
                 "avec_stage": avec_stage,
                 "sans_stage": s['sans_stage'],
                 "pourcentage_avec_stage": pourcentage,
-                "annee":last_year
+                "annee": target_year  # Retourner l'année utilisée
             }
 
-            # 🔹 Ajouter les détails uniquement si un semestre est choisi
+            # Ajouter les détails uniquement si un semestre est choisi
             if semester:
                 etudiants_details = []
                 etudiants_prog = etudiants_sem.filter(idProgramme=programme)
                 for e in etudiants_prog:
-                    stage = getattr(e, 'stages', None)
+                    stage = getattr(e, 'stages', None)  # Vérifier s'il y a au moins un stage
                     etudiants_details.append({
                         "matricule": e.etudiant.matricule if hasattr(e.etudiant, 'matricule') else None,
                         "specialite": e.idProgramme,
-                        "has_stage": stage is not None
+                        "has_stage":  stage is not None
                     })
                 data["etudiants"] = etudiants_details
 
             result.append(data)
 
-    return Response(result)
+    # Ajouter la liste des années disponibles dans la réponse
+    response_data = {
+        "data": result,
+        "metadata": {
+            "annee_courante": target_year,
+            "annees_disponibles": list(all_years),
+            "total_groupes": len(result),
+            "filtres_appliques": {
+                "semestre": semester,
+                "specialite": specialite_filter,
+                "annee": year_filter
+            }
+        }
+    }
 
+    return Response(response_data)
 
+# Nouvelle vue pour récupérer uniquement les années disponibles
+@api_view(['GET'])
+@permission_classes([AllowAny])
+def get_years_available(request):
+    years = EtudiantData.objects.order_by('-annee').values_list('annee', flat=True).distinct()
+    return Response(list(years))
 
 
 import os

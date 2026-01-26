@@ -33,7 +33,7 @@ const API_URL = import.meta.env.VITE_HOST;
  * Gère toutes les requêtes vers le backend Django
  */
 class ApiService {
-
+ 
 
 
 
@@ -403,44 +403,44 @@ class ApiService {
     return response.data;
   }
 
- 
- 
 
 
- async updateOffer(
-  id: number,
-  data: Partial<Offer> // Partial permet de mettre à jour seulement certains champs
-): Promise<{ message: string; offre: Offer }> {
-  try {
-    const response = await this.api.put<{ message: string; offre: Offer }>(
-      `/offres/${id}/`,
-      data, // <- IMPORTANT : envoyer directement l'objet
-      {
-        headers: {
-          'Content-Type': 'application/json', // ✅ nécessaire pour Django REST Framework
-        },
+
+
+  async updateOffer(
+    id: number,
+    data: Partial<Offer> // Partial permet de mettre à jour seulement certains champs
+  ): Promise<{ message: string; offre: Offer }> {
+    try {
+      const response = await this.api.put<{ message: string; offre: Offer }>(
+        `/offres/${id}/`,
+        data, // <- IMPORTANT : envoyer directement l'objet
+        {
+          headers: {
+            'Content-Type': 'application/json', // ✅ nécessaire pour Django REST Framework
+          },
+        }
+      );
+
+      return response.data;
+    } catch (error: any) {
+      console.error('Erreur lors de la mise à jour de l\'offre:', error);
+
+      if (error.response) {
+        // DRF peut renvoyer un objet ou une chaîne de détail
+        const errorMessage =
+          error.response.data?.error ||
+          error.response.data?.detail ||
+          JSON.stringify(error.response.data) ||
+          'Erreur inconnue';
+        throw new Error(`Erreur ${error.response.status}: ${errorMessage}`);
+      } else if (error.request) {
+        throw new Error('Pas de réponse du serveur. Vérifiez votre connexion.');
+      } else {
+        throw new Error('Erreur de configuration de la requête.');
       }
-    );
-
-    return response.data;
-  } catch (error: any) {
-    console.error('Erreur lors de la mise à jour de l\'offre:', error);
-
-    if (error.response) {
-      // DRF peut renvoyer un objet ou une chaîne de détail
-      const errorMessage =
-        error.response.data?.error ||
-        error.response.data?.detail ||
-        JSON.stringify(error.response.data) ||
-        'Erreur inconnue';
-      throw new Error(`Erreur ${error.response.status}: ${errorMessage}`);
-    } else if (error.request) {
-      throw new Error('Pas de réponse du serveur. Vérifiez votre connexion.');
-    } else {
-      throw new Error('Erreur de configuration de la requête.');
     }
   }
-}
 
 
 
@@ -588,7 +588,7 @@ class ApiService {
     const { data } = await this.api.get<PaginatedResponse<Stage>>('/stages/', {
       params: queryParams,
     });
-
+    console.log("data", data);
     return data;
   }
 
@@ -886,6 +886,11 @@ class ApiService {
   async statistique_par_specialite(params = {}) {
     // params est un objet { semester: 'S4', specialite: 'DSI' }
     const res = await this.api.get('/statistique_par_specialite/', { params });
+    return res.data;
+  }
+
+ async  getYears() {
+    const res = await this.api.get('/years/');
     return res.data;
   }
 

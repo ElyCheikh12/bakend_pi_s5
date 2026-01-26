@@ -1,4 +1,3 @@
-
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import {
   CheckCircle, XCircle, UserCheck, Users,
@@ -15,8 +14,7 @@ import {
 } from '@mui/x-data-grid';
 import { useLocation, useNavigate } from 'react-router-dom';
 import SendCVModal from './SendCVModal';
-// import { Button } from '../Etudiant/SharedUI';
-  import Button from '@mui/material/Button';
+import Button from '@mui/material/Button';
 import IconButton from '@mui/material/IconButton';
 import {
   Card,
@@ -26,6 +24,8 @@ import {
   Divider,
   Alert
 } from '@mui/material';
+import { ToastContainer, toast } from 'react-toastify';
+import 'react-toastify/dist/ReactToastify.css';
 
 interface BackendStudent {
   id: number;
@@ -39,11 +39,6 @@ interface FilterOptions {
   page: number;
   pageSize: number;
   filterModel: GridFilterModel;
-}
-
-interface Toast {
-  message: string;
-  type: 'success' | 'error' | 'info';
 }
 
 interface Props {
@@ -61,29 +56,19 @@ const AdminStudentsSpecialite: React.FC<Props> = (props) => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  // Combine props and location state, prioritizing props if available
-
-
   const domaine = props.domaine;
-  const niveau = props.niveau ;
-  const offerId = props.offerId ;
+  const niveau = props.niveau;
+  const offerId = props.offerId;
   const email = props.email;
   const entreprise = props.entreprise;
-  const sujetStage = props.sujetStage ;
-
+  const sujetStage = props.sujetStage;
   const isEmbedded = props.isEmbedded || false;
 
-  // Récupérer les paramètres depuis la navigation
+  // États
   const [showModal, setShowModal] = useState(false);
   const [modalAction, setModalAction] = useState<'assign' | 'sendCV'>('sendCV');
   const [loadingAction, setLoadingAction] = useState(false);
   const [emailCompany, setEmail] = useState('');
-  const [toast, setToast] = useState<Toast | null>(null);
-
-
-  console.log(domaine);
-
-  // États
   const [students, setStudents] = useState<BackendStudent[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
@@ -94,18 +79,23 @@ const AdminStudentsSpecialite: React.FC<Props> = (props) => {
     filterModel: { items: [] }
   });
 
-  // ---------------- TOAST MANAGEMENT ----------------
-  useEffect(() => {
-    if (toast) {
-      const timer = setTimeout(() => {
-        setToast(null);
-      }, 5000);
-      return () => clearTimeout(timer);
-    }
-  }, [toast]);
+  // ---------------- TOAST MANAGEMENT avec react-toastify ----------------
+  const showSuccessToast = (message: string) => {
+    toast.success(message, {
+      icon: () => <CheckCircle className="w-5 h-5 text-green-500" />,
+    });
+  };
 
-  const showToast = (message: string, type: 'success' | 'error' | 'info' = 'info') => {
-    setToast({ message, type });
+  const showErrorToast = (message: string) => {
+    toast.error(message, {
+      icon: () => <XCircle className="w-5 h-5 text-red-500" />,
+    });
+  };
+
+  const showInfoToast = (message: string) => {
+    toast.info(message, {
+      icon: () => <CheckCircle className="w-5 h-5 text-blue-500" />,
+    });
   };
 
   // Fetch students
@@ -121,27 +111,25 @@ const AdminStudentsSpecialite: React.FC<Props> = (props) => {
       }
 
       const response = await apiService.getStudentsSpecialiteNiveau(domaine, parseInt(niveau));
-      console.log( "............" ,response);
+      console.log("............", response);
       if (response && Array.isArray(response)) {
         setStudents(response);
       } else {
         setStudents([]);
-        showToast('Aucun étudiant trouvé pour ces critères', 'info');
+        showInfoToast('Aucun étudiant trouvé pour ces critères');
       }
     } catch (err) {
       console.error('Erreur lors du chargement des étudiants:', err);
       const errorMessage = `Erreur: ${err instanceof Error ? err.message : 'Impossible de charger les données'}`;
       setError(errorMessage);
-      showToast(errorMessage, 'error');
+      showErrorToast(errorMessage);
       setTimeout(() => {
-        navigate(-1)
-      }
-      )
-
+        navigate(-1);
+      }, 2000);
     } finally {
       setLoading(false);
     }
-  }, [domaine, niveau]);
+  }, [domaine, niveau, navigate]);
 
   useEffect(() => {
     fetchStudents();
@@ -150,7 +138,7 @@ const AdminStudentsSpecialite: React.FC<Props> = (props) => {
   // Handlers
   const handleAssignToStage = async () => {
     if (selectionModel.length === 0) {
-      showToast('Veuillez sélectionner au moins un étudiant', 'error');
+      showErrorToast('Veuillez sélectionner au moins un étudiant');
       return;
     }
 
@@ -158,7 +146,7 @@ const AdminStudentsSpecialite: React.FC<Props> = (props) => {
       setLoadingAction(true);
       const studentIds = selectionModel.map(String);
       await apiService.assignStudentsToStage(offerId, studentIds);
-      showToast(`${selectionModel.length} étudiants assignés avec succès !`, 'success');
+      showSuccessToast(`${selectionModel.length} étudiants assignés avec succès !`);
       setSelectionModel([]);
       await fetchStudents();
     } catch (err: any) {
@@ -166,7 +154,7 @@ const AdminStudentsSpecialite: React.FC<Props> = (props) => {
       const errorMessage = err.response?.status === 400
         ? 'Certains étudiants sont déjà assignés à un stage'
         : 'Erreur lors de l\'assignation des étudiants';
-      showToast(errorMessage, 'error');
+      showErrorToast(errorMessage);
     } finally {
       setLoadingAction(false);
     }
@@ -174,7 +162,7 @@ const AdminStudentsSpecialite: React.FC<Props> = (props) => {
 
   const handleAssignToOffreStage = async () => {
     if (selectionModel.length === 0) {
-      showToast('Veuillez sélectionner au moins un étudiant', 'error');
+      showErrorToast('Veuillez sélectionner au moins un étudiant');
       return;
     }
 
@@ -191,7 +179,7 @@ const AdminStudentsSpecialite: React.FC<Props> = (props) => {
     );
 
     if (selectedStudents.length === 0) {
-      showToast('Veuillez sélectionner au moins un étudiant', 'error');
+      showErrorToast('Veuillez sélectionner au moins un étudiant');
       return;
     }
 
@@ -215,7 +203,7 @@ const AdminStudentsSpecialite: React.FC<Props> = (props) => {
     link.download = `etudiants_${entreprise || 'offre'}_${domaine}_${niveau}_${new Date().toISOString().split('T')[0]}.csv`;
     link.click();
 
-    showToast(`${selectedStudents.length} étudiants exportés avec succès !`, 'success');
+    showSuccessToast(`${selectedStudents.length} étudiants exportés avec succès !`);
   };
 
   // Statistiques
@@ -312,7 +300,7 @@ const AdminStudentsSpecialite: React.FC<Props> = (props) => {
       };
 
       await apiService.sendCVToCompany(payload);
-      showToast('CV envoyés avec succès !', 'success');
+      showSuccessToast('CV envoyés avec succès !');
       setSelectionModel([]);
       closeModal();
     } catch (error: any) {
@@ -327,7 +315,7 @@ const AdminStudentsSpecialite: React.FC<Props> = (props) => {
         errorMessage = 'Problème de connexion au serveur';
       }
 
-      showToast(errorMessage, 'error');
+      showErrorToast(errorMessage);
     } finally {
       setLoadingAction(false);
     }
@@ -337,6 +325,19 @@ const AdminStudentsSpecialite: React.FC<Props> = (props) => {
   if (loading && students.length === 0) {
     return (
       <div className="min-h-screen bg-gray-50 p-6 flex items-center justify-center">
+        <ToastContainer
+          position="top-right"
+          autoClose={5000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+          theme="light"
+          style={{ marginTop: '70px' }}
+        />
         <div className="bg-white rounded-2xl shadow-lg p-8 max-w-md w-full text-center">
           <Loader2 className="w-16 h-16 text-brand-600 animate-spin mx-auto mb-4" />
           <h2 className="text-xl font-bold text-gray-900 mb-2">
@@ -360,16 +361,19 @@ const AdminStudentsSpecialite: React.FC<Props> = (props) => {
   if (error) {
     return (
       <div className="min-h-screen bg-gray-50 p-6">
-        {/* Toast de l'erreur principale */}
-        {toast && (
-          <div className={`fixed top-4 right-4 z-50 px-6 py-3 rounded-lg shadow-2xl flex items-center space-x-3 transition-all transform animate-in slide-in-from-right duration-300 ${toast.type === 'error' ? 'bg-red-600 text-white' : toast.type === 'success' ? 'bg-emerald-600 text-white' : 'bg-brand-600 text-white'}`}>
-            {toast.type === 'error' ? <XCircle className="w-5 h-5" /> : <CheckCircle className="w-5 h-5" />}
-            <span className="font-medium">{toast.message}</span>
-            <button onClick={() => setToast(null)} className="ml-4 text-white/80 hover:text-white">
-              <X size={18} />
-            </button>
-          </div>
-        )}
+        <ToastContainer
+          position="top-right"
+          autoClose={5000}
+          hideProgressBar={false}
+          newestOnTop={false}
+          closeOnClick
+          rtl={false}
+          pauseOnFocusLoss
+          draggable
+          pauseOnHover
+          theme="light"
+          style={{ marginTop: '70px' }}
+        />
 
         <div className="bg-red-50 border-2 border-red-200 rounded-2xl p-6 mb-6">
           <div className="flex items-start gap-3">
@@ -400,33 +404,21 @@ const AdminStudentsSpecialite: React.FC<Props> = (props) => {
   }
 
   return (
-  <div className={`bg-gray-50 ${isEmbedded ? 'h-full flex flex-col' : 'min-h-screen p-6'}`}>
+    <div className={`bg-gray-50 ${isEmbedded ? 'h-full flex flex-col' : 'min-h-screen p-6'}`}>
       {/* TOAST NOTIFICATION */}
-      {toast && (
-        <div
-          className={`fixed top-4 right-4 z-50 px-6 py-3 rounded-lg shadow-2xl flex items-center space-x-3 transition-all transform animate-in slide-in-from-right duration-300 ${toast.type === 'success'
-            ? 'bg-emerald-600 text-white border-l-4 border-emerald-700'
-            : toast.type === 'error'
-              ? 'bg-red-600 text-white border-l-4 border-red-700'
-              : 'bg-brand-600 text-white border-l-4 border-brand-700'
-            }`}
-        >
-          {toast.type === 'success' ? (
-            <CheckCircle className="w-5 h-5 flex-shrink-0" />
-          ) : toast.type === 'error' ? (
-            <XCircle className="w-5 h-5 flex-shrink-0" />
-          ) : (
-            <Mail className="w-5 h-5 flex-shrink-0" />
-          )}
-          <span className="font-medium">{toast.message}</span>
-          <button
-            onClick={() => setToast(null)}
-            className="ml-4 text-white/80 hover:text-white transition-colors"
-          >
-            <X className="w-4 h-4" />
-          </button>
-        </div>
-      )}
+      <ToastContainer
+        position="top-right"
+        autoClose={5000}
+        hideProgressBar={false}
+        newestOnTop={false}
+        closeOnClick
+        rtl={false}
+        pauseOnFocusLoss
+        draggable
+        pauseOnHover
+        theme="light"
+        style={{ marginTop: '70px' }}
+      />
 
       {/* Header Card avec informations de l'entreprise */}
       <div className="bg-white rounded-xl shadow-sm p-6 mb-6 border border-gray-200">
@@ -571,67 +563,65 @@ const AdminStudentsSpecialite: React.FC<Props> = (props) => {
                 )}
               </div>
 
- 
+              <div className="flex flex-wrap items-center gap-2">
+                <Button
+                  onClick={handleAssignToStage}
+                  variant="outlined"
+                  size="small"
+                  startIcon={loadingAction ? <Loader2 className="animate-spin" size={14} /> : <UserCheck size={14} />}
+                  disabled={loadingAction}
+                  sx={{
+                    textTransform: 'none',
+                    fontSize: '0.75rem',
+                    borderColor: 'rgba(0, 0, 0, 0.12)',
+                    color: 'text.secondary',
+                    '&:hover': {
+                      borderColor: 'rgba(0, 0, 0, 0.24)',
+                      backgroundColor: 'rgba(0, 0, 0, 0.04)',
+                    }
+                  }}
+                >
+                  {loadingAction ? 'Assignation...' : 'Assigner'}
+                </Button>
 
-<div className="flex flex-wrap items-center gap-1">
-  <Button
-    onClick={handleAssignToStage}
-    variant="outlined"
-    size="small"
-    startIcon={loadingAction ? <Loader2 className="animate-spin" size={14} /> : <UserCheck size={14} />}
-    disabled={loadingAction}
-    sx={{
-      textTransform: 'none',
-      fontSize: '0.75rem',
-      borderColor: 'rgba(0, 0, 0, 0.12)',
-      color: 'text.secondary',
-      '&:hover': {
-        borderColor: 'rgba(0, 0, 0, 0.24)',
-        backgroundColor: 'rgba(0, 0, 0, 0.04)',
-      }
-    }}
-  >
-    {loadingAction ? 'Assignation...' : 'Assigner'}
-  </Button>
+                <Button
+                  onClick={handleAssignToOffreStage}
+                  variant="outlined"
+                  size="small"
+                  startIcon={<Send size={14} />}
+                  disabled={loadingAction}
+                  sx={{
+                    textTransform: 'none',
+                    fontSize: '0.75rem',
+                    borderColor: 'rgba(0, 0, 0, 0.12)',
+                    color: 'text.secondary',
+                    '&:hover': {
+                      borderColor: 'rgba(0, 0, 0, 0.24)',
+                      backgroundColor: 'rgba(0, 0, 0, 0.04)',
+                    }
+                  }}
+                >
+                  Envoyer CV
+                </Button>
 
-  <Button
-    onClick={handleAssignToOffreStage}
-    variant="outlined"
-    size="small"
-    startIcon={<Send size={14} />}
-    disabled={loadingAction}
-    sx={{
-      textTransform: 'none',
-      fontSize: '0.75rem',
-      borderColor: 'rgba(0, 0, 0, 0.12)',
-      color: 'text.secondary',
-      '&:hover': {
-        borderColor: 'rgba(0, 0, 0, 0.24)',
-        backgroundColor: 'rgba(0, 0, 0, 0.04)',
-      }
-    }}
-  >
-    Envoyer CV
-  </Button>
-
-  <Button
-    onClick={() => setSelectionModel([])}
-    variant="outlined"
-    size="small"
-    sx={{
-      textTransform: 'none',
-      fontSize: '0.75rem',
-      borderColor: 'rgba(0, 0, 0, 0.12)',
-      color: 'text.secondary',
-      '&:hover': {
-        borderColor: 'rgba(0, 0, 0, 0.24)',
-        backgroundColor: 'rgba(0, 0, 0, 0.04)',
-      }
-    }}
-  >
-    Annuler
-  </Button>
-</div>
+                <Button
+                  onClick={() => setSelectionModel([])}
+                  variant="outlined"
+                  size="small"
+                  sx={{
+                    textTransform: 'none',
+                    fontSize: '0.75rem',
+                    borderColor: 'rgba(0, 0, 0, 0.12)',
+                    color: 'text.secondary',
+                    '&:hover': {
+                      borderColor: 'rgba(0, 0, 0, 0.24)',
+                      backgroundColor: 'rgba(0, 0, 0, 0.04)',
+                    }
+                  }}
+                >
+                  Annuler
+                </Button>
+              </div>
             </div>
           </div>
         )}
@@ -655,6 +645,8 @@ const AdminStudentsSpecialite: React.FC<Props> = (props) => {
             )}
           </div>
         </div>
+
+        
 
         {/* DataGrid */}
         <div className={`bg-white rounded-2xl shadow-lg overflow-hidden border border-gray-100 ${isEmbedded ? 'flex-1 flex flex-col min-h-0' : ''}`}>

@@ -18,7 +18,6 @@ export  type OfferDetails= {
   sujet_Stage: string;
   description: string;
   niveauDemande: string;  // "1", "2", "3"
-  status: 'Prive' | 'Public';
 }
 
 export  type CompanyDetailsType = {

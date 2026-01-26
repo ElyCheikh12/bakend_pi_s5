@@ -124,7 +124,7 @@ class OffreStage(models.Model):
     confirmation_stage=models.BooleanField(default=True)  
     delivrables_attendus=models.TextField( null=True , blank=True)
     nbre_stagaire=models.IntegerField()
-    remunerer=models.BooleanField()
+    remunerer=models.CharField(max_length=50)
     comment_Postuler= models.TextField()
     commentaires=models.TextField()
     domaine = models.JSONField(default=list)
