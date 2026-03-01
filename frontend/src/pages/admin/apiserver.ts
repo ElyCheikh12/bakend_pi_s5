@@ -33,7 +33,7 @@ const API_URL = import.meta.env.VITE_HOST;
  * Gère toutes les requêtes vers le backend Django
  */
 class ApiService {
- 
+
 
 
 
@@ -56,7 +56,7 @@ class ApiService {
     this.api = axios.create({
       baseURL: API_URL,
       headers: {
-        'Content-Type': 'multipart/form-data',
+        'Content-Type': 'application/json',
       },
     });
 
@@ -116,7 +116,7 @@ class ApiService {
   }
 
 
-  async sendCVToCompany(data: { to: string[]; cc: string[]; cci: string[]; subject: string; body: string; }) {
+  async sendCVToCompany(data: { to: string[]; cc: string[]; cci: string[]; subject: string; body: string; students: string[] | number[]; }) {
     console.log("data ra39he ", data);
     const resp = await this.api.post('/sendEmailToEntreprise/', data)
     return resp;
@@ -331,8 +331,21 @@ class ApiService {
     return data;
   }
 
-  async getCompanyDetails(id: string) {
-    const { data } = await this.api.get<CompanyDetailsType>(`/entreprises/${id}/`);
+  async getCompanyDetails(id: string | number, params?: {
+    // Intern filters
+    annee?: number | string;
+    niveau?: string;
+    specialite?: string;
+    page?: number;
+    // Offer filters
+    o_annee?: number | string;
+    o_status?: string;
+    o_remunerer?: string;
+    o_page?: number;
+    // General
+    page_size?: number;
+  }) {
+    const { data } = await this.api.get<CompanyDetailsType>(`/entreprises/${id}/`, { params });
     return data;
   }
 
@@ -889,7 +902,7 @@ class ApiService {
     return res.data;
   }
 
- async  getYears() {
+  async getYears() {
     const res = await this.api.get('/years/');
     return res.data;
   }
@@ -900,14 +913,14 @@ class ApiService {
 
     if (type == 'attestation') {
       const data = await this.api.post(`/envoyeMessage/attestation/${idStage}/`, { body }, {
-        headers: { 'Content-Type': 'multipart/form-data' },
+        headers: { 'Content-Type': 'application/json' },
       });
       console.log(data);
       return data;
     } else if (type == 'convention') {
 
       const { data } = await this.api.post(`/envoyeMessage/convention/${idStage}/`, { body }, {
-        headers: { 'Content-Type': 'multipart/form-data' },
+        headers: { 'Content-Type': 'application/json' },
       });
       return data;
 

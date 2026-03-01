@@ -36,7 +36,7 @@ export default function AdminStudents() {
   // États principaux
   const [studentsData, setStudentsData] = useState<PaginatedResponse<Student> | null>(null);
   const [loading, setLoading] = useState(true);
-  
+
   const [filters, setFilters] = useState<FilterOptions>({
     page: 0,
     pageSize: 10,
@@ -77,7 +77,7 @@ export default function AdminStudents() {
   const fetchStudents = useCallback(async () => {
     try {
       setLoading(true);
-      
+
       // Convertir le filterModel en paramètres backend
       const params: any = {
         page: filters.page + 1, // Backend attend page 1-based
@@ -88,7 +88,7 @@ export default function AdminStudents() {
       if (selectedSemester) {
         params.semester = selectedSemester;
       }
-      
+
       if (selectedSpecialite) {
         params.speciality = selectedSpecialite;
       }
@@ -115,7 +115,7 @@ export default function AdminStudents() {
       console.log('Paramètres envoyés à l\'API étudiants:', params);
       const data = await apiService.getStudents(params);
       setStudentsData(data);
-      
+
     } catch (error) {
       console.error('Erreur lors du chargement des étudiants:', error);
       toast.error('Erreur lors du chargement des étudiants');
@@ -156,14 +156,14 @@ export default function AdminStudents() {
     try {
       setLoading(true);
       const loadingToast = toast.loading('Annulation du stage en cours...');
-      
+
       await apiService.cancelStudentStage(studentId);
-      
+
       toast.dismiss(loadingToast);
       toast.success('Stage annulé avec succès !', {
         icon: () => <UserX className="w-5 h-5" />,
       });
-      
+
       await fetchStudents();
     } catch (error) {
       console.error('Erreur lors de l\'annulation du stage:', error);
@@ -181,23 +181,23 @@ export default function AdminStudents() {
       });
       return;
     }
-    
+
     // Vérifier que seuls les étudiants non-stagiaires sont sélectionnés
     const selectedStudents = students.filter(s => selectionModel.includes(String(s.id)));
     const hasStageStudents = selectedStudents.filter(s => s.has_stage);
-    
+
     if (hasStageStudents.length > 0 && action === 'assign') {
       toast.warning(`${hasStageStudents.length} étudiant(s) sélectionné(s) sont déjà en stage`, {
         icon: () => <AlertCircle className="w-5 h-5" />,
       });
       return;
     }
-    
+
     setModalAction(action);
     setShowModal(true);
     setCompanyName('');
-    
-  
+
+
   };
 
   const closeModal = () => {
@@ -211,7 +211,7 @@ export default function AdminStudents() {
       toast.error('Aucun étudiant sélectionné');
       return;
     }
-    
+
     if (!companyName.trim()) {
       toast.error('Veuillez entrer un nom d\'entreprise', {
         icon: () => <Building className="w-5 h-5" />,
@@ -222,17 +222,17 @@ export default function AdminStudents() {
     try {
       setLoadingAction(true);
       const loadingToast = toast.loading(`Assignation de ${selectionModel.length} étudiant(s) à ${companyName}...`);
-      
+
       await apiService.assignStudentsWithCompanyNameToStage({
         studentIds: selectionModel,
         companyName: companyName.trim()
       });
-      
+
       toast.dismiss(loadingToast);
-       toast.success(`${selectionModel.length} étudiant(s) assigné(s) avec succès à ${companyName} !`, {
+      toast.success(`${selectionModel.length} étudiant(s) assigné(s) avec succès à ${companyName} !`, {
         icon: () => <UserCheck className="w-5 h-5" />,
       });
-      
+
       await fetchStudents();
       setSelectionModel([]);
       closeModal();
@@ -246,34 +246,34 @@ export default function AdminStudents() {
   };
 
   // Envoyer email avec CV
-  const handleSendEmail = async (data: { 
-    to: string[]; 
-    cc: string[]; 
-    cci: string[]; 
-    subject: string; 
-    body: string 
+  const handleSendEmail = async (data: {
+    to: string[];
+    cc: string[];
+    cci: string[];
+    subject: string;
+    body: string
   }) => {
     if (selectionModel.length === 0) {
       toast.error('Aucun étudiant sélectionné');
       return;
     }
-    
+
     try {
       setLoadingAction(true);
       const loadingToast = toast.loading(`Envoi des CV de ${selectionModel.length} étudiant(s)...`);
-      
+
       const payload = {
         ...data,
         students: selectionModel,
       };
-      
+
       await apiService.sendCVToCompany(payload);
-      
+
       toast.dismiss(loadingToast);
       toast.success(`CV de ${selectionModel.length} étudiant(s) envoyés avec succès !`, {
         icon: () => <Send className="w-5 h-5" />,
       });
-      
+
       setSelectionModel([]);
       closeModal();
     } catch (error: any) {
@@ -297,7 +297,7 @@ export default function AdminStudents() {
     // Vérifier l'extension
     const validExtensions = ['.xls', '.xlsx'];
     const fileExtension = file.name.substring(file.name.lastIndexOf('.')).toLowerCase();
-    
+
     if (!validExtensions.includes(fileExtension)) {
       toast.error('Format de fichier invalide. Veuillez sélectionner un fichier Excel (.xls ou .xlsx)', {
         icon: () => <FileSpreadsheet className="w-5 h-5" />,
@@ -317,15 +317,15 @@ export default function AdminStudents() {
 
     try {
       const loadingToast = toast.loading(`Import du fichier ${file.name}...`);
-      
+
       const response = await apiService.uploadFileXl(file);
       console.log("Upload réussi :", response);
-      
+
       toast.dismiss(loadingToast);
       toast.success('Fichier importé avec succès !', {
         icon: () => <Upload className="w-5 h-5" />,
       });
-      
+
       fetchStudents();
     } catch (error: any) {
       console.error("Erreur lors de l'upload :", error);
@@ -345,14 +345,14 @@ export default function AdminStudents() {
   const handleSemesterChange = (semester: string) => {
     setSelectedSemester(semester);
     setDropdownSemesterOpen(false);
-    
-  
+
+
   };
 
   const handleSpecialiteChange = (specialite: string) => {
     setSelectedSpecialite(specialite);
     setDropdownSpecialiteOpen(false);
-    
+
   };
 
 
@@ -362,25 +362,25 @@ export default function AdminStudents() {
   const pagination = studentsData?.pagination;
 
   const columns: GridColDef<Student>[] = useMemo(() => [
-    { 
-      field: 'matricule', 
-      headerName: 'Matricule', 
+    {
+      field: 'matricule',
+      headerName: 'Matricule',
       flex: 1,
       minWidth: 180,
       filterable: true
     },
-    { 
-      field: 'niveau', 
-      headerName: 'Niveau', 
+    {
+      field: 'niveau',
+      headerName: 'Niveau',
       flex: 0.7,
       minWidth: 100,
       filterable: true,
       type: 'singleSelect',
       valueOptions: ['L1', 'L2', 'L3', 'M1', 'M2']
     },
-    { 
-      field: 'idProgramme', 
-      headerName: 'Spécialité', 
+    {
+      field: 'idProgramme',
+      headerName: 'Spécialité',
       flex: 0.8,
       minWidth: 120,
       filterable: true,
@@ -400,11 +400,11 @@ export default function AdminStudents() {
       ],
       renderCell: (params) => params.value
         ? <span className="text-green-600 flex items-center gap-1">
-            <CheckCircle className="w-4 h-4" />En Stage
-          </span>
+          <CheckCircle className="w-4 h-4" />En Stage
+        </span>
         : <span className="text-gray-600 flex items-center gap-1">
-            <AlertCircle className="w-4 h-4" />Pas en stage
-          </span>
+          <AlertCircle className="w-4 h-4" />Pas en stage
+        </span>
     },
     {
       field: 'share_token',
@@ -415,14 +415,14 @@ export default function AdminStudents() {
       filterable: false,
       renderCell: (params) => (
         <div className="flex items-center gap-2">
-          <button 
-            onClick={() => handleView(params.value)} 
+          <button
+            onClick={() => handleView(params.value)}
             className="p-1 text-gray-600 hover:text-blue-600 transition-colors"
             title="Voir profil"
           >
             <Eye className="w-5 h-5" />
           </button>
-          
+
           {params.row.has_stage ? (
             <button
               onClick={() => handleCancelStage(params.row.stage_id)}
@@ -439,7 +439,7 @@ export default function AdminStudents() {
   ], [handleView, handleCancelStage]);
 
   return (
-    <>
+    <div className="admin-students-wrapper">
       {/* Toast Container */}
       <ToastContainer
         position="top-right"
@@ -459,14 +459,16 @@ export default function AdminStudents() {
         <div className="max-w-7xl mx-auto">
 
           {/* Header et import */}
-          <div className="mb-6 bg-white p-4 rounded-xl shadow">
-            <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
+          <div className="mb-8 bg-white p-6 rounded-2xl shadow-soft border border-gray-100">
+            <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-6">
               <div>
-                <h1 className="text-2xl font-bold flex items-center gap-2">
-                  <Users className="w-8 h-8 text-blue-600" /> 
+                <h1 className="text-3xl font-black text-slate-900 flex items-center gap-3 tracking-tight">
+                  <div className="p-3 bg-brand-600 rounded-2xl shadow-soft">
+                    <Users className="w-8 h-8 text-white" />
+                  </div>
                   Gestion des Étudiants
                 </h1>
-              
+                <p className="text-slate-500 mt-3 ml-1 font-medium italic">Gérez et suivez le statut des stages de vos étudiants en temps réel</p>
               </div>
 
               {/* Filtres et boutons d'actions */}
@@ -477,11 +479,11 @@ export default function AdminStudents() {
                   <div className="relative">
                     <button
                       onClick={() => setDropdownSemesterOpen(!dropdownSemesterOpen)}
-                      className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 text-sm font-medium text-gray-700 transition-colors"
+                      className="flex items-center gap-2 px-5 py-2.5 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 text-sm font-bold text-slate-700 transition-all shadow-sm"
                     >
-                      <Filter className="w-4 h-4" />
+                      <Filter className="w-4 h-4 text-brand-600" />
                       {currentSemesterLabel}
-                      <ChevronDown className={`w-4 h-4 transition-transform ${dropdownSemesterOpen ? 'rotate-180' : ''}`} />
+                      <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${dropdownSemesterOpen ? 'rotate-180' : ''}`} />
                     </button>
                     {dropdownSemesterOpen && (
                       <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg z-20">
@@ -489,9 +491,8 @@ export default function AdminStudents() {
                           <button
                             key={option.value}
                             onClick={() => handleSemesterChange(option.value)}
-                            className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 transition-colors ${
-                              selectedSemester === option.value ? 'bg-blue-50 text-blue-700 font-medium' : 'text-gray-700'
-                            }`}
+                            className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 transition-colors ${selectedSemester === option.value ? 'bg-blue-50 text-blue-700 font-medium' : 'text-gray-700'
+                              }`}
                           >
                             {option.label}
                           </button>
@@ -504,19 +505,18 @@ export default function AdminStudents() {
                   <div className="relative">
                     <button
                       onClick={() => setDropdownSpecialiteOpen(!dropdownSpecialiteOpen)}
-                      className="flex items-center gap-2 px-4 py-2 bg-white border border-gray-300 rounded-lg hover:bg-gray-50 text-sm font-medium text-gray-700 transition-colors"
+                      className="flex items-center gap-2 px-5 py-2.5 bg-white border border-slate-200 rounded-xl hover:bg-slate-50 text-sm font-bold text-slate-700 transition-all shadow-sm"
                     >
-                      <Filter className="w-4 h-4" />
+                      <Filter className="w-4 h-4 text-brand-600" />
                       {currentSpecialiteLabel}
-                      <ChevronDown className={`w-4 h-4 transition-transform ${dropdownSpecialiteOpen ? 'rotate-180' : ''}`} />
+                      <ChevronDown className={`w-4 h-4 transition-transform duration-300 ${dropdownSpecialiteOpen ? 'rotate-180' : ''}`} />
                     </button>
                     {dropdownSpecialiteOpen && (
                       <div className="absolute right-0 mt-2 w-48 bg-white border border-gray-200 rounded-lg shadow-lg z-20">
                         <button
                           onClick={() => handleSpecialiteChange('')}
-                          className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 transition-colors ${
-                            selectedSpecialite === '' ? 'bg-blue-50 text-blue-700 font-medium' : 'text-gray-700'
-                          }`}
+                          className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 transition-colors ${selectedSpecialite === '' ? 'bg-blue-50 text-blue-700 font-medium' : 'text-gray-700'
+                            }`}
                         >
                           Toutes les spécialités
                         </button>
@@ -524,9 +524,8 @@ export default function AdminStudents() {
                           <button
                             key={option}
                             onClick={() => handleSpecialiteChange(option)}
-                            className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 transition-colors ${
-                              selectedSpecialite === option ? 'bg-blue-50 text-blue-700 font-medium' : 'text-gray-700'
-                            }`}
+                            className={`w-full text-left px-4 py-2 text-sm hover:bg-gray-50 transition-colors ${selectedSpecialite === option ? 'bg-blue-50 text-blue-700 font-medium' : 'text-gray-700'
+                              }`}
                           >
                             {option}
                           </button>
@@ -538,40 +537,37 @@ export default function AdminStudents() {
 
                 {/* Boutons d'actions */}
                 <div className="flex items-center gap-3">
-                
 
-                
 
-                  {/* Import fichier */}
-                  <div className="relative">
-                    <button
-                      type="button"
-                      onClick={handleClick}
-                      className="flex items-center gap-2 px-4 py-2 bg-blue-50 text-blue-700 border border-blue-200 rounded-lg hover:bg-blue-100 text-sm font-medium transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                      disabled={uploading}
-                      title="Importer un fichier Excel"
-                    >
-                      {uploading ? (
-                        <>
-                          <div className="animate-spin rounded-full h-4 w-4 border-b-2 border-blue-700"></div>
-                          Import...
-                        </>
-                      ) : (
-                        <>
-                          <Upload className="w-4 h-4" />
-                          Importer Excel
-                        </>
-                      )}
-                    </button>
 
-                    <input
-                      type="file"
-                      ref={fileInputRef}
-                      onChange={handleFileChange}
-                      className="hidden"
-                      accept=".xls,.xlsx"
-                    />
-                  </div>
+
+                  <button
+                    type="button"
+                    onClick={handleClick}
+                    className="flex items-center gap-2 px-5 py-2.5 bg-brand-50 text-brand-700 border border-brand-100 rounded-xl hover:bg-brand-100 text-sm font-semibold transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed shadow-sm hover:shadow"
+                    disabled={uploading}
+                    title="Importer un fichier Excel"
+                  >
+                    {uploading ? (
+                      <>
+                        <Loader2 className="animate-spin h-4 w-4" />
+                        Import en cours...
+                      </>
+                    ) : (
+                      <>
+                        <Upload className="w-4 h-4" />
+                        Importer Excel
+                      </>
+                    )}
+                  </button>
+
+                  <input
+                    type="file"
+                    ref={fileInputRef}
+                    onChange={handleFileChange}
+                    className="hidden"
+                    accept=".xls,.xlsx"
+                  />
                 </div>
               </div>
             </div>
@@ -579,73 +575,46 @@ export default function AdminStudents() {
 
           {/* Zone d'actions au-dessus du tableau */}
           {selectionModel.length > 0 && (
-            <div className="mb-4 bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-4 shadow-sm animate-fadeIn">
+            <div className="mb-4 bg-brand-50 border border-brand-100 rounded-2xl p-6 shadow-soft animate-in fade-in slide-in-from-top-4 duration-500">
               <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4">
                 <div>
-                  <h3 className="font-semibold text-blue-800 flex items-center gap-2">
-                    <Users className="w-5 h-5" />
+                  <h3 className="font-black text-brand-900 flex items-center gap-2 text-lg tracking-tight">
+                    <Users className="w-6 h-6 text-brand-600" />
                     {selectionModel.length} étudiant(s) sélectionné(s)
                   </h3>
-                  <p className="text-sm text-blue-600 mt-1">
-                    {students.filter(s => selectionModel.includes(String(s.id)) && !s.has_stage).length} disponible(s) pour stage
+                  <p className="text-sm text-brand-600 font-medium mt-1">
+                    {students.filter(s => selectionModel.includes(String(s.id)) && !s.has_stage).length} disponible(s) pour un nouveau stage
                   </p>
                 </div>
-                
-                <div className="flex flex-wrap items-center gap-1">
+
+                <div className="flex flex-wrap items-center gap-3">
                   <Button
-                    onClick={() => openModal('assign')} 
-                    variant="outlined"
-                    size="small"
-                    startIcon={loadingAction ? <Loader2 className="animate-spin" size={14} /> : <UserCheck size={14} />}
+                    onClick={() => openModal('assign')}
+                    variant="contained"
+                    size="medium"
+                    startIcon={loadingAction ? <Loader2 className="animate-spin" size={18} /> : <UserCheck size={18} />}
                     disabled={loadingAction}
-                    sx={{
-                      textTransform: 'none',
-                      fontSize: '0.75rem',
-                      borderColor: 'rgba(0, 0, 0, 0.12)',
-                      color: 'text.secondary',
-                      '&:hover': {
-                        borderColor: 'rgba(0, 0, 0, 0.24)',
-                        backgroundColor: 'rgba(0, 0, 0, 0.04)',
-                      }
-                    }}
+                    className="bg-brand-600 hover:bg-brand-700 text-white rounded-xl px-6 py-2 shadow-soft normal-case font-bold transition-all"
                   >
-                    {loadingAction ? 'Assignation...' : 'Assigner'}
+                    {loadingAction ? 'Assignation...' : 'Assigner à un stage'}
                   </Button>
-                
+
                   <Button
-                    onClick={() => openModal('sendCV')} 
-                    variant="outlined"
-                    size="small"
-                    startIcon={<Send size={14} />}
+                    onClick={() => openModal('sendCV')}
+                    variant="contained"
+                    size="medium"
+                    startIcon={<Send size={18} />}
                     disabled={loadingAction}
-                    sx={{
-                      textTransform: 'none',
-                      fontSize: '0.75rem',
-                      borderColor: 'rgba(0, 0, 0, 0.12)',
-                      color: 'text.secondary',
-                      '&:hover': {
-                        borderColor: 'rgba(0, 0, 0, 0.24)',
-                        backgroundColor: 'rgba(0, 0, 0, 0.04)',
-                      }
-                    }}
+                    className="bg-emerald-600 hover:bg-emerald-700 text-white rounded-xl px-6 py-2 shadow-soft normal-case font-bold transition-all"
                   >
                     Envoyer CV
                   </Button>
-                
+
                   <Button
                     onClick={() => setSelectionModel([])}
                     variant="outlined"
-                    size="small"
-                    sx={{
-                      textTransform: 'none',
-                      fontSize: '0.75rem',
-                      borderColor: 'rgba(0, 0, 0, 0.12)',
-                      color: 'text.secondary',
-                      '&:hover': {
-                        borderColor: 'rgba(0, 0, 0, 0.24)',
-                        backgroundColor: 'rgba(0, 0, 0, 0.04)',
-                      }
-                    }}
+                    size="medium"
+                    className="border-slate-200 text-slate-600 hover:bg-slate-50 rounded-xl px-6 py-2 normal-case font-bold transition-all"
                   >
                     Annuler
                   </Button>
@@ -686,14 +655,13 @@ export default function AdminStudents() {
             </div>
           )}
 
-          {/* DataGrid avec filtres */}
-          <div className="bg-white rounded-xl shadow overflow-hidden">
+          <div className="bg-white rounded-2xl shadow-soft border border-slate-100 overflow-hidden">
             <Box sx={{ width: '100%', height: 650 }}>
               <DataGrid
                 rows={students.map(s => ({ ...s, id: s.id }))}
                 columns={columns}
                 loading={loading}
-                
+
                 // Pagination côté serveur
                 paginationMode="server"
                 rowCount={pagination?.count || 0}
@@ -708,7 +676,7 @@ export default function AdminStudents() {
                     page: model.page,
                     pageSize: model.pageSize
                   }));
-                  toast.info(`Page ${model.page + 1} sur ${Math.ceil((pagination?.count || 0) / model.pageSize)}`);
+                  // toast.info(`Page ${model.page + 1}`);
                 }}
 
                 // Filtrage côté serveur
@@ -718,11 +686,8 @@ export default function AdminStudents() {
                   setFilters(prev => ({
                     ...prev,
                     filterModel: newFilterModel,
-                    page: 0 // Reset à la première page lors du filtrage
+                    page: 0
                   }));
-                  if (newFilterModel.items.length > 0) {
-                    toast.info('Filtres appliqués');
-                  }
                 }}
 
                 // Sélection multiple
@@ -730,30 +695,26 @@ export default function AdminStudents() {
                 disableRowSelectionOnClick
                 isRowSelectable={(params) => !params.row.has_stage}
                 onRowSelectionModelChange={(newSelection) => {
-                  const idsSet = newSelection?.ids instanceof Set 
-                    ? newSelection.ids 
-                    : new Set<number>();
-                  const selectedIds = Array.from(idsSet);
-                  setSelectionModel(selectedIds.map(String));
-                  
-                  if (selectedIds.length > 0) {
-                    const availableCount = selectedIds.filter(id => {
-                      const student = students.find(s => s.id === id);
-                      return student && !student.has_stage;
-                    }).length;
-                    
-                    if (availableCount < selectedIds.length) {
-                      toast.warning(`${selectedIds.length - availableCount} étudiant(s) déjà en stage ne peuvent pas être sélectionnés`);
-                    }
+                  let ids: string[];
+
+                  if (Array.isArray(newSelection)) {
+                    ids = newSelection.map(String);
+                  } else if (newSelection && typeof newSelection === 'object' && 'ids' in newSelection) {
+                    const idsSet = (newSelection as any).ids instanceof Set ? (newSelection as any).ids : new Set();
+                    ids = Array.from(idsSet).map(String);
+                  } else {
+                    ids = [] as any;
                   }
+
+                  setSelectionModel(ids);
                 }}
 
-                // Style des lignes - Griser les étudiants en stage
-                getRowClassName={(params) => 
-                  params.row.has_stage ? 'bg-gray-100 opacity-75 cursor-not-allowed' : 'hover:bg-blue-50'
+                // Style des lignes
+                getRowClassName={(params) =>
+                  params.row.has_stage ? 'bg-slate-50/50 opacity-60 grayscale-[0.5]' : 'hover:bg-brand-50/30 transition-colors'
                 }
 
-                // Toolbar avec recherche
+                // Toolbar
                 slots={{
                   toolbar: GridToolbar
                 }}
@@ -764,29 +725,18 @@ export default function AdminStudents() {
                   }
                 }}
 
-                // Style personnalisé pour les lignes
                 sx={{
-                  '& .bg-gray-100': {
-                    backgroundColor: '#f3f4f6',
-                    '&:hover': {
-                      backgroundColor: '#e5e7eb',
-                    }
-                  },
-                  '& .MuiDataGrid-row:hover': {
-                    backgroundColor: '#f8fafc',
-                  },
-                  '& .MuiDataGrid-row.Mui-selected': {
-                    backgroundColor: '#eff6ff',
-                    '&:hover': {
-                      backgroundColor: '#dbeafe',
-                    }
-                  },
-                  '& .MuiDataGrid-cell:focus': {
-                    outline: 'none',
-                  },
+                  border: 'none',
                   '& .MuiDataGrid-columnHeaders': {
-                    backgroundColor: '#f9fafb',
-                    borderBottom: '2px solid #e5e7eb',
+                    backgroundColor: '#f8fafc',
+                    borderBottom: '1px solid #f1f5f9',
+                    fontFamily: 'Inter, sans-serif',
+                  },
+                  '& .MuiDataGrid-cell': {
+                    borderBottom: '1px solid #f8fafc',
+                  },
+                  '& .MuiDataGrid-footerContainer': {
+                    borderTop: '1px solid #f1f5f9',
                   }
                 }}
               />
@@ -810,17 +760,17 @@ export default function AdminStudents() {
                     <UserCheck className="w-6 h-6 text-blue-600" />
                     Assigner au stage ({selectionModel.length})
                   </h3>
-                  <button 
+                  <button
                     onClick={closeModal}
                     className="p-1 hover:bg-gray-100 rounded transition-colors"
                   >
                     <X className="w-5 h-5" />
                   </button>
                 </div>
-                
+
                 <div className="mb-4">
                   <label className="block mb-2 font-medium flex items-center gap-2">
-                    <Building className="w-4 h-4" /> 
+                    <Building className="w-4 h-4" />
                     Nom de l'entreprise
                   </label>
                   <input
@@ -837,15 +787,15 @@ export default function AdminStudents() {
                 </div>
 
                 <div className="flex gap-3">
-                  <button 
-                    onClick={closeModal} 
+                  <button
+                    onClick={closeModal}
                     className="flex-1 px-4 py-3 border border-gray-300 rounded-lg text-gray-700 hover:bg-gray-50 transition-colors"
                   >
                     Annuler
                   </button>
-                  <button 
-                    onClick={handleActionConfirm} 
-                    disabled={!companyName.trim() || loadingAction} 
+                  <button
+                    onClick={handleActionConfirm}
+                    disabled={!companyName.trim() || loadingAction}
                     className="flex-1 px-4 py-3 bg-blue-600 text-white rounded-lg hover:bg-blue-700 disabled:opacity-50 disabled:cursor-not-allowed transition-colors"
                   >
                     {loadingAction ? (
@@ -864,7 +814,6 @@ export default function AdminStudents() {
 
         </div>
       </div>
-      
-    </>
+    </div >
   );
 }

@@ -10,7 +10,7 @@ from rest_framework.permissions import IsAuthenticated
 
 from adminnistrateur.models import AttestationStage, ConventionStage, Etudiant, EtudiantData, EtudiantExperience, OffreEtudiant, OffreStage, Stage
 from adminnistrateur.utils import StandardResultsSetPagination, validate_file_upload
-from etudiant.serializers import AttestationSerializer, ConventionStageSerializer, EtudiantSerializer, EtudiantSerializerDetail, EtudiantSerializerPartage, OffreEtudiantSerializer, OffreStageserializer, StageSerializer
+from etudiant.serializers import AttestationSerializer, ConventionStageSerializer, EtudiantExperienceSerializer, EtudiantSerializer, EtudiantSerializerDetail, EtudiantSerializerPartage, OffreEtudiantSerializer, OffreStageserializer, StageSerializer
     
 
 @api_view(['PUT' , 'GET'])
@@ -58,6 +58,22 @@ def getStage(request):
         #  return Response(ser.data , status.HTTP_200_OK)
     
 
+
+@api_view(['PUT'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
+def update_skills(request):
+    try:
+        etudiant = Etudiant.objects.get(user=request.user)
+        competences = request.data.get('competences')
+        if not isinstance(competences, list):
+            return Response({"error": "Les compétences doivent être une liste"}, status=status.HTTP_400_BAD_REQUEST)
+        
+        etudiant.competences = competences
+        etudiant.save()
+        return Response({"competences": etudiant.competences}, status=status.HTTP_200_OK)
+    except Exception as e:
+        return Response({"error": str(e)}, status=status.HTTP_400_BAD_REQUEST)
 
 @api_view(['GET', 'PUT'])
 @authentication_classes([JWTAuthentication])
@@ -312,6 +328,28 @@ def bulk_create_experiences(request):
         )
 
 
+@api_view(['PUT', 'DELETE'])
+@authentication_classes([JWTAuthentication])
+@permission_classes([IsAuthenticated])
+def manage_experience(request, pk):
+    try:
+        etudiant = Etudiant.objects.get(user=request.user)
+        experience = get_object_or_404(EtudiantExperience, pk=pk, etudiant=etudiant)
+    except Etudiant.DoesNotExist:
+        return Response({"error": "Profil étudiant introuvable"}, status=status.HTTP_404_NOT_FOUND)
+
+    if request.method == 'PUT':
+        serializer = EtudiantExperienceSerializer(experience, data=request.data, partial=True)
+        if serializer.is_valid():
+            serializer.save()
+            return Response(serializer.data)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
+
+    elif request.method == 'DELETE':
+        experience.delete()
+        return Response({"message": "Expérience supprimée"}, status=status.HTTP_200_OK)
+
+
 
 @api_view(['POST'])
 @authentication_classes([JWTAuthentication])
@@ -342,14 +380,15 @@ def addStudentToStage(request):
                 status=status.HTTP_400_BAD_REQUEST
             )
 
-        # 4. Création du stage avec tous les champs disponibles
+        # 4. Création du stage avec tous les champs disponibles - Alignement des clés frontend/backend
         stage = Stage.objects.create(
             etudiant=etd_data,
-            entreprise_nom=request.data.get('entreprise', ''),
-            nom_responsable_entrprise=request.data.get('nom_responsable_entrprise', ''),
+            entreprise_nom=request.data.get('entreprise', request.data.get('entreprise_nom', '')),
+            nom_responsable_entrprise=request.data.get('nom_responsable_entrprise', request.data.get('responsable_nom', '')),
             sujet_stage=request.data.get('sujet_stage', 'Stage non spécifié'),
-            contact_entrprise=request.data.get('contact', ''),
-            commentaire=request.data.get('commentaire', '')
+            contact_entrprise=request.data.get('contact_entrprise', request.data.get('contact', '')),
+            commentaire=request.data.get('commentaire', ''),
+            remunerer=request.data.get('remunere', False)
         )
 
         return Response(

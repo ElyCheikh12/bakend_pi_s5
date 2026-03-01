@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  Building2, Calendar, FileText, FileCheck, Upload, 
+import {
+  Building2, Calendar, FileText, FileCheck, Upload,
   CheckCircle, AlertCircle, Download, Mail, User,
   Clock, Award, CreditCard, MapPin, Phone, MessageSquare,
   ChevronRight, ExternalLink, UploadCloud, Edit, X, Save,
@@ -19,12 +19,12 @@ const MesStages: React.FC = () => {
   const [updatingPlagePaiement, setUpdatingPlagePaiement] = useState(false);
   const [newPlagePaiement, setNewPlagePaiement] = useState('');
   const [selectedStage, setSelectedStage] = useState<Stage | null>(null);
-  
+
   // États pour l'édition en ligne
   const [editingPlagePaiement, setEditingPlagePaiement] = useState(false);
   const [editingAttestation, setEditingAttestation] = useState(false);
   const [editingConvention, setEditingConvention] = useState(false);
-  
+
   // Fichiers pour remplacement
   const [replacementAttestation, setReplacementAttestation] = useState<File | null>(null);
   const [replacementConvention, setReplacementConvention] = useState<File | null>(null);
@@ -35,8 +35,8 @@ const MesStages: React.FC = () => {
 
   const fetchMonStage = async () => {
     try {
+      setLoading(true);
       const res = await apiService.getStages();
-      setLoading(false);
       setStages(res.results || []);
       const currentStage = res.results?.[0] || null;
       setSelectedStage(currentStage);
@@ -45,647 +45,430 @@ const MesStages: React.FC = () => {
       }
     } catch (error) {
       console.error('Erreur lors du chargement du stage:', error);
+    } finally {
       setLoading(false);
     }
   };
 
-  // Upload initial de document
+  const showToast = (message: string, type: 'success' | 'error' = 'success') => {
+    setToast({ message, type });
+    setTimeout(() => setToast(null), 3000);
+  };
+
   const handleUpload = async () => {
     if (!selectedStage || !uploadFile || !uploadType) return;
-
     try {
       const formData = new FormData();
       formData.append('file', uploadFile);
       formData.append('stageId', selectedStage.id.toString());
       formData.append('documentType', uploadType);
-
       await apiService.uploadDocument(formData);
-      
-      setToast({ 
-        message: `${uploadType === 'attestation' ? 'Attestation' : 'Convention'} téléchargée avec succès!`, 
-        type: 'success' 
-      });
-      
+      showToast(`${uploadType === 'attestation' ? 'Attestation' : 'Convention'} téléchargée !`);
       fetchMonStage();
       setUploadModal(false);
       setUploadFile(null);
-      setUploadType(null);
-      
     } catch (error) {
-      console.error('Erreur lors du téléchargement:', error);
-      setToast({ 
-        message: 'Erreur lors du téléchargement du document', 
-        type: 'error' 
-      });
+      showToast('Erreur lors du téléchargement', 'error');
     }
   };
 
-  // Mise à jour de la plage de paiement
   const handleUpdatePlagePaiement = async () => {
     if (!selectedStage || !newPlagePaiement.trim()) return;
-
     setUpdatingPlagePaiement(true);
     try {
       await apiService.updatePlagePaiement(selectedStage.id, newPlagePaiement);
-      setToast({
-        message: 'Plage de paiement mise à jour avec succès!',
-        type: 'success'
-      });
+      showToast('Paiement mis à jour !');
       setEditingPlagePaiement(false);
       fetchMonStage();
     } catch (error) {
-      console.log(error);
-      setToast({
-        message: 'Erreur lors de la mise à jour',
-        type: 'error'
-      });
+      showToast('Erreur mise à jour', 'error');
     } finally {
       setUpdatingPlagePaiement(false);
     }
   };
 
-  // Remplacement d'attestation
   const handleReplaceAttestation = async () => {
     if (!selectedStage || !replacementAttestation) return;
-
     try {
-      const formData = new FormData();
-      formData.append('file', replacementAttestation);
-      formData.append('stageId', selectedStage.id.toString());
-      formData.append('documentType', 'attestation');
-      formData.append('replace', 'true'); // Indiquer qu'on remplace
-
-      await apiService.updateDocument(selectedStage.id ,  'attestation' ,  replacementAttestation );
-      
-      setToast({ 
-        message: 'Attestation mise à jour avec succès!', 
-        type: 'success' 
-      });
-      
+      await apiService.updateDocument(selectedStage.id.toString(), 'attestation', replacementAttestation);
+      showToast('Attestation mise à jour !');
       setEditingAttestation(false);
       setReplacementAttestation(null);
       fetchMonStage();
-      
     } catch (error) {
-      console.error('Erreur lors du remplacement:', error);
-      setToast({ 
-        message: 'Erreur lors de la mise à jour de l\'attestation', 
-        type: 'error' 
-      });
+      showToast('Erreur mise à jour', 'error');
     }
   };
 
-  // Remplacement de convention
   const handleReplaceConvention = async () => {
     if (!selectedStage || !replacementConvention) return;
-
     try {
-      const formData = new FormData();
-      formData.append('file', replacementConvention);
-      formData.append('stageId', selectedStage.id.toString());
-      formData.append('documentType', 'convention');
-      formData.append('replace', 'true'); // Indiquer qu'on remplace
-
-      await apiService.updateDocument(selectedStage.id , 'convention' , replacementConvention);
-      
-      setToast({ 
-        message: 'Convention mise à jour avec succès!', 
-        type: 'success' 
-      });
-      
+      await apiService.updateDocument(selectedStage.id.toString(), 'convention', replacementConvention);
+      showToast('Convention mise à jour !');
       setEditingConvention(false);
       setReplacementConvention(null);
       fetchMonStage();
-      
     } catch (error) {
-      console.error('Erreur lors du remplacement:', error);
-      setToast({ 
-        message: 'Erreur lors de la mise à jour de la convention', 
-        type: 'error' 
-      });
+      showToast('Erreur mise à jour', 'error');
     }
   };
 
-  // Suppression d'un document
   const handleDeleteDocument = async (type: 'attestation' | 'convention') => {
-    if (!selectedStage || !window.confirm(`Êtes-vous sûr de vouloir supprimer ${type === 'attestation' ? 'l\'attestation' : 'la convention'} ?`)) return;
-
+    if (!selectedStage || !window.confirm(`Supprimer ${type} ?`)) return;
     try {
-      await apiService.deleteDocument(selectedStage.id, type);
-      
-      setToast({ 
-        message: `${type === 'attestation' ? 'Attestation' : 'Convention'} supprimée avec succès!`, 
-        type: 'success' 
-      });
-      
+      await apiService.deleteDocument(selectedStage.id.toString(), type);
+      showToast('Document supprimé !');
       fetchMonStage();
-      
     } catch (error) {
-      console.error('Erreur lors de la suppression:', error);
-      setToast({ 
-        message: `Erreur lors de la suppression ${type === 'attestation' ? 'de l\'attestation' : 'de la convention'}`, 
-        type: 'error' 
-      });
-    }
-  };
-
-  const getStatutColor = (statut: string) => {
-    switch (statut) {
-      case 'En attente': return 'bg-amber-100 text-amber-800';
-      case 'En cours': return 'bg-blue-100 text-blue-800';
-      case 'Terminé': return 'bg-emerald-100 text-emerald-800';
-      case 'Archivé': return 'bg-slate-100 text-slate-800';
-      default: return 'bg-gray-100 text-gray-800';
+      showToast('Erreur suppression', 'error');
     }
   };
 
   if (loading) {
     return (
-      <div className="flex flex-col justify-center items-center h-[60vh] space-y-4">
-        <div className="w-12 h-12 rounded-full border-4 border-slate-200 border-t-blue-600 animate-spin"></div>
-        <p className="text-slate-500 font-medium">Chargement de votre stage...</p>
+      <div className="flex flex-col justify-center items-center h-[60vh] gap-4">
+        <RefreshCw className="w-10 h-10 text-blue-600 animate-spin" />
+        <p className="text-slate-500 font-medium animate-pulse">Chargement de votre stage...</p>
       </div>
     );
   }
 
-  if (!selectedStage || stages.length === 0) {
+  if (!selectedStage) {
     return (
-      <div className="max-w-4xl mx-auto">
-        <div className="text-center py-12">
-          <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-blue-50 flex items-center justify-center">
-            <Building2 className="w-10 h-10 text-blue-500" />
-          </div>
-          <h2 className="text-2xl font-bold text-slate-900 mb-3">
-            Aucun stage en cours
-          </h2>
-          <p className="text-slate-600 max-w-md mx-auto mb-8">
-            Vous n'avez pas encore de stage attribué pour cette année universitaire.
-          </p>
-          <button 
-            onClick={() => window.location.href = '/offres'}
-            className="inline-flex items-center gap-2 px-6 py-3 bg-blue-600 text-white font-semibold rounded-lg hover:bg-blue-700 transition-colors"
-          >
-            <ExternalLink className="w-4 h-4" />
-            Voir les offres disponibles
-          </button>
+      <div className="max-w-4xl mx-auto py-20 px-4 text-center">
+        <div className="w-24 h-24 mx-auto mb-8 bg-slate-100 rounded-3xl flex items-center justify-center text-slate-400">
+          <Building2 size={48} />
         </div>
+        <h2 className="text-3xl font-black text-slate-900 mb-4">Aucun stage actif</h2>
+        <p className="text-lg text-slate-500 mb-10 max-w-md mx-auto">
+          Vous n'avez pas encore déclaré de stage ou votre demande est en cours de traitement.
+        </p>
+        <button
+          onClick={() => window.location.href = '/etudiant/offres'}
+          className="px-8 py-4 bg-blue-600 text-white font-bold rounded-2xl hover:bg-blue-700 transition-all shadow-lg hover:shadow-blue-200 active:scale-95"
+        >
+          Découvrir les offres
+        </button>
       </div>
     );
   }
 
   return (
-    <div className="max-w-6xl mx-auto space-y-8 animate-in fade-in duration-500">
-      {/* Toast Notification */}
-      {toast && (
-        <div className={`fixed top-4 right-4 z-50 px-6 py-3 rounded-lg shadow-2xl flex items-center space-x-3 transition-all transform animate-in slide-in-from-right duration-300 ${toast.type === 'success' ? 'bg-emerald-600 text-white' : 'bg-red-600 text-white'}`}>
-          <CheckCircle className="w-5 h-5" />
-          <span className="font-medium">{toast.message}</span>
-        </div>
-      )}
-
-      {/* Header */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
-        <div>
-          <h1 className="text-3xl font-black text-slate-900 tracking-tight">Mon Stage</h1>
-          <p className="text-slate-500">Informations sur votre stage actuel</p>
-        </div>
-        <div className="flex items-center gap-3">
-          <span className={`px-4 py-2 rounded-full text-sm font-bold ${getStatutColor(selectedStage.statut)}`}>
-            {selectedStage.statut}
-          </span>
-          {selectedStage.remunerer && (
-            <span className="px-4 py-2 bg-emerald-100 text-emerald-800 rounded-full text-sm font-bold flex items-center gap-2">
-              <Award className="w-4 h-4" />
-              Stage rémunéré
-            </span>
-          )}
-        </div>
-      </div>
-
-      {/* Main Card */}
-      <div className="bg-white rounded-2xl shadow-lg border border-slate-200 overflow-hidden">
-        <div className="p-8">
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Colonne gauche */}
-            <div className="space-y-8">
-              <div>
-                <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-3">
-                  Sujet du stage
-                </h3>
-                <p className="text-lg font-semibold text-slate-900">
-                  {selectedStage.sujet_stage}
-                </p>
-              </div>
-
-              <div>
-                <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-3 flex items-center gap-2">
-                  <Building2 className="w-4 h-4" />
-                  Entreprise
-                </h3>
-                <div className="space-y-2">
-                  <p className="text-lg font-bold text-blue-700">{selectedStage.entreprise_nom}</p>
-                  <div className="space-y-1">
-                    <p className="text-sm text-slate-700 flex items-center gap-2">
-                      <User className="w-4 h-4 text-slate-400" />
-                      <span className="font-medium">Responsable:</span> {selectedStage.nom_responsable_entrprise}
-                    </p>
-                    <p className="text-sm text-slate-700 flex items-center gap-2">
-                      <Phone className="w-4 h-4 text-slate-400" />
-                      <span className="font-medium">Contact:</span> {selectedStage.contact_entrprise}
-                    </p>
-                  </div>
-                </div>
-              </div>
-            </div>
-
-            {/* Colonne droite - Documents et paiement */}
-            <div className="space-y-8">
-              {/* Documents */}
-              <div>
-                <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-4">
-                  Documents requis
-                </h3>
-                <div className="space-y-4">
-                  {/* Attestation */}
-                  <div className="p-4 bg-slate-50 rounded-xl">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-3">
-                        <div className={`p-2 rounded-lg ${selectedStage.has_attestation ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>
-                          <FileText className="w-5 h-5" />
-                        </div>
-                        <div>
-                          <p className="font-semibold text-slate-900">Attestation de stage</p>
-                          <p className="text-sm text-slate-500">Document attestant votre présence</p>
-                        </div>
-                      </div>
-                      {selectedStage.has_attestation && !editingAttestation && (
-                        <button
-                          onClick={() => setEditingAttestation(true)}
-                          className="flex items-center gap-1 px-3 py-1 text-sm font-medium text-blue-600 hover:text-blue-800 transition-colors"
-                        >
-                          <Edit className="w-4 h-4" />
-                          Modifier
-                        </button>
-                      )}
-                    </div>
-
-                    {!selectedStage.has_attestation ? (
-                      <div className="flex justify-end">
-                        <button
-                          onClick={() => {
-                            setUploadType('attestation');
-                            setUploadModal(true);
-                          }}
-                          className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg transition-colors"
-                        >
-                          <Upload className="w-4 h-4" />
-                          Envoyer
-                        </button>
-                      </div>
-                    ) : editingAttestation ? (
-                      <div className="mt-4 space-y-3">
-                        <div className="flex items-center justify-between">
-                          <span className="text-sm text-slate-700">Fichier actuel:</span>
-                          <a 
-                            href={selectedStage.attestation_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-1 text-sm text-blue-600 hover:text-blue-800"
-                          >
-                            <Eye className="w-4 h-4" />
-                            Voir
-                          </a>
-                        </div>
-                        <div className="border-2 border-dashed border-slate-300 rounded-lg p-4 text-center hover:border-blue-400 transition-colors">
-                          <input
-                            type="file"
-                            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
-                            onChange={(e) => setReplacementAttestation(e.target.files?.[0] || null)}
-                            className="hidden"
-                            id="replace-attestation"
-                          />
-                          <label htmlFor="replace-attestation" className="cursor-pointer block">
-                            <UploadCloud className="w-8 h-8 text-slate-400 mx-auto mb-2" />
-                            <p className="text-sm text-slate-600">
-                              Cliquez pour sélectionner un nouveau fichier
-                            </p>
-                          </label>
-                          {replacementAttestation && (
-                            <p className="mt-2 text-sm text-emerald-600">
-                              ✓ {replacementAttestation.name}
-                            </p>
-                          )}
-                        </div>
-                        <div className="flex justify-end gap-2">
-                          <button
-                            onClick={() => {
-                              setEditingAttestation(false);
-                              setReplacementAttestation(null);
-                            }}
-                            className="px-3 py-1.5 text-sm font-medium text-slate-600 hover:text-slate-800"
-                          >
-                            Annuler
-                          </button>
-                          <button
-                            onClick={() => handleDeleteDocument('attestation')}
-                            className="px-3 py-1.5 text-sm font-medium text-red-600 hover:text-red-800"
-                          >
-                            Supprimer
-                          </button>
-                          <button
-                            onClick={handleReplaceAttestation}
-                            disabled={!replacementAttestation}
-                            className="px-3 py-1.5 text-sm font-medium text-white bg-blue-600 hover:bg-blue-700 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
-                          >
-                            <Save className="w-4 h-4 inline mr-1" />
-                            Mettre à jour
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="flex items-center justify-end gap-3">
-                        <CheckCircle className="w-5 h-5 text-emerald-500" />
-                        <button 
-                          onClick={() => window.open(selectedStage.attestation_url, '_blank')}
-                          className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-blue-600 hover:text-blue-800 transition-colors"
-                        >
-                          <Download className="w-4 h-4" />
-                          Télécharger
-                        </button>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Convention */}
-                  <div className="p-4 bg-slate-50 rounded-xl">
-                    <div className="flex items-center justify-between mb-3">
-                      <div className="flex items-center gap-3">
-                        <div className={`p-2 rounded-lg ${selectedStage.has_convention ? 'bg-emerald-100 text-emerald-700' : 'bg-amber-100 text-amber-700'}`}>
-                          <FileCheck className="w-5 h-5" />
-                        </div>
-                        <div>
-                          <p className="font-semibold text-slate-900">Convention de stage</p>
-                          <p className="text-sm text-slate-500">Document officiel de l'entreprise</p>
-                        </div>
-                      </div>
-                      {selectedStage.has_convention && !editingConvention && (
-                        <button
-                          onClick={() => setEditingConvention(true)}
-                          className="flex items-center gap-1 px-3 py-1 text-sm font-medium text-purple-600 hover:text-purple-800 transition-colors"
-                        >
-                          <Edit className="w-4 h-4" />
-                          Modifier
-                        </button>
-                      )}
-                    </div>
-
-                    {!selectedStage.has_convention ? (
-                      <div className="flex justify-end">
-                        <button
-                          onClick={() => {
-                            setUploadType('convention');
-                            setUploadModal(true);
-                          }}
-                          className="flex items-center gap-2 px-4 py-2 text-sm font-medium text-white bg-purple-600 hover:bg-purple-700 rounded-lg transition-colors"
-                        >
-                          <Upload className="w-4 h-4" />
-                          Envoyer
-                        </button>
-                      </div>
-                    ) : editingConvention ? (
-                      <div className="mt-4 space-y-3">
-                        <div className="flex items-center justify-between">
-                          <span className="text-sm text-slate-700">Fichier actuel:</span>
-                          <a 
-                            href={selectedStage.convention_url}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            className="flex items-center gap-1 text-sm text-purple-600 hover:text-purple-800"
-                          >
-                            <Eye className="w-4 h-4" />
-                            Voir
-                          </a>
-                        </div>
-                        <div className="border-2 border-dashed border-slate-300 rounded-lg p-4 text-center hover:border-purple-400 transition-colors">
-                          <input
-                            type="file"
-                            accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
-                            onChange={(e) => setReplacementConvention(e.target.files?.[0] || null)}
-                            className="hidden"
-                            id="replace-convention"
-                          />
-                          <label htmlFor="replace-convention" className="cursor-pointer block">
-                            <UploadCloud className="w-8 h-8 text-slate-400 mx-auto mb-2" />
-                            <p className="text-sm text-slate-600">
-                              Cliquez pour sélectionner un nouveau fichier
-                            </p>
-                          </label>
-                          {replacementConvention && (
-                            <p className="mt-2 text-sm text-emerald-600">
-                              ✓ {replacementConvention.name}
-                            </p>
-                          )}
-                        </div>
-                        <div className="flex justify-end gap-2">
-                          <button
-                            onClick={() => {
-                              setEditingConvention(false);
-                              setReplacementConvention(null);
-                            }}
-                            className="px-3 py-1.5 text-sm font-medium text-slate-600 hover:text-slate-800"
-                          >
-                            Annuler
-                          </button>
-                          <button
-                            onClick={() => handleDeleteDocument('convention')}
-                            className="px-3 py-1.5 text-sm font-medium text-red-600 hover:text-red-800"
-                          >
-                            Supprimer
-                          </button>
-                          <button
-                            onClick={handleReplaceConvention}
-                            disabled={!replacementConvention}
-                            className="px-3 py-1.5 text-sm font-medium text-white bg-purple-600 hover:bg-purple-700 rounded-lg disabled:opacity-50 disabled:cursor-not-allowed"
-                          >
-                            <Save className="w-4 h-4 inline mr-1" />
-                            Mettre à jour
-                          </button>
-                        </div>
-                      </div>
-                    ) : (
-                      <div className="flex items-center justify-end gap-3">
-                        <CheckCircle className="w-5 h-5 text-emerald-500" />
-                        <button 
-                          onClick={() => window.open(selectedStage.convention_url, '_blank')}
-                          className="flex items-center gap-2 px-3 py-1.5 text-sm font-medium text-purple-600 hover:text-purple-800 transition-colors"
-                        >
-                          <Download className="w-4 h-4" />
-                          Télécharger
-                        </button>
-                      </div>
-                    )}
-                  </div>
-                </div>
-              </div>
-
-              {/* Plage de paiement */}
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider flex items-center gap-2">
-                    <CreditCard className="w-4 h-4" />
-                    Informations de paiement
-                  </h3>
-                  {!editingPlagePaiement && (
-                    <button
-                      onClick={() => setEditingPlagePaiement(true)}
-                      className="flex items-center gap-1 px-3 py-1 text-sm font-medium text-blue-600 hover:text-blue-800 transition-colors"
-                    >
-                      <Edit className="w-4 h-4" />
-                      Modifier
-                    </button>
-                  )}
-                </div>
-                
-                <div className="p-4 bg-slate-50 rounded-xl">
-                  {editingPlagePaiement ? (
-                    <div className="space-y-3">
-                      <div className="flex gap-2">
-                        <input
-                          type="text"
-                          value={newPlagePaiement}
-                          onChange={(e) => setNewPlagePaiement(e.target.value)}
-                          placeholder="Ex: 1-15 du mois, Dernière semaine..."
-                          className="flex-1 px-3 py-2 border border-slate-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
-                        />
-                        <button
-                          onClick={handleUpdatePlagePaiement}
-                          disabled={updatingPlagePaiement || !newPlagePaiement.trim()}
-                          className="px-4 py-2 bg-blue-600 text-white font-medium rounded-lg hover:bg-blue-700 transition-colors disabled:opacity-50 disabled:cursor-not-allowed"
-                        >
-                          {updatingPlagePaiement ? <RefreshCw className="w-4 h-4 animate-spin" /> : 'Sauvegarder'}
-                        </button>
-                      </div>
-                      <div className="flex justify-end">
-                        <button
-                          onClick={() => {
-                            setEditingPlagePaiement(false);
-                            setNewPlagePaiement(selectedStage.plage_paiement || '');
-                          }}
-                          className="px-3 py-1.5 text-sm font-medium text-slate-600 hover:text-slate-800"
-                        >
-                          Annuler
-                        </button>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="space-y-2">
-                      <div className="flex items-center justify-between">
-                        <span className="font-medium text-slate-900">Plage de paiement</span>
-                        <span className={`px-2 py-1 rounded text-sm font-medium ${selectedStage.plage_paiement && selectedStage.plage_paiement !== 'pas Encors connait' ? 'bg-emerald-100 text-emerald-800' : 'bg-amber-100 text-amber-800'}`}>
-                          {selectedStage.plage_paiement || 'Non renseignée'}
-                        </span>
-                      </div>
-                      <p className="text-xs text-slate-500">
-                        Cette information sera visible par l'administration pour le traitement de votre rémunération.
-                      </p>
-                    </div>
-                  )}
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* Footer - Commentaires */}
-        {selectedStage.commentaire && (
-          <div className="border-t border-slate-200 p-8 bg-blue-50/50">
-            <h3 className="text-sm font-semibold text-slate-500 uppercase tracking-wider mb-3 flex items-center gap-2">
-              <MessageSquare className="w-4 h-4" />
-              Commentaires
-            </h3>
-            <div className="p-4 bg-white rounded-xl border border-slate-200">
-              <p className="text-slate-700">{selectedStage.commentaire}</p>
-            </div>
+    <div className="max-w-6xl mx-auto px-4 py-8 space-y-10 pb-20">
+      {/* Toast */}
+      <div className={`fixed bottom-8 left-1/2 -translate-x-1/2 z-50 transition-all duration-500 transform ${toast ? 'translate-y-0 opacity-100' : 'translate-y-12 opacity-0'}`}>
+        {toast && (
+          <div className={`px-6 py-3 rounded-2xl shadow-2xl flex items-center gap-3 border ${toast.type === 'success' ? 'bg-emerald-600 border-emerald-500 text-white' : 'bg-red-600 border-red-500 text-white'}`}>
+            {toast.type === 'success' ? <CheckCircle size={20} /> : <AlertCircle size={20} />}
+            <span className="font-bold text-sm tracking-wide">{toast.message}</span>
           </div>
         )}
       </div>
 
-      {/* Modal d'upload initial */}
-      {uploadModal && selectedStage && uploadType && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50">
-          <div className="bg-white rounded-2xl shadow-2xl w-full max-w-md mx-4 p-6">
-            <div className="flex justify-between items-center mb-6">
-              <h3 className="text-xl font-bold text-slate-900">
-                Envoyer {uploadType === 'attestation' ? "l'attestation" : "la convention"}
-              </h3>
-              <button
-                onClick={() => setUploadModal(false)}
-                className="text-slate-400 hover:text-slate-600 transition-colors"
-              >
-                <X className="w-5 h-5" />
-              </button>
+      {/* Header Premium */}
+      <div className="bg-white rounded-[2.5rem] p-8 md:p-12 border border-slate-200 shadow-sm flex flex-col md:flex-row items-center gap-10">
+        <div className="w-32 h-32 md:w-40 md:h-40 bg-blue-50 rounded-[2rem] flex items-center justify-center border-2 border-blue-100 shadow-inner group overflow-hidden relative">
+          <Building2 size={64} className="text-blue-600 group-hover:scale-110 transition-transform duration-500" />
+          <div className="absolute inset-0 bg-blue-600 opacity-0 group-hover:opacity-10 transition-opacity" />
+        </div>
+
+        <div className="flex-1 text-center md:text-left">
+          <div className="flex flex-wrap items-center justify-center md:justify-start gap-3 mb-4">
+            <span className={`px-4 py-1.5 rounded-xl text-xs font-black uppercase tracking-widest border ${selectedStage.statut === 'En attente' ? 'bg-amber-50 text-amber-600 border-amber-100' :
+              selectedStage.statut === 'En cours' ? 'bg-blue-50 text-blue-600 border-blue-100' :
+                'bg-emerald-50 text-emerald-600 border-emerald-100'
+              }`}>
+              {selectedStage.statut}
+            </span>
+            {selectedStage.remunerer && (
+              <span className="px-4 py-1.5 bg-emerald-50 text-emerald-600 border border-emerald-100 rounded-xl text-xs font-black uppercase tracking-widest flex items-center gap-2">
+                <CreditCard size={14} /> RÉMUNÉRÉ
+              </span>
+            )}
+          </div>
+
+          <h1 className="text-4xl md:text-5xl font-black text-slate-900 leading-tight mb-4">
+            Mon <span className="text-blue-600">Stage</span>
+          </h1>
+          <p className="text-slate-500 text-lg font-medium max-w-xl">
+            Suivi et gestion des documents pour votre expérience chez <span className="text-slate-900 font-bold underline decoration-blue-200 decoration-4 underline-offset-4">{selectedStage.entreprise_nom}</span>.
+          </p>
+        </div>
+      </div>
+
+      <div className="grid lg:grid-cols-3 gap-10">
+        <div className="lg:col-span-2 space-y-10">
+          {/* Sujet de Stage */}
+          <div className="bg-white rounded-[2rem] p-8 md:p-10 border border-slate-200 shadow-sm relative overflow-hidden group">
+            <div className="absolute top-0 right-0 p-8 text-slate-100 group-hover:text-blue-50 transition-colors pointer-events-none">
+              <Award size={120} />
             </div>
-            
-            <div className="mb-6">
-              <p className="text-slate-600 mb-2">
-                Pour votre stage chez <span className="font-semibold">{selectedStage.entreprise_nom}</span>
-              </p>
-              <p className="text-sm text-slate-500">
-                Sélectionnez le fichier à envoyer (PDF, DOC, DOCX, JPG, PNG)
-              </p>
-            </div>
-            
-            <div className="mb-6">
-              <div className="border-2 border-dashed border-slate-300 rounded-xl p-8 text-center hover:border-blue-400 transition-colors">
-                <UploadCloud className="w-12 h-12 text-slate-400 mx-auto mb-4" />
-                <input
-                  type="file"
-                  id="file-upload"
-                  accept=".pdf,.doc,.docx,.jpg,.jpeg,.png"
-                  onChange={(e) => setUploadFile(e.target.files?.[0] || null)}
-                  className="hidden"
-                />
-                <label htmlFor="file-upload" className="cursor-pointer">
-                  <p className="text-slate-700 mb-2">
-                    Cliquez pour sélectionner un fichier
-                  </p>
-                  <p className="text-sm text-slate-500">
-                    ou glissez-déposez le fichier ici
-                  </p>
-                </label>
-              </div>
-              {uploadFile && (
-                <div className="mt-4 p-4 bg-emerald-50 rounded-xl border border-emerald-200">
-                  <p className="text-emerald-700 font-medium flex items-center gap-2">
-                    <CheckCircle className="w-4 h-4" />
-                    {uploadFile.name}
-                  </p>
-                  <p className="text-sm text-emerald-600">
-                    {(uploadFile.size / 1024 / 1024).toFixed(2)} MB
-                  </p>
+
+            <h3 className="text-xs font-black text-blue-600 uppercase tracking-widest mb-6 flex items-center gap-2">
+              <div className="w-2 h-2 bg-blue-600 rounded-full" /> SUJET DU STAGE
+            </h3>
+
+            <p className="text-2xl font-bold text-slate-900 leading-relaxed relative z-10">
+              {selectedStage.sujet_stage}
+            </p>
+          </div>
+
+          {/* Entreprise Detail */}
+          <div className="bg-white rounded-[2rem] p-8 border border-slate-200 shadow-sm">
+            <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mb-8">COORDONNÉES ENTREPRISE</h3>
+
+            <div className="grid md:grid-cols-2 gap-10">
+              <div className="space-y-6">
+                <div className="flex items-start gap-4 p-4 rounded-3xl bg-slate-50 border border-slate-100 transition-all hover:bg-white hover:border-blue-200">
+                  <div className="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-blue-600 flex-shrink-0">
+                    <Building2 size={24} />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-slate-400 uppercase mb-1">Société</p>
+                    <p className="font-black text-slate-900">{selectedStage.entreprise_nom}</p>
+                  </div>
                 </div>
+
+                <div className="flex items-start gap-4 p-4 rounded-3xl bg-slate-50 border border-slate-100 transition-all hover:bg-white hover:border-blue-200">
+                  <div className="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-blue-600 flex-shrink-0">
+                    <User size={24} />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-slate-400 uppercase mb-1">Responsable</p>
+                    <p className="font-black text-slate-900">{selectedStage.nom_responsable_entrprise || "Non renseigné"}</p>
+                  </div>
+                </div>
+              </div>
+
+              <div className="space-y-6">
+                <div className="flex items-start gap-4 p-4 rounded-3xl bg-slate-50 border border-slate-100 transition-all hover:bg-white hover:border-blue-200">
+                  <div className="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-blue-600 flex-shrink-0">
+                    <Mail size={24} />
+                  </div>
+                  <div className="overflow-hidden">
+                    <p className="text-xs font-bold text-slate-400 uppercase mb-1">Contact / Email</p>
+                    <p className="font-black text-slate-900 truncate">{selectedStage.contact_entrprise || "Non renseigné"}</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start gap-4 p-4 rounded-3xl bg-slate-50 border border-slate-100 transition-all hover:bg-white hover:border-blue-200">
+                  <div className="w-12 h-12 rounded-2xl bg-white shadow-sm flex items-center justify-center text-blue-600 flex-shrink-0">
+                    <Phone size={24} />
+                  </div>
+                  <div>
+                    <p className="text-xs font-bold text-slate-400 uppercase mb-1">Téléphone</p>
+                    <p className="font-black text-slate-900">En attente des données</p>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* Sidebar - Documents & Paiement */}
+        <div className="space-y-10">
+          <div className="bg-slate-900 rounded-[2.5rem] p-8 text-white shadow-2xl relative overflow-hidden">
+            <div className="absolute -top-10 -right-10 w-40 h-40 bg-blue-500/20 rounded-full blur-3xl" />
+
+            <h3 className="text-xs font-black text-blue-400 uppercase tracking-[0.2em] mb-8 flex items-center gap-2">
+              <FileText size={16} /> DOCUMENTS REQUIS
+            </h3>
+
+            <div className="space-y-6 relative z-10">
+              {/* Doc Card Reusable Style */}
+              {[
+                { type: 'attestation', label: 'Attestation de présence', icon: <FileText size={20} />, editing: editingAttestation, setEditing: setEditingAttestation, has: selectedStage.has_attestation, url: selectedStage.attestation_url, color: 'blue' },
+                { type: 'convention', label: 'Convention de stage', icon: <FileCheck size={20} />, editing: editingConvention, setEditing: setEditingConvention, has: selectedStage.has_convention, url: selectedStage.convention_url, color: 'emerald' }
+              ].map((doc) => (
+                <div key={doc.type} className="bg-white/5 border border-white/10 rounded-[1.5rem] p-5 transition-all hover:bg-white/10 group">
+                  <div className="flex items-center justify-between mb-4">
+                    <div className="flex items-center gap-3">
+                      <div className={`w-10 h-10 rounded-xl flex items-center justify-center ${doc.has ? 'bg-emerald-500/20 text-emerald-400' : 'bg-blue-500/20 text-blue-400'}`}>
+                        {doc.icon}
+                      </div>
+                      <div>
+                        <p className="text-sm font-bold text-white tracking-wide">{doc.label}</p>
+                        <p className={`text-[10px] font-black uppercase ${doc.has ? 'text-emerald-400' : 'text-blue-400/60'}`}>
+                          {doc.has ? 'DÉPOSÉ ✓' : 'À ENVOYER'}
+                        </p>
+                      </div>
+                    </div>
+                    {doc.has && !doc.editing && (
+                      <button onClick={() => doc.setEditing(true)} className="p-2 hover:bg-white/20 rounded-lg text-white/40 hover:text-white transition-all">
+                        <Edit size={16} />
+                      </button>
+                    )}
+                  </div>
+
+                  {!doc.has ? (
+                    <button
+                      onClick={() => { setUploadType(doc.type as any); setUploadModal(true); }}
+                      className="w-full py-3 bg-white text-slate-900 rounded-xl text-xs font-black uppercase tracking-widest hover:bg-blue-500 hover:text-white transition-all transform active:scale-95"
+                    >
+                      <Upload size={14} className="inline mr-2" /> Envoyer
+                    </button>
+                  ) : doc.editing ? (
+                    <div className="space-y-4 pt-2">
+                      <input
+                        type="file"
+                        onChange={(e) => doc.type === 'attestation' ? setReplacementAttestation(e.target.files?.[0] || null) : setReplacementConvention(e.target.files?.[0] || null)}
+                        className="hidden"
+                        id={`replace-${doc.type}`}
+                      />
+                      <label htmlFor={`replace-${doc.type}`} className="block border-2 border-dashed border-white/20 rounded-xl p-4 text-center cursor-pointer hover:border-blue-400 transition-colors group">
+                        <UploadCloud size={24} className="mx-auto text-white/20 group-hover:text-blue-400 mb-2" />
+                        <span className="text-[10px] text-white/60">Choisir un nouveau PDF</span>
+                        {(doc.type === 'attestation' ? replacementAttestation : replacementConvention) && (
+                          <p className="text-[10px] text-emerald-400 mt-1 font-bold">✓ Fichier prêt</p>
+                        )}
+                      </label>
+                      <div className="flex flex-col gap-2">
+                        <button
+                          onClick={doc.type === 'attestation' ? handleReplaceAttestation : handleReplaceConvention}
+                          className="w-full py-2 bg-blue-600 text-white rounded-lg text-[10px] font-black uppercase tracking-widest"
+                          disabled={!(doc.type === 'attestation' ? replacementAttestation : replacementConvention)}
+                        >
+                          Confirmer
+                        </button>
+                        <button
+                          onClick={() => doc.setEditing(false)}
+                          className="w-full py-2 bg-white/10 text-white/60 rounded-lg text-[10px] font-black uppercase tracking-widest"
+                        >
+                          Annuler
+                        </button>
+                        <button
+                          onClick={() => handleDeleteDocument(doc.type as any)}
+                          className="text-red-400 text-[10px] font-bold hover:underline"
+                        >
+                          Supprimer le document actuel
+                        </button>
+                      </div>
+                    </div>
+                  ) : (
+                    <div className="flex gap-2">
+                      <button
+                        onClick={() => window.open(doc.url, '_blank')}
+                        className="flex-1 py-3 bg-white/10 hover:bg-white text-white hover:text-slate-900 rounded-xl text-xs font-black uppercase tracking-widest transition-all flex items-center justify-center gap-2"
+                      >
+                        <Eye size={14} /> Voir
+                      </button>
+                      <button
+                        onClick={() => apiService.downloadFile(doc.url!, doc.type)}
+                        className="p-3 bg-white/5 hover:bg-white/10 text-white rounded-xl transition-all"
+                      >
+                        <Download size={16} />
+                      </button>
+                    </div>
+                  )}
+                </div>
+              ))}
+            </div>
+          </div>
+
+          {/* Paiement */}
+          <div className="bg-white rounded-[2.5rem] p-8 border border-slate-200 shadow-sm relative overflow-hidden group">
+            <div className="absolute -bottom-8 -right-8 text-slate-50 group-hover:text-amber-50/50 transition-colors">
+              <CreditCard size={100} />
+            </div>
+
+            <div className="flex items-center justify-between mb-6">
+              <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest flex items-center gap-2">
+                <CreditCard size={16} /> PAIEMENT
+              </h3>
+              {!editingPlagePaiement && (
+                <button onClick={() => setEditingPlagePaiement(true)} className="text-xs font-black text-blue-600 hover:underline underline-offset-4">
+                  MODIFIER
+                </button>
               )}
             </div>
-            
-            <div className="flex justify-end gap-3">
+
+            {editingPlagePaiement ? (
+              <div className="space-y-4 relative z-10">
+                <input
+                  type="text"
+                  value={newPlagePaiement}
+                  onChange={(e) => setNewPlagePaiement(e.target.value)}
+                  className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-2xl text-sm font-bold focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none"
+                  placeholder="Ex: Debut de mois..."
+                />
+                <div className="flex gap-2">
+                  <button onClick={handleUpdatePlagePaiement} className="flex-1 py-3 bg-blue-600 text-white rounded-2xl text-[10px] font-black uppercase tracking-widest shadow-lg shadow-blue-100">
+                    Sauvegarder
+                  </button>
+                  <button onClick={() => setEditingPlagePaiement(false)} className="px-6 py-3 bg-slate-100 text-slate-600 rounded-2xl text-[10px] font-black uppercase tracking-widest">
+                    X
+                  </button>
+                </div>
+              </div>
+            ) : (
+              <div className="relative z-10">
+                <div className="p-4 rounded-3xl bg-amber-50 border border-amber-100 mb-3">
+                  <p className="text-xs text-amber-600 font-black uppercase tracking-widest mb-1">Période souhaitée</p>
+                  <p className="text-lg font-black text-amber-900">{selectedStage.plage_paiement || "Non communiqué"}</p>
+                </div>
+                <p className="text-[10px] text-slate-400 font-medium italic">
+                  Visible par l'administration pour le traitement des virements.
+                </p>
+              </div>
+            )}
+          </div>
+        </div>
+      </div>
+
+      {/* Commentaires Footer */}
+      {selectedStage.commentaire && (
+        <div className="bg-white rounded-[3rem] p-10 border border-slate-200 shadow-sm relative">
+          <div className="absolute top-0 left-10 -translate-y-1/2 w-12 h-12 bg-blue-600 rounded-2xl shadow-lg flex items-center justify-center text-white">
+            <MessageSquare size={24} />
+          </div>
+          <h3 className="text-xs font-black text-slate-400 uppercase tracking-widest mt-2 mb-6">NOTES ET COMMENTAIRES</h3>
+          <p className="text-slate-600 text-lg leading-relaxed italic">
+            "{selectedStage.commentaire}"
+          </p>
+        </div>
+      )}
+
+      {/* Modal Upload Simplifié avec Style Premium */}
+      {uploadModal && (
+        <div className="fixed inset-0 z-[100] flex items-center justify-center px-4 bg-slate-900/60 backdrop-blur-md">
+          <div className="bg-white rounded-[3rem] w-full max-w-lg overflow-hidden shadow-2xl animate-in zoom-in duration-300">
+            <div className="p-10 text-center">
+              <div className={`w-20 h-20 mx-auto mb-6 rounded-3xl flex items-center justify-center ${uploadType === 'attestation' ? 'bg-blue-50 text-blue-600' : 'bg-purple-50 text-purple-600'}`}>
+                <UploadCloud size={40} />
+              </div>
+              <h3 className="text-2xl font-black text-slate-900 mb-2">Envoyer le Document</h3>
+              <p className="text-slate-500 mb-10 font-medium">Glissez votre fichier {uploadType} ci-dessous.</p>
+
+              <div className="group relative">
+                <input
+                  type="file"
+                  onChange={(e) => setUploadFile(e.target.files?.[0] || null)}
+                  className="absolute inset-0 opacity-0 cursor-pointer z-20"
+                  accept=".pdf,.doc,.docx"
+                />
+                <div className="border-4 border-dashed border-slate-100 rounded-[2rem] p-12 transition-all group-hover:border-blue-400 group-hover:bg-slate-50">
+                  <p className="text-slate-400 font-bold group-hover:text-blue-600 transition-colors tracking-wide">
+                    {uploadFile ? uploadFile.name : "CLIQUEZ OU DÉPOSEZ"}
+                  </p>
+                  {uploadFile && <p className="text-[10px] text-emerald-500 font-black mt-2">DÉPÔT RÉUSSI ✓</p>}
+                </div>
+              </div>
+            </div>
+
+            <div className="bg-slate-50 p-6 flex gap-4">
               <button
                 onClick={() => setUploadModal(false)}
-                className="px-4 py-2 text-sm font-medium text-slate-600 hover:text-slate-800 transition-colors"
+                className="flex-1 py-4 text-slate-400 font-black uppercase tracking-widest hover:text-slate-900 transition-colors"
               >
                 Annuler
               </button>
               <button
                 onClick={handleUpload}
                 disabled={!uploadFile}
-                className={`px-4 py-2 text-sm font-medium text-white rounded-lg transition-colors ${
-                  uploadFile 
-                    ? uploadType === 'attestation' 
-                      ? 'bg-blue-600 hover:bg-blue-700' 
-                      : 'bg-purple-600 hover:bg-purple-700'
-                    : 'bg-slate-300 cursor-not-allowed'
-                }`}
+                className={`flex-[2] py-4 rounded-2xl font-black uppercase tracking-widest shadow-xl transition-all active:scale-95 ${uploadFile ? 'bg-blue-600 text-white shadow-blue-100' : 'bg-slate-200 text-slate-400 cursor-not-allowed'
+                  }`}
               >
-                Envoyer le document
+                Confirmer l'envoi
               </button>
             </div>
           </div>
@@ -696,3 +479,4 @@ const MesStages: React.FC = () => {
 };
 
 export default MesStages;
+

@@ -124,14 +124,19 @@ class OffreStage(models.Model):
     confirmation_stage=models.BooleanField(default=True)  
     delivrables_attendus=models.TextField( null=True , blank=True)
     nbre_stagaire=models.IntegerField()
-    remunerer=models.CharField(max_length=50)
-    comment_Postuler= models.TextField()
-    commentaires=models.TextField()
+    REMUNERATION_CHOICES = [
+        ('remunere', 'Rémunéré (Avec gratification)'),
+        ('non_remunere', 'Non rémunéré (Sans gratification)'),
+        ('a_negocier', 'À négocier (À discuter avec l\'entreprise)'),
+    ]
+    remunerer = models.CharField(max_length=50, choices=REMUNERATION_CHOICES, default='non_remunere')
+    comment_Postuler = models.TextField()
+    commentaires = models.TextField()
     domaine = models.JSONField(default=list)
-    niveauDemande = models.CharField(max_length=10, choices=[('1','L1'),('2','L2'),('3','L3')])
+    niveauDemande = models.CharField(max_length=10, choices=[('1', 'L1'), ('2', 'L2'), ('3', 'L3')])
     entreprise = models.ForeignKey(Entreprise, on_delete=models.CASCADE, related_name='offres')
-    # date=models.DateField(auto_now_add=True)
-    status = models.CharField(max_length=10, choices=[('Public','Public'),('Prive','Prive')], default='Prive')
+    date_creation = models.DateField(auto_now_add=True, null=True)
+    status = models.CharField(max_length=10, choices=[('Public', 'Public'), ('Prive', 'Prive')], default='Prive')
 
     def __str__(self):
         return self.sujet_Stage

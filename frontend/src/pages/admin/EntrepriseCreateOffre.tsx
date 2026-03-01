@@ -51,7 +51,7 @@ export const EntrepriseCreateOffre: React.FC<EntrepriseCreateOffreProps> = ({
     confirmation_stage: true,
     delivrables_attendus: '',
     nbre_stagaire: 1,
-    remunerer: false,
+    remunerer: 'non_remunere',
     comment_Postuler: '',
     commentaires: '',
     domaine: [] as string[],
@@ -74,7 +74,7 @@ export const EntrepriseCreateOffre: React.FC<EntrepriseCreateOffreProps> = ({
             confirmation_stage: data.confirmation_stage ?? true,
             delivrables_attendus: data.delivrables_attendus || '',
             nbre_stagaire: data.nbre_stagaire || 1,
-            remunerer: data.remunerer || false,
+            remunerer: data.remunerer || 'non_remunere',
             comment_Postuler: data.comment_Postuler || '',
             commentaires: data.commentaires || '',
             domaine: Array.isArray(data.domaine) ? data.domaine : (data.domaine ? [data.domaine] : []),
@@ -102,6 +102,12 @@ export const EntrepriseCreateOffre: React.FC<EntrepriseCreateOffreProps> = ({
     { value: '1', label: 'L1' },
     { value: '2', label: 'L2' },
     { value: '3', label: 'L3' },
+  ];
+
+  const remunerationOptions = [
+    { value: 'remunere', label: 'Rémunéré (Avec gratification)' },
+    { value: 'non_remunere', label: 'Non rémunéré (Sans gratification)' },
+    { value: 'a_negocier', label: 'À négocier (À discuter avec l\'entreprise)' },
   ];
 
   // ---------------- FONCTIONS TOAST ----------------
@@ -276,167 +282,78 @@ export const EntrepriseCreateOffre: React.FC<EntrepriseCreateOffreProps> = ({
   // Rendu différent pour le mode lecture seule
   if (readOnly) {
     return (
-      <div className="space-y-6 p-4">
+      <div className="space-y-4 p-4">
         {/* HEADER Mode lecture seule */}
-        <div className="space-y-2">
-          <div className="flex items-center justify-between">
-            <h2 className="text-xl font-bold text-gray-900">
-              Détails de l'offre
-            </h2>
-            <Chip
-              label={formData.status === 'Public' ? 'Public' : 'Privé'}
-              color={formData.status === 'Public' ? 'success' : 'default'}
-              size="small"
-            />
-          </div>
-          <p className="text-gray-600">
-            Informations en lecture seule
-          </p>
+        <div className="flex items-center justify-between border-b pb-2">
+          <h2 className="text-lg font-bold text-gray-800">Détails de l'offre</h2>
+          <Chip
+            label={formData.status === 'Public' ? 'Public' : 'Privé'}
+            color={formData.status === 'Public' ? 'success' : 'default'}
+            size="small"
+          />
         </div>
 
         {/* SECTION 1: Infos Stage */}
-        <Paper className="p-4" elevation={0} sx={{ backgroundColor: '#f9fafb', border: '1px solid #e5e7eb' }}>
-          <div className="flex items-center gap-2 mb-3">
-            <FileText className="text-blue-600 w-5 h-5" />
-            <h3 className="text-md font-semibold">Informations du stage</h3>
-          </div>
-
-          <div className="space-y-4">
+        <Paper className="p-4 rounded-lg border border-gray-100" elevation={0} sx={{ backgroundColor: '#f9fafb' }}>
+          <div className="grid grid-cols-1 gap-3">
             <div>
-              <label className="block text-sm font-medium text-gray-500 mb-1">Sujet du stage</label>
-              <div className="text-gray-900 font-medium p-2 bg-white rounded border">
-                {formData.sujet_Stage || 'Non spécifié'}
+              <label className="text-xs font-bold text-gray-500 uppercase">Sujet</label>
+              <div className="text-sm font-semibold">{formData.sujet_Stage}</div>
+            </div>
+
+            <div className="grid grid-cols-2 gap-4">
+              <div>
+                <label className="text-xs font-bold text-gray-500 uppercase">Domaine(s)</label>
+                <div className="flex flex-wrap gap-1 mt-1">
+                  {formData.domaine.map((d, i) => <Chip key={i} label={d} size="small" variant="outlined" />)}
+                </div>
+              </div>
+              <div>
+                <label className="text-xs font-bold text-gray-500 uppercase">Durée</label>
+                <div className="text-sm">{formData.duree}</div>
               </div>
             </div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div className="grid grid-cols-2 gap-4">
               <div>
-                <label className="block text-sm font-medium text-gray-500 mb-1">Domaine(s)</label>
-                <div className="flex flex-wrap gap-1 p-2 bg-white rounded border">
-                  {formData.domaine.length > 0 ? (
-                    formData.domaine.map((domaine, index) => (
-                      <Chip key={index} label={domaine} size="small" className="m-1" />
-                    ))
-                  ) : (
-                    <span className="text-gray-500">Non spécifié</span>
-                  )}
-                </div>
+                <label className="text-xs font-bold text-gray-500 uppercase">Niveau</label>
+                <div className="text-sm">{formData.niveauDemande}</div>
               </div>
-
               <div>
-                <label className="block text-sm font-medium text-gray-500 mb-1">Durée</label>
-                <div className="text-gray-900 p-2 bg-white rounded border">
-                  {formData.duree || 'Non spécifié'}
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-500 mb-1">Niveau demandé</label>
-                <div className="text-gray-900 p-2 bg-white rounded border">
-                  {formData.niveauDemande || 'Non spécifié'}
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-gray-500 mb-1">Nombre de stagiaires</label>
-                <div className="text-gray-900 p-2 bg-white rounded border">
-                  {formData.nbre_stagaire}
-                </div>
+                <label className="text-xs font-bold text-gray-500 uppercase">Places</label>
+                <div className="text-sm">{formData.nbre_stagaire}</div>
               </div>
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-500 mb-1">Description détaillée</label>
-              <div className="text-gray-700 p-3 bg-white rounded border min-h-[100px]">
-                {formData.description || 'Aucune description fournie'}
-              </div>
+              <label className="text-xs font-bold text-gray-500 uppercase">Description</label>
+              <div className="text-sm text-gray-700 whitespace-pre-line">{formData.description}</div>
             </div>
 
-            {formData.delivrables_attendus && (
-              <div>
-                <label className="block text-sm font-medium text-gray-500 mb-1">Délivrables attendus</label>
-                <div className="text-gray-700 p-3 bg-white rounded border">
-                  {formData.delivrables_attendus}
-                </div>
+            <div>
+              <label className="text-xs font-bold text-gray-500 uppercase">Rémunération</label>
+              <div className="text-sm font-medium text-blue-700">
+                {remunerationOptions.find(o => o.value === formData.remunerer)?.label || formData.remunerer}
               </div>
-            )}
+            </div>
           </div>
         </Paper>
 
         {/* SECTION 2: Technologies */}
-        <Paper className="p-4" elevation={0} sx={{ backgroundColor: '#f9fafb', border: '1px solid #e5e7eb' }}>
-          <div className="flex items-center gap-2 mb-3">
-            <Plus className="text-green-600 w-5 h-5" />
-            <h3 className="text-md font-semibold">Technologies</h3>
+        <div className="p-4 rounded-lg border border-gray-100 bg-white">
+          <label className="text-xs font-bold text-gray-500 uppercase block mb-2">Technologies</label>
+          <div className="flex flex-wrap gap-1">
+            {formData.technologie.map((tech, i) => (
+              <Chip key={i} label={tech} size="small" color="primary" variant="outlined" />
+            ))}
           </div>
+        </div>
 
-          <div className="flex flex-wrap gap-1 p-2">
-            {formData.technologie.length > 0 ? (
-              formData.technologie.map((tech, index) => (
-                <Chip
-                  key={index}
-                  label={tech}
-                  color="primary"
-                  variant="outlined"
-                  className="m-1"
-                />
-              ))
-            ) : (
-              <div className="text-gray-500 italic p-2">
-                Aucune technologie spécifiée
-              </div>
-            )}
-          </div>
-        </Paper>
-
-        {/* SECTION 3: Conditions */}
-        <Paper className="p-4" elevation={0} sx={{ backgroundColor: '#f9fafb', border: '1px solid #e5e7eb' }}>
-          <div className="flex items-center gap-2 mb-3">
-            <CheckSquare className="text-green-600 w-5 h-5" />
-            <h3 className="text-md font-semibold">Conditions</h3>
-          </div>
-
-          <div className="space-y-2">
-            <div className="flex items-center gap-2">
-              <Checkbox checked={formData.remunerer} disabled />
-              <span className="text-gray-700">Stage rémunéré: {formData.remunerer ? 'Oui' : 'Non'}</span>
-            </div>
-            <div className="flex items-center gap-2">
-              <Checkbox checked={formData.confirmation_stage} disabled />
-              <span className="text-gray-700">Stage déjà confirmé: {formData.confirmation_stage ? 'Oui' : 'Non'}</span>
-            </div>
-          </div>
-        </Paper>
-
-        {/* SECTION 4: Commentaires */}
-        {(formData.comment_Postuler || formData.commentaires) && (
-          <Paper className="p-4" elevation={0} sx={{ backgroundColor: '#f9fafb', border: '1px solid #e5e7eb' }}>
-            <div className="flex items-center gap-2 mb-3">
-              <Mail className="text-purple-600 w-5 h-5" />
-              <h3 className="text-md font-semibold">Informations complémentaires</h3>
-            </div>
-
-            <div className="space-y-3">
-              {formData.comment_Postuler && (
-                <div>
-                  <label className="block text-sm font-medium text-gray-500 mb-1">Comment postuler ?</label>
-                  <div className="text-gray-700 p-3 bg-white rounded border">
-                    {formData.comment_Postuler}
-                  </div>
-                </div>
-              )}
-
-              {formData.commentaires && (
-                <div>
-                  <label className="block text-sm font-medium text-gray-500 mb-1">Commentaires internes</label>
-                  <div className="text-gray-700 p-3 bg-white rounded border">
-                    {formData.commentaires}
-                  </div>
-                </div>
-              )}
-            </div>
-          </Paper>
-        )}
+        {/* SECTION 3: Confirmation */}
+        <div className="flex items-center gap-2 p-2 px-4 bg-gray-50 rounded-lg text-sm text-gray-600">
+          <CheckCircle size={16} className={formData.confirmation_stage ? "text-green-500" : "text-gray-300"} />
+          <span>Stage déjà confirmé : <strong>{formData.confirmation_stage ? 'OUI' : 'NON'}</strong></span>
+        </div>
       </div>
     );
   }
@@ -446,73 +363,47 @@ export const EntrepriseCreateOffre: React.FC<EntrepriseCreateOffreProps> = ({
     <>
       <ToastContainer
         position="top-right"
-        autoClose={5000}
-        hideProgressBar={false}
-        newestOnTop={false}
-        closeOnClick
-        rtl={false}
-        pauseOnFocusLoss
-        draggable
-        pauseOnHover
-        theme="light"
+        autoClose={3000}
+        hideProgressBar
+        theme="colored"
       />
 
-      <div className={`${isEmbedded ? 'p-4' : 'max-w-5xl mx-auto px-4 py-8'} space-y-8`}>
+      <div className={`${isEmbedded ? 'p-4' : 'max-w-4xl mx-auto px-4 py-6'} space-y-4`}>
         {/* HEADER */}
         {!isEmbedded && (
-          <div className="space-y-2">
-            <h1 className="text-3xl font-bold text-gray-900">
-              {isEditing ? 'Modifier l\'offre de stage' : 'Créer une offre de stage'}
+          <div className="border-b pb-2">
+            <h1 className="text-xl font-bold text-gray-800">
+              {isEditing ? 'Modifier l\'offre' : 'Nouvelle offre'}
             </h1>
-            <p className="text-gray-600">
-              {isEditing ? 'Modifiez les informations de l\'offre' : 'Remplissez les informations pour publier une nouvelle offre'}
-            </p>
           </div>
         )}
 
-        {isEmbedded && (
-          <div className="space-y-2">
-            <h2 className="text-2xl font-bold text-gray-900">
-              {isEditing ? 'Modifier l\'offre' : 'Créer une offre'}
-            </h2>
-            <p className="text-gray-600">
-              {isEditing ? 'Modifiez les informations de l\'offre' : 'Remplissez les informations ci-dessous'}
-            </p>
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-6">
+        <form onSubmit={handleSubmit} className="space-y-4">
           {/* SECTION 1: Infos Stage */}
-          <Paper className="p-6" elevation={3}>
-            <div className="flex items-center gap-2 mb-4">
-              <FileText className="text-blue-600 w-5 h-5" />
-              <h2 className="text-lg font-semibold">Informations du stage</h2>
-              <span className="text-red-500 ml-auto">* Champs obligatoires</span>
-            </div>
+          <Paper className="p-4 rounded-xl border border-gray-200 shadow-sm" elevation={0}>
             <div className="grid md:grid-cols-2 gap-4">
               <TextField
-                label="Sujet du stage *"
+                label="Sujet du stage"
                 variant="outlined"
+                size="small"
                 fullWidth
                 required
-                error={!formData.sujet_Stage.trim()}
-                helperText={!formData.sujet_Stage.trim() ? "Ce champ est requis" : ""}
                 value={formData.sujet_Stage}
                 onChange={(e) => setFormData({ ...formData, sujet_Stage: e.target.value })}
               />
 
-              <FormControl fullWidth>
-                <InputLabel id="domaine-label">Domaine *</InputLabel>
+              <FormControl fullWidth size="small">
+                <InputLabel id="domaine-label">Domaine(s)</InputLabel>
                 <Select
                   labelId="domaine-label"
                   multiple
                   value={formData.domaine}
                   onChange={handleDomaineChange}
-                  input={<OutlinedInput label="Domaine *" />}
+                  input={<OutlinedInput label="Domaine(s)" size="small" />}
                   renderValue={(selected) => (
                     <Box sx={{ display: 'flex', flexWrap: 'wrap', gap: 0.5 }}>
                       {(selected as string[]).map((value) => (
-                        <Chip key={value} label={value} />
+                        <Chip key={value} label={value} size="small" />
                       ))}
                     </Box>
                   )}
@@ -524,23 +415,20 @@ export const EntrepriseCreateOffre: React.FC<EntrepriseCreateOffreProps> = ({
                     </MenuItem>
                   ))}
                 </Select>
-                {formData.domaine.length === 0 && (
-                  <span className="text-red-500 text-xs mt-1 ml-3">Au moins un domaine est requis</span>
-                )}
               </FormControl>
 
               <TextField
-                label="Durée (ex: 3 mois) *"
+                label="Durée du stage"
+                placeholder="Ex: 3 mois"
                 variant="outlined"
+                size="small"
                 fullWidth
                 required
-                error={!formData.duree.trim()}
-                helperText={!formData.duree.trim() ? "Ce champ est requis" : ""}
                 value={formData.duree}
                 onChange={(e) => setFormData({ ...formData, duree: e.target.value })}
               />
 
-              <FormControl fullWidth>
+              <FormControl fullWidth size="small">
                 <InputLabel id="niveau-label">Niveau demandé</InputLabel>
                 <Select
                   labelId="niveau-label"
@@ -557,188 +445,174 @@ export const EntrepriseCreateOffre: React.FC<EntrepriseCreateOffreProps> = ({
               </FormControl>
 
               <TextField
-                label="Description détaillée *"
+                label="Description"
                 variant="outlined"
+                size="small"
                 fullWidth
                 multiline
-                rows={4}
+                rows={3}
                 className="md:col-span-2"
                 required
-                error={!formData.description.trim()}
-                helperText={!formData.description.trim() ? "Ce champ est requis" : ""}
                 value={formData.description}
                 onChange={(e) => setFormData({ ...formData, description: e.target.value })}
               />
 
               <TextField
-                label="Délivrables attendus"
+                label="Délivrables"
                 variant="outlined"
+                size="small"
                 fullWidth
                 multiline
                 rows={2}
                 value={formData.delivrables_attendus}
-                onChange={(e) =>
-                  setFormData({ ...formData, delivrables_attendus: e.target.value })
-                }
+                onChange={(e) => setFormData({ ...formData, delivrables_attendus: e.target.value })}
               />
 
-              <TextField
-                label="Nombre de stagiaires"
-                type="number"
-                variant="outlined"
-                fullWidth
-                inputProps={{ min: 1 }}
-                value={formData.nbre_stagaire}
-                onChange={(e) =>
-                  setFormData({ ...formData, nbre_stagaire: Number(e.target.value) })
-                }
-              />
+              <div className="grid grid-cols-2 gap-4">
+                <TextField
+                  label="Nombre de places"
+                  type="number"
+                  variant="outlined"
+                  size="small"
+                  fullWidth
+                  inputProps={{ min: 1 }}
+                  value={formData.nbre_stagaire}
+                  onChange={(e) => setFormData({ ...formData, nbre_stagaire: Number(e.target.value) })}
+                />
 
-              <FormControl fullWidth>
-                <InputLabel id="status-label">Statut</InputLabel>
-                <Select
-                  labelId="status-label"
-                  value={formData.status}
-                  label="Statut"
-                  onChange={(e) => setFormData({ ...formData, status: e.target.value as 'Prive' | 'Public' })}
-                >
-                  <MenuItem value="Prive">Privé</MenuItem>
-                  <MenuItem value="Public">Public</MenuItem>
-                </Select>
-              </FormControl>
+                <FormControl fullWidth size="small">
+                  <InputLabel id="status-label">Statut</InputLabel>
+                  <Select
+                    labelId="status-label"
+                    value={formData.status}
+                    label="Statut"
+                    onChange={(e) => setFormData({ ...formData, status: e.target.value as 'Prive' | 'Public' })}
+                  >
+                    <MenuItem value="Prive">Privé</MenuItem>
+                    <MenuItem value="Public">Public</MenuItem>
+                  </Select>
+                </FormControl>
+              </div>
             </div>
           </Paper>
 
           {/* SECTION 2: Technologies */}
-          <Paper className="p-6" elevation={3}>
-            <div className="flex items-center gap-2 mb-4">
-              <Plus className="w-5 h-5 text-green-600" />
-              <h2 className="text-lg font-semibold">Technologies *</h2>
-              {formData.technologie.length === 0 && (
-                <span className="text-red-500 text-sm">Au moins une technologie est requise</span>
-              )}
-            </div>
+          <Paper className="p-4 rounded-xl border border-gray-200 shadow-sm" elevation={0}>
             <div className="flex gap-2 mb-3">
               <TextField
-                label="Ajouter une technologie"
+                label="Technologie"
                 variant="outlined"
+                size="small"
                 fullWidth
                 value={technologieInput}
                 onChange={(e) => setTechnologieInput(e.target.value)}
                 onKeyPress={handleKeyPress}
               />
               <Button
-                variant="contained"
-                color="primary"
+                variant="outlined"
+                size="small"
                 onClick={addTechnologie}
                 disabled={!technologieInput.trim()}
               >
                 Ajouter
               </Button>
             </div>
-            <Stack direction="row" spacing={1} flexWrap="wrap">
-              {formData.technologie.length > 0 ? (
-                formData.technologie.map((tech) => (
-                  <Chip
-                    key={tech}
-                    label={tech}
-                    onDelete={() => removeTechnologie(tech)}
-                    color="primary"
-                    className="mb-2"
-                  />
-                ))
-              ) : (
-                <div className="text-gray-500 italic p-2">
-                  Aucune technologie ajoutée. Veuillez en ajouter au moins une.
-                </div>
+
+            <div className="flex flex-wrap gap-1">
+              {formData.technologie.map((tech) => (
+                <Chip
+                  key={tech}
+                  label={tech}
+                  size="small"
+                  onDelete={() => removeTechnologie(tech)}
+                  color="primary"
+                />
+              ))}
+              {formData.technologie.length === 0 && (
+                <span className="text-gray-400 text-xs italic">Ajoutez au moins une technologie</span>
               )}
-            </Stack>
+            </div>
           </Paper>
 
           {/* SECTION 3: Conditions */}
-          <Paper className="p-6" elevation={3}>
-            <div className="flex items-center gap-2 mb-4">
-              <CheckSquare className="text-green-600 w-5 h-5" />
-              <h2 className="text-lg font-semibold">Conditions</h2>
-            </div>
-            <FormControlLabel
-              control={
-                <Checkbox
-                  checked={formData.remunerer}
-                  onChange={(e) => setFormData({ ...formData, remunerer: e.target.checked })}
-                />
-              }
-              label="Stage rémunéré"
-            />
-            <FormControlLabel
-              control={
+          <Paper className="p-4 rounded-xl border border-gray-200 shadow-sm" elevation={0}>
+            <h3 className="text-sm font-bold text-gray-700 uppercase mb-3">Conditions du stage</h3>
+            <div className="space-y-4">
+              <FormControl fullWidth size="small" required>
+                <InputLabel id="remuneration-label">Type de rémunération</InputLabel>
+                <Select
+                  labelId="remuneration-label"
+                  value={formData.remunerer}
+                  label="Type de rémunération"
+                  onChange={(e) => setFormData({ ...formData, remunerer: e.target.value })}
+                >
+                  {remunerationOptions.map(opt => (
+                    <MenuItem key={opt.value} value={opt.value}>{opt.label}</MenuItem>
+                  ))}
+                </Select>
+              </FormControl>
+
+              <div className="p-1 px-3 bg-gray-50 rounded-lg flex items-center justify-between">
+                <span className="text-sm font-medium text-gray-700">Stage déjà confirmé ?</span>
                 <Checkbox
                   checked={formData.confirmation_stage}
-                  onChange={(e) =>
-                    setFormData({ ...formData, confirmation_stage: e.target.checked })
-                  }
+                  onChange={(e) => setFormData({ ...formData, confirmation_stage: e.target.checked })}
+                  size="small"
                 />
-              }
-              label="Stage déjà confirmé"
-            />
+              </div>
+            </div>
           </Paper>
 
-          {/* SECTION 4: Commentaires */}
-          <Paper className="p-6" elevation={3}>
-            <div className="flex items-center gap-2 mb-4">
-              <Mail className="text-purple-600 w-5 h-5" />
-              <h2 className="text-lg font-semibold">Informations complémentaires</h2>
+          {/* SECTION 4: Autres */}
+          <Paper className="p-4 rounded-xl border border-gray-200 shadow-sm" elevation={0}>
+            <div className="space-y-3">
+              <TextField
+                label="Comment postuler ?"
+                variant="outlined"
+                size="small"
+                fullWidth
+                multiline
+                rows={2}
+                value={formData.comment_Postuler}
+                onChange={(e) => setFormData({ ...formData, comment_Postuler: e.target.value })}
+              />
+              <TextField
+                label="Commentaires internes"
+                variant="outlined"
+                size="small"
+                fullWidth
+                multiline
+                rows={1}
+                placeholder="Notes privées..."
+                value={formData.commentaires}
+                onChange={(e) => setFormData({ ...formData, commentaires: e.target.value })}
+              />
             </div>
-            <TextField
-              label="Comment postuler ?"
-              variant="outlined"
-              fullWidth
-              multiline
-              rows={3}
-              value={formData.comment_Postuler}
-              onChange={(e) => setFormData({ ...formData, comment_Postuler: e.target.value })}
-            />
-            <TextField
-              label="Commentaires internes"
-              variant="outlined"
-              fullWidth
-              multiline
-              rows={2}
-              value={formData.commentaires}
-              onChange={(e) => setFormData({ ...formData, commentaires: e.target.value })}
-              className="mt-3"
-            />
           </Paper>
 
           {/* ACTIONS */}
-          <div className="flex justify-end gap-4">
+          <div className="flex justify-end items-center gap-3 pt-4 border-t">
             <Button
-              variant="outlined"
-              color="secondary"
+              size="small"
               onClick={() => {
-                if (onClose) {
-                  onClose();
-                } else if (!isEmbedded) {
-                  showInfoToast('Opération annulée');
-                  navigate('/entreprise/offres');
-                }
+                if (onClose) onClose();
+                else if (!isEmbedded) navigate('/admin/companies');
               }}
               disabled={loading}
+              variant="text"
+              sx={{ color: 'gray' }}
             >
-              {isEmbedded ? 'Fermer' : 'Annuler'}
+              Annuler
             </Button>
             <Button
               type="submit"
               variant="contained"
-              color="primary"
-              startIcon={<Save />}
+              size="small"
               disabled={loading}
-              className="bg-gradient-to-r from-blue-600 to-blue-700 hover:from-blue-700 hover:to-blue-800"
+              sx={{ px: 4, py: 1, fontWeight: 'bold', boxShadow: 'none' }}
+              startIcon={<Save size={16} />}
             >
-              {loading
-                ? (isEditing ? 'Mise à jour en cours...' : 'Publication en cours...')
-                : (isEditing ? 'Mettre à jour' : 'Publier l\'offre')
-              }
+              {loading ? 'Enregistrement...' : 'Enregistrer'}
             </Button>
           </div>
         </form>

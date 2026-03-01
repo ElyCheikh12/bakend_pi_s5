@@ -480,18 +480,159 @@ def entreprise_detail(request, pk):
         return Response(status=status.HTTP_404_NOT_FOUND)
 
     if request.method == 'GET':
-        # je veux avoir combien de offre a publier cette entreprise avec details  de offre et anne 
-        serializer = EntrepriseSerializer(entreprise)
+        from django.db.models.functions import ExtractYear
+        from django.db.models import Count, Avg
+        from django.core.paginator import Paginator
+        
+        # 0. Paramètres de filtrage et pagination
+        # Stagiaires
+        annee_filter = request.GET.get('annee')
+        niveau_filter = request.GET.get('niveau')
+        specialite_filter = request.GET.get('specialite')
+        page_number = request.GET.get('page', 1)
+        
+        # Offres
+        o_annee_filter = request.GET.get('o_annee')
+        o_status_filter = request.GET.get('o_status')
+        o_remunerer_filter = request.GET.get('o_remunerer')
+        o_page_number = request.GET.get('o_page', 1)
+        
+        page_size = request.GET.get('page_size', 10)
+
+        # 1. Offres par année (global pour charts)
+        offres_par_annee = entreprise.offres.annotate(
+            annee_val=ExtractYear('date_creation')
+        ).values('annee_val').annotate(count=Count('id')).order_by('-annee_val')
+
+        # 2. Statistiques des stagiaires par année et niveau
+        stages_base = Stage.objects.filter(offre__entreprise=entreprise)
+        
+        stats_raw = stages_base.values('etudiant__annee', 'etudiant__niveau').annotate(
+            count=Count('id')
+        ).order_by('-etudiant__annee', 'etudiant__niveau')
+        
+        stats_dict = {}
+        for item in stats_raw:
+            yr = item['etudiant__annee']
+            if yr not in stats_dict:
+                stats_dict[yr] = {'annee': yr, 'total': 0, 'niveaux': [], 'moyenne_note': 0}
+            
+            stats_dict[yr]['niveaux'].append({
+                'niveau': f"L{item['etudiant__niveau']}", 
+                'count': item['count']
+            })
+            stats_dict[yr]['total'] += item['count']
+
+        avg_notes = stages_base.values('etudiant__annee').annotate(avg=Avg('noteFinale'))
+        for item in avg_notes:
+            yr = item['etudiant__annee']
+            if yr in stats_dict:
+                stats_dict[yr]['moyenne_note'] = round(item['avg'], 2) if item['avg'] else 0
+
+        # 3. Liste filtrée et paginée des stagiaires
+        stages_filtered = stages_base
+        if annee_filter:
+            stages_filtered = stages_filtered.filter(etudiant__annee=annee_filter)
+        if niveau_filter:
+            stages_filtered = stages_filtered.filter(etudiant__niveau=niveau_filter)
+        if specialite_filter:
+            stages_filtered = stages_filtered.filter(etudiant__idProgramme=specialite_filter)
+
+        paginator_stagiaires = Paginator(stages_filtered.select_related('etudiant__etudiant', 'offre').order_by('-etudiant__annee'), page_size)
+        try:
+            page_obj_stagiaires = paginator_stagiaires.get_page(page_number)
+        except:
+            page_obj_stagiaires = paginator_stagiaires.get_page(1)
+
+        stagiaires_list = []
+        for s in page_obj_stagiaires:
+            stagiaires_list.append({
+                'id': s.id,
+                'nom': f"{s.etudiant.etudiant.nom} {s.etudiant.etudiant.prenom}",
+                'annee': s.etudiant.annee,
+                'niveau': f"L{s.etudiant.niveau}",
+                'specialite': s.etudiant.idProgramme,
+                'sujet': s.sujet_stage,
+                'note': s.noteFinale,
+                'statut': s.statut
+            })
+
+        # 4. Liste filtrée et paginée des offres
+        offres_filtered = entreprise.offres.all()
+        if o_annee_filter:
+            offres_filtered = offres_filtered.filter(date_creation__year=o_annee_filter)
+        if o_status_filter:
+            offres_filtered = offres_filtered.filter(status=o_status_filter)
+        if o_remunerer_filter:
+            # Traiter 'false'/'true' ou les enums
+            if o_remunerer_filter.lower() == 'true':
+                offres_filtered = offres_filtered.filter(remunerer='remunere')
+            elif o_remunerer_filter.lower() == 'false':
+                offres_filtered = offres_filtered.filter(remunerer='non_remunere')
+            else:
+                offres_filtered = offres_filtered.filter(remunerer=o_remunerer_filter)
+
+        paginator_offres = Paginator(offres_filtered.order_by('-date_creation'), page_size)
+        try:
+            page_obj_offres = paginator_offres.get_page(o_page_number)
+        except:
+            page_obj_offres = paginator_offres.get_page(1)
+
         offres_data = []
-        for offre in entreprise.offres.all():
+        for offre in page_obj_offres:
             offres_data.append({
                 'id': offre.id,
                 'sujet_Stage': offre.sujet_Stage,
+                'annee': offre.date_creation.year if offre.date_creation else None,
+                'status': offre.status,
+                'remunerer': offre.remunerer,
+                'description': offre.description,
+                'niveauDemande': offre.niveauDemande
             })
         
+        # 5. Liste des spécialités uniques pour les filtres
+        specialtes_disponibles = list(stages_base.values_list('etudiant__idProgramme', flat=True).distinct())
+        annees_disponibles = list(stages_base.values_list('etudiant__annee', flat=True).distinct().order_by('-etudiant__annee'))
+        offres_annees_disponibles = list(entreprise.offres.annotate(y=ExtractYear('date_creation')).values_list('y', flat=True).distinct().order_by('-y'))
+
+        serializer = EntrepriseSerializer(entreprise)
         data = serializer.data
         data['nombre_offres'] = entreprise.offres.count()
-        data['offres_details'] = offres_data
+        data['total_stagiaires'] = stages_base.count()
+        
+        data['offres_details'] = {
+            'results': offres_data,
+            'pagination': {
+                'count': paginator_offres.count,
+                'total_pages': paginator_offres.num_pages,
+                'current_page': page_obj_offres.number,
+                'page_size': int(page_size),
+                'has_next': page_obj_offres.has_next(),
+                'has_previous': page_obj_offres.has_previous(),
+            }
+        }
+        
+        data['stagiaires_details'] = {
+            'results': stagiaires_list,
+            'pagination': {
+                'count': paginator_stagiaires.count,
+                'total_pages': paginator_stagiaires.num_pages,
+                'current_page': page_obj_stagiaires.number,
+                'page_size': int(page_size),
+                'has_next': page_obj_stagiaires.has_next(),
+                'has_previous': page_obj_stagiaires.has_previous(),
+            }
+        }
+        data['statistiques_annuelles'] = {
+            'offres': list(offres_par_annee),
+            'stagiaires_breakdown': list(stats_dict.values())
+        }
+        data['filtres_disponibles'] = {
+            'specialtes': specialtes_disponibles,
+            'annees': annees_disponibles,
+            'offres_annees': offres_annees_disponibles,
+            'niveaux': ['L1', 'L2', 'L3']
+        }
         return Response(data)
     
     elif request.method == 'PUT':
